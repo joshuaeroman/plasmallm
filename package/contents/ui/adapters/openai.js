@@ -68,7 +68,8 @@ var presets = [
     { name: "Exa",                           url: "https://api.exa.ai" },
     // Russian providers
     { name: "RouterAI (RU)",                 url: "https://routerai.ru/api/v1" },
-    { name: "AITunnel (RU)",                 url: "https://api.aitunnel.ru/v1" }
+    { name: "AITunnel (RU)",                 url: "https://api.aitunnel.ru/v1" },
+    { name: "airub (RU)",                    url: "https://api.airub.ru/v1" }
 ];
 
 function fetchModels(endpoint, apiKey, usesResponsesAPI, opts, callback) {
