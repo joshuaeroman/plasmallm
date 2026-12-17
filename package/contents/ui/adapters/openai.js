@@ -68,6 +68,7 @@ var presets = [
     { name: "SambaNova",                     url: "https://api.sambanova.ai/v1" },
     { name: "Novita AI",                     url: "https://api.novita.ai/v3/openai" },
     { name: "Exa",                           url: "https://api.exa.ai" },
+    { name: "Hopscotch",                     url: "https://api.hopscotchlabs.ai/v1" },
     // Russian providers
     { name: "RouterAI (RU)",                 url: "https://routerai.ru/api/v1" },
     { name: "AITunnel (RU)",                 url: "https://api.aitunnel.ru/v1" },
