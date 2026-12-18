@@ -14,6 +14,7 @@ import org.kde.plasma.workspace.dbus as DBus
 
 import "api.js" as Api
 import "toolManager.js" as ToolManager
+import "codeBlocks.js" as CodeBlocks
 
 /**
  * Renders a single chat message (user, assistant, tool result, etc.)
@@ -190,6 +191,42 @@ Kirigami.AbstractCard {
         if (latexRenderMode === 2 && !isAwaitingResponse) {
             triggerAdvancedRender();
         }
+        syncSegments();
+    }
+
+    onDisplayContentChanged: syncSegments()
+    onHasSegmentedContentChanged: syncSegments()
+
+    ListModel {
+        id: segmentModel
+    }
+
+    function syncSegments() {
+        if (!hasSegmentedContent) {
+            if (segmentModel.count > 0) segmentModel.clear();
+            return;
+        }
+        var segs = CodeBlocks.splitCodeBlocks(displayContent);
+        for (var i = 0; i < segs.length; i++) {
+            var s = segs[i];
+            if (i < segmentModel.count) {
+                var cur = segmentModel.get(i);
+                if (cur.segType !== s.type) segmentModel.setProperty(i, "segType", s.type);
+                if (cur.segContent !== s.content) segmentModel.setProperty(i, "segContent", s.content);
+                if (cur.segLanguage !== s.language) segmentModel.setProperty(i, "segLanguage", s.language);
+                if (cur.segClosed !== s.closed) segmentModel.setProperty(i, "segClosed", s.closed);
+            } else {
+                segmentModel.append({
+                    segType: s.type,
+                    segContent: s.content,
+                    segLanguage: s.language,
+                    segClosed: s.closed
+                });
+            }
+        }
+        while (segmentModel.count > segs.length) {
+            segmentModel.remove(segmentModel.count - 1);
+        }
     }
 
     // latexRendererSource removed for DBus replacement
@@ -252,6 +289,10 @@ Kirigami.AbstractCard {
     }
     readonly property string strippedContent: content.trim()
     readonly property bool hasBubbleContent: !isToolPending && !isToolRunning && !isToolResult && (isAwaitingResponse || !isAssistant || strippedContent.length > 0)
+    readonly property bool hasSegmentedContent: isAssistant && !isError && !useConsoleStyle
+        && !isEditing && !isWebSearchRunning && !isWebSearchResults && !decisionData
+        && hasBubbleContent && strippedContent.length > 0
+        && CodeBlocks.hasCodeFence(displayContent)
 
     readonly property bool useConsoleStyle: outputScheme === "console style" || (outputScheme === "" && (isCommandOutput || isCommandRunning))
     readonly property bool useScrollableContent: outputScheme === "console style" || (outputScheme === "" && isCommandOutput)
@@ -261,6 +302,8 @@ Kirigami.AbstractCard {
         var luminance = (0.299 * c.r + 0.587 * c.g + 0.114 * c.b);
         return luminance < 0.5 ? "#eff0f1" : "#232629";
     }
+
+    readonly property string inlineCodeColor: isUser ? "" : Kirigami.Theme.neutralTextColor.toString()
 
     // Decisions verdict (TypeSafe / Jev single-shot answers).
     readonly property var decisionData: {
@@ -458,7 +501,7 @@ Kirigami.AbstractCard {
             Layout.preferredWidth: messageItem.shouldLimitWidth ? messageItem.width * messageItem.bubbleWidthMultiplier : -1
             Layout.alignment: messageItem.shouldLimitWidth ? messageItem.messageAlignment : Qt.AlignLeft
             Layout.preferredHeight: contentLayout.implicitHeight + (messageItem.bubblePadding * 2)
-            visible: hasBubbleContent
+            visible: hasBubbleContent && !hasSegmentedContent
             color: {
                 var base = isUser ? root.userColor : root.assistantColor;
                 if (messageItem.isCompacted) {
@@ -676,7 +719,7 @@ Kirigami.AbstractCard {
                 Kirigami.SelectableLabel {
                     Layout.fillWidth: true
                     visible: strippedContent.length > 0 && !isWebSearchResults && !isWebSearchRunning && !messageItem.isEditing
-                    text: displayContent
+                    text: messageItem.hasSegmentedContent ? "" : (useConsoleStyle ? displayContent : CodeBlocks.styleInlineCode(displayContent, messageItem.inlineCodeColor, root.codeFontFamily))
                     wrapMode: Text.Wrap
                     font.family: useConsoleStyle ? root.codeFontFamily : root.uiFontFamily
                     font.pointSize: useConsoleStyle ? root.codeFontPointSize : root.uiFontPointSize
@@ -903,6 +946,202 @@ Kirigami.AbstractCard {
             }
         }
 
+        // Segmented Assistant Message (alternating text bubbles and CodeBlock cards)
+        Item {
+            id: segmentedContainer
+            Layout.fillWidth: true
+            Layout.preferredHeight: segmentedColumn.implicitHeight
+            visible: messageItem.hasSegmentedContent
+
+            property bool containerHovered: false
+
+            HoverHandler {
+                id: segmentedHover
+                onHoveredChanged: segmentedContainer.containerHovered = hovered
+            }
+
+            ColumnLayout {
+                id: segmentedColumn
+                anchors.left: parent.left
+                anchors.right: parent.right
+                spacing: messageItem.itemSpacing
+
+                Repeater {
+                    model: segmentModel
+                    delegate: Item {
+                        id: segDelegate
+                        readonly property bool isCode: model.segType === "code"
+                        Layout.fillWidth: isCode
+                        Layout.preferredWidth: isCode ? -1 : messageItem.width * messageItem.bubbleWidthMultiplier
+                        Layout.alignment: Qt.AlignLeft
+                        Layout.preferredHeight: segLoader.item ? segLoader.item.implicitHeight : 0
+
+                        Loader {
+                            id: segLoader
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            sourceComponent: segDelegate.isCode ? codeSegmentComponent : textSegmentComponent
+                            onLoaded: {
+                                if (segDelegate.isCode) {
+                                    item.code = Qt.binding(function() { return model.segContent; });
+                                    item.language = Qt.binding(function() { return model.segLanguage; });
+                                    item.isStreaming = Qt.binding(function() { return !model.segClosed && messageItem.isAwaitingResponse; });
+                                } else {
+                                    item.segText = Qt.binding(function() { return model.segContent; });
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Attachments (preserved if present on a segmented assistant message)
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: Kirigami.Units.smallSpacing
+                    visible: attachmentPaths.length > 0
+
+                    Repeater {
+                        model: attachmentPaths
+                        delegate: Loader {
+                            readonly property string filePath: modelData
+                            readonly property bool isImage: filePath.startsWith("data:") || Api.isImageFile(filePath)
+                            readonly property string fileName: filePath.startsWith("data:") ? "pasted_image.png" : filePath.split("/").pop()
+                            sourceComponent: isImage ? imageThumbnailComponent : genericFileComponent
+                        }
+                    }
+                }
+            }
+
+            Component {
+                id: textSegmentComponent
+                Rectangle {
+                    id: segBubble
+                    property string segText: ""
+                    implicitHeight: segTextLabel.implicitHeight + (messageItem.bubblePadding * 2)
+                    color: {
+                        var base = root.assistantColor;
+                        if (messageItem.isCompacted) {
+                            var lum = (0.299 * base.r + 0.587 * base.g + 0.114 * base.b);
+                            return lum < 0.5 ? Qt.lighter(base, 1.18) : Qt.tint(base, Qt.rgba(1, 1, 1, 0.35));
+                        }
+                        return base;
+                    }
+                    radius: Math.max(4, messageItem.bubblePadding / 2)
+                    border.color: Kirigami.Theme.alternateBackgroundColor
+                    border.width: 1
+
+                    Kirigami.SelectableLabel {
+                        id: segTextLabel
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.margins: messageItem.bubblePadding
+                        text: CodeBlocks.styleInlineCode(segBubble.segText, messageItem.inlineCodeColor, root.codeFontFamily)
+                        wrapMode: Text.Wrap
+                        font.family: root.uiFontFamily
+                        font.pointSize: root.uiFontPointSize
+                        color: messageItem.bubbleTextColor
+                        textFormat: Text.MarkdownText
+
+                        onLinkActivated: function(link) {
+                            if (link.startsWith("file://") && (link.endsWith(".svg") || link.indexOf(".svg?") !== -1)) {
+                                messageItem.imageViewRequested(link);
+                            } else {
+                                Qt.openUrlExternally(link);
+                            }
+                        }
+                    }
+                }
+            }
+
+            Component {
+                id: codeSegmentComponent
+                CodeBlock {}
+            }
+
+            // Message-level Action Buttons Toolbar for Segmented Assistant Message
+            Rectangle {
+                id: segmentedHoverToolbar
+                anchors.bottom: parent.bottom
+                anchors.right: parent.right
+                anchors.margins: Kirigami.Units.smallSpacing
+                implicitWidth: segActionRow.implicitWidth + (Kirigami.Units.smallSpacing * 2)
+                implicitHeight: segActionRow.implicitHeight + (Kirigami.Units.smallSpacing * 2)
+                radius: Math.max(4, messageItem.bubblePadding / 3)
+                color: Kirigami.Theme.backgroundColor
+                border.color: Kirigami.Theme.alternateBackgroundColor
+                border.width: 1
+                visible: segmentedContainer.containerHovered && !messageItem.isEditing
+                         && !messageItem.isAwaitingResponse
+                         && !(root && root.isLoading)
+                         && messageItem.strippedContent.length > 0
+                z: 10
+
+                RowLayout {
+                    id: segActionRow
+                    anchors.centerIn: parent
+                    spacing: 2
+
+                    PlasmaComponents.ToolButton {
+                        icon.name: "edit-copy"
+                        display: PlasmaComponents.ToolButton.IconOnly
+                        PlasmaComponents.ToolTip.text: i18n("Copy to clipboard")
+                        PlasmaComponents.ToolTip.delay: Kirigami.Units.toolTipDelay
+                        PlasmaComponents.ToolTip.visible: hovered && PlasmaComponents.ToolTip.text !== ""
+                        onClicked: {
+                            var temp = Qt.createQmlObject('import QtQuick 2.0; TextEdit { visible: false }', messageItem);
+                            temp.text = messageItem.strippedContent;
+                            temp.selectAll();
+                            temp.copy();
+                            temp.destroy();
+                        }
+                    }
+
+                    PlasmaComponents.ToolButton {
+                        icon.name: "document-edit"
+                        display: PlasmaComponents.ToolButton.IconOnly
+                        PlasmaComponents.ToolTip.text: i18n("Edit response")
+                        PlasmaComponents.ToolTip.delay: Kirigami.Units.toolTipDelay
+                        PlasmaComponents.ToolTip.visible: hovered && PlasmaComponents.ToolTip.text !== ""
+                        onClicked: {
+                            messageItem.editDraft = messageItem.content;
+                            messageItem.isEditing = true;
+                        }
+                    }
+
+                    PlasmaComponents.ToolButton {
+                        icon.name: "view-refresh"
+                        display: PlasmaComponents.ToolButton.IconOnly
+                        PlasmaComponents.ToolTip.text: i18n("Regenerate response")
+                        PlasmaComponents.ToolTip.delay: Kirigami.Units.toolTipDelay
+                        PlasmaComponents.ToolTip.visible: hovered && PlasmaComponents.ToolTip.text !== ""
+                        onClicked: messageItem.retryRequested(messageItem.messageIndex)
+                    }
+
+                    PlasmaComponents.ToolButton {
+                        visible: typeof root !== "undefined" && root.ttsEnabled
+                        icon.name: (typeof root !== "undefined" && root.isSpeaking && root.speakingMessageIndex === messageItem.messageIndex)
+                            ? "media-playback-stop"
+                            : "audio-volume-high"
+                        display: PlasmaComponents.ToolButton.IconOnly
+                        PlasmaComponents.ToolTip.text: (typeof root !== "undefined" && root.isSpeaking && root.speakingMessageIndex === messageItem.messageIndex)
+                            ? i18n("Stop reading")
+                            : i18n("Read aloud")
+                        PlasmaComponents.ToolTip.delay: Kirigami.Units.toolTipDelay
+                        PlasmaComponents.ToolTip.visible: hovered && PlasmaComponents.ToolTip.text !== ""
+                        onClicked: {
+                            if (typeof root !== "undefined") {
+                                if (root.isSpeaking && root.speakingMessageIndex === messageItem.messageIndex) {
+                                    root.stopSpeech();
+                                } else {
+                                    root.speakMessage(messageItem.content, messageItem.messageIndex, null, messageItem.ttsStyleHint);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
         Loader {
             visible: isToolPending
             Layout.fillWidth: true
