@@ -63,6 +63,7 @@ var presets = [
     { name: "Fireworks AI",                  url: "https://api.fireworks.ai/inference/v1" },
     { name: "Cerebras",                      url: "https://api.cerebras.ai/v1" },
     { name: "DeepInfra",                     url: "https://api.deepinfra.com/v1/openai" },
+    { name: "Cheaper Inference",             url: "https://api.cheaperinference.com/v1" },
     { name: "Cohere",                        url: "https://api.cohere.ai/compatibility/v1" },
     { name: "SambaNova",                     url: "https://api.sambanova.ai/v1" },
     { name: "Novita AI",                     url: "https://api.novita.ai/v3/openai" },
