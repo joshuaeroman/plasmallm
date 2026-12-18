@@ -118,6 +118,23 @@ Rectangle {
         }
     }
 
+    // Optional native KDE syntax highlighting (fails silently if org.kde.syntaxhighlighting is not installed)
+    Loader {
+        id: syntaxLoader
+        active: CodeBlocks.isSyntaxHighlightingAvailable() && !CodeBlocks.isPlainTextLanguage(codeBlock.language)
+        source: active ? Qt.resolvedUrl("SyntaxHighlighterBridge.qml") : ""
+        onStatusChanged: {
+            if (status === Loader.Error) {
+                CodeBlocks.markSyntaxHighlightingUnavailable();
+                active = false;
+            }
+        }
+        onLoaded: {
+            item.targetTextEdit = codeLabel;
+            item.language = Qt.binding(function() { return codeBlock.language; });
+        }
+    }
+
     function copyToClipboard(text) {
         if (typeof messageItem !== "undefined" && messageItem.copyToClipboard) {
             messageItem.copyToClipboard(text);
