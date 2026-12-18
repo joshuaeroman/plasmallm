@@ -34,9 +34,10 @@ function loadModule(relPath, extraScope = {}) {
     return sandbox;
 }
 
+const Utils = loadModule("../package/contents/ui/utils.js");
 const Chat = loadModule("../package/contents/ui/adapters/openai_chat.js", {
     ToolManager: {},
-    Utils: { isOpenRouterProvider: () => false, applyOpenRouterAttribution: () => {} },
+    Utils,
     i18n: (s) => s
 });
 
@@ -142,6 +143,23 @@ requests.shift().respond(200, JSON.stringify({
 }));
 eq(result.toolCalls && result.toolCalls.length, 1, "advertised fallback call reported");
 eq(result.assistantMsg && result.assistantMsg.tool_calls.length, 1, "assistant message carries the call");
+
+// Command Code Provider API requires CommandCode-Session-Id per conversation.
+send({ endpoint: "https://api.commandcode.ai/provider/v1", sessionId: "sess-cc-1" });
+let req = requests.shift();
+eq(req.headers["CommandCode-Session-Id"], "sess-cc-1", "commandcode endpoint sends CommandCode-Session-Id");
+
+send({ endpoint: "https://proxy.example/v1", providerName: "Command Code", sessionId: "sess-cc-2" });
+req = requests.shift();
+eq(req.headers["CommandCode-Session-Id"], "sess-cc-2", "commandcode provider name sends CommandCode-Session-Id");
+
+send({ endpoint: "https://api.commandcode.ai/provider/v1" });
+req = requests.shift();
+ok(!("CommandCode-Session-Id" in req.headers), "commandcode without sessionId omits header");
+
+send({ endpoint: "https://api.openai.com/v1", sessionId: "sess-other" });
+req = requests.shift();
+ok(!("CommandCode-Session-Id" in req.headers), "non-commandcode endpoint omits CommandCode-Session-Id");
 
 if (failed) {
     console.error(failed + " failure(s)");

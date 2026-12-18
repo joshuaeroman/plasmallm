@@ -42,6 +42,22 @@ function isOpenRouterProvider(providerName, endpoint) {
            isOpenRouterEndpoint(endpoint);
 }
 
+// Command Code Provider API host: commandcode.ai or *.commandcode.ai.
+function isCommandCodeHost(host) {
+    host = String(host || "").toLowerCase();
+    return host === "commandcode.ai" ||
+           (host.length > 15 && host.slice(-15) === ".commandcode.ai");
+}
+
+function isCommandCodeEndpoint(endpoint) {
+    return isCommandCodeHost(hostOf(endpoint));
+}
+
+function isCommandCodeProvider(providerName, endpoint) {
+    var pn = String(providerName || "").toLowerCase().replace(/[\s_-]+/g, "");
+    return pn.indexOf("commandcode") !== -1 || isCommandCodeEndpoint(endpoint);
+}
+
 // App-attribution headers for OpenRouter (public rankings/analytics): the
 // app URL and display name only, never message content. Applied only when
 // opts.attribution === true (so a call site that forgets to wire the setting

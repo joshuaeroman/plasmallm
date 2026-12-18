@@ -4,6 +4,7 @@
 */
 
 .import "../toolManager.js" as ToolManager
+.import "../utils.js" as Utils
 
 // Native Anthropic Messages API adapter (POST /v1/messages, GET /v1/models).
 // Translates the host's OpenAI-shaped neutral form to/from Anthropic wire
@@ -22,7 +23,8 @@ var displayName = "Anthropic";
 var ANTHROPIC_VERSION = "2023-06-01";
 
 var presets = [
-    { name: "Anthropic", url: "https://api.anthropic.com" }
+    { name: "Anthropic",    url: "https://api.anthropic.com" },
+    { name: "Command Code", url: "https://api.commandcode.ai/provider/v1" }
 ];
 
 // Anthropic has a single endpoint, so the provider preset dropdown is hidden;
@@ -38,18 +40,22 @@ var capabilities = {
     reasoningHelp: "Anthropic enables extended thinking when effort is not Off, using the token budget below. Temperature is forced to max while thinking."
 };
 
-function setHeaders(xhr, apiKey, opts) {
+function setHeaders(xhr, apiKey, endpoint, opts) {
     xhr.setRequestHeader("Content-Type", "application/json");
     xhr.setRequestHeader("anthropic-version", ANTHROPIC_VERSION);
     // Required when the API is called from a browser-like UA. QML XHR uses
     // Qt's network stack, but Anthropic's edge inspects the header server-side.
     xhr.setRequestHeader("anthropic-dangerous-direct-browser-access", "true");
+    var isCommandCode = Utils.isCommandCodeProvider(opts && opts.providerName, endpoint);
     if (apiKey && apiKey.length > 0) {
         xhr.setRequestHeader("x-api-key", apiKey);
-        // OpenCode Zen/Go document Bearer auth on every endpoint; native
-        // Anthropic only wants x-api-key. Send both when used as a gateway.
-        if (opts && opts.opencodeAuth)
+        // OpenCode Zen/Go and Command Code document Bearer auth on every
+        // endpoint; native Anthropic only wants x-api-key.
+        if ((opts && opts.opencodeAuth) || isCommandCode)
             xhr.setRequestHeader("Authorization", "Bearer " + apiKey);
+    }
+    if (opts && opts.sessionId && isCommandCode) {
+        xhr.setRequestHeader("CommandCode-Session-Id", opts.sessionId);
     }
     // Generic extra-headers path: callers (e.g. the OpenCode gateway) add
     // request headers via opts.extraHeaders = { "Name": value }.
@@ -67,11 +73,12 @@ function fetchModels(endpoint, apiKey, opts, callback) {
         opts = null;
     }
     var xhr = new XMLHttpRequest();
-    var url = endpoint.replace(/\/+$/, "") + "/v1/models";
+    var base = endpoint.replace(/\/+$/, "");
+    var url = /\/v1$/.test(base) ? (base + "/models") : (base + "/v1/models");
 
     xhr.open("GET", url);
     xhr.timeout = 30000;
-    setHeaders(xhr, apiKey, opts);
+    setHeaders(xhr, apiKey, endpoint, opts);
 
     xhr.ontimeout = function() {
         callback(i18n("Request timed out after 30 seconds"), null);
@@ -333,7 +340,7 @@ function sendStreaming(opts) {
 
     xhr.open("POST", url);
     xhr.timeout = 120000;
-    setHeaders(xhr, apiKey, opts);
+    setHeaders(xhr, apiKey, endpoint, opts);
 
     var pollTimer = null;
     var lastParseIndex = 0;
