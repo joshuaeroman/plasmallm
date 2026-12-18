@@ -144,7 +144,7 @@ Rectangle {
         QQC2.ScrollView {
             id: outputScroll
             readonly property bool horizontalScroll: toolBlock.toolName === "plm_run_command"
-            readonly property bool hasHorizontalOverflow: horizontalScroll && outputLabel.implicitWidth > outputScroll.availableWidth + 1
+            readonly property bool hasHorizontalOverflow: horizontalScroll && outputLabel.implicitWidth > width + 1
             visible: !toolBlock.isRunning && (toolBlock.stdout.length > 0 || toolBlock.stderr.length > 0)
             Layout.fillWidth: true
             Layout.maximumHeight: root.uiFontPointSize * 1.4 * 15
@@ -152,7 +152,7 @@ Rectangle {
                 outputLabel.implicitHeight + Kirigami.Units.smallSpacing * 2 + (hasHorizontalOverflow ? 14 : 0),
                 Layout.maximumHeight
             )
-            contentWidth: horizontalScroll ? Math.max(availableWidth, outputLabel.implicitWidth) : availableWidth
+            contentWidth: horizontalScroll ? outputLabel.implicitWidth : availableWidth
             QQC2.ScrollBar.horizontal.policy: horizontalScroll ? QQC2.ScrollBar.AsNeeded : QQC2.ScrollBar.AlwaysOff
 
             background: Rectangle {
@@ -172,7 +172,7 @@ Rectangle {
 
             Kirigami.SelectableLabel {
                 id: outputLabel
-                width: outputScroll.horizontalScroll ? Math.max(outputScroll.availableWidth, implicitWidth) : outputScroll.availableWidth
+                width: outputScroll.horizontalScroll ? Math.max(outputScroll.width, implicitWidth) : outputScroll.availableWidth
                 padding: Kirigami.Units.smallSpacing
                 readonly property string rawOutput: {
                     var t = toolBlock.stdout;
