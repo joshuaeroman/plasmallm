@@ -351,6 +351,123 @@ function styleInlineCode(text, textColor, fontFamily) {
     return resultLines.join("\n");
 }
 
+var _PLAIN_TEXT_LANGS = {
+    "text": true,
+    "txt": true,
+    "plaintext": true,
+    "plain": true,
+    "none": true
+};
+
+var _SYNTAX_ALIASES = {
+    "py": "Python",
+    "python": "Python",
+    "python3": "Python",
+    "js": "JavaScript",
+    "javascript": "JavaScript",
+    "mjs": "JavaScript",
+    "cjs": "JavaScript",
+    "jsx": "JavaScript React (JSX)",
+    "ts": "TypeScript",
+    "typescript": "TypeScript",
+    "tsx": "TypeScript React (TSX)",
+    "sh": "Bash",
+    "bash": "Bash",
+    "shell": "Bash",
+    "console": "Bash",
+    "zsh": "Zsh",
+    "fish": "Fish",
+    "c": "C",
+    "h": "C",
+    "cpp": "C++",
+    "c++": "C++",
+    "cxx": "C++",
+    "hpp": "C++",
+    "cs": "C#",
+    "csharp": "C#",
+    "rs": "Rust",
+    "rust": "Rust",
+    "go": "Go",
+    "golang": "Go",
+    "java": "Java",
+    "kt": "Kotlin",
+    "kotlin": "Kotlin",
+    "rb": "Ruby",
+    "ruby": "Ruby",
+    "php": "PHP/PHP",
+    "pl": "Perl",
+    "perl": "Perl",
+    "lua": "Lua",
+    "r": "R Script",
+    "swift": "Swift",
+    "qml": "QML",
+    "json": "JSON",
+    "jsonc": "JSON",
+    "yaml": "YAML",
+    "yml": "YAML",
+    "toml": "TOML",
+    "ini": "INI Files",
+    "xml": "XML",
+    "html": "HTML",
+    "htm": "HTML",
+    "css": "CSS",
+    "scss": "SCSS",
+    "less": "LESSCSS",
+    "sql": "SQL",
+    "md": "Markdown",
+    "markdown": "Markdown",
+    "diff": "Diff",
+    "patch": "Diff",
+    "dockerfile": "Dockerfile",
+    "docker": "Dockerfile",
+    "makefile": "Makefile",
+    "make": "Makefile",
+    "cmake": "CMake",
+    "cfm": "ColdFusion",
+    "cfml": "ColdFusion",
+    "coldfusion": "ColdFusion",
+    "cfc": "ColdFusion",
+    "nix": "Nix",
+    "zig": "Zig",
+    "haskell": "Haskell",
+    "hs": "Haskell",
+    "elixir": "Elixir",
+    "ex": "Elixir",
+    "erlang": "Erlang",
+    "scala": "Scala",
+    "dart": "Dart",
+    "groovy": "Groovy",
+    "powershell": "PowerShell",
+    "ps1": "PowerShell",
+    "latex": "LaTeX",
+    "tex": "LaTeX",
+    "graphql": "GraphQL",
+    "proto": "Protobuf",
+    "protobuf": "Protobuf"
+};
+
+function isPlainTextLanguage(lang) {
+    if (!lang) return true;
+    return !!_PLAIN_TEXT_LANGS[String(lang).trim().toLowerCase()];
+}
+
+var _syntaxHighlightingUnavailable = false;
+
+function isSyntaxHighlightingAvailable() {
+    return !_syntaxHighlightingUnavailable;
+}
+
+function markSyntaxHighlightingUnavailable() {
+    _syntaxHighlightingUnavailable = true;
+}
+
+function syntaxDefinitionName(lang) {
+    if (!lang) return "";
+    var key = String(lang).trim().toLowerCase();
+    if (_PLAIN_TEXT_LANGS[key]) return "";
+    return _SYNTAX_ALIASES[key] || String(lang).trim();
+}
+
 function iconForLanguage(lang) {
     if (!lang) return "code-context";
     var l = lang.toLowerCase();
