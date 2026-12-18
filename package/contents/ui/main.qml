@@ -27,6 +27,7 @@ import "legacyChatLoader.js" as LegacyChatLoader
 import "skills.js" as Skills
 import "memory.js" as Memory
 import "utils.js" as Utils
+import "ansi.js" as Ansi
 
 PlasmoidItem {
     id: root
@@ -4400,15 +4401,21 @@ PlasmoidItem {
             stdout = (stdout || "") + contextSummary;
         }
 
-        // Before building result string, truncate stdout at 8KB
+        // Strip ANSI escape sequences for LLM context while keeping raw ANSI in displayStdout.
+        // Only apply terminal CR overwrite normalization to plm_run_command so file tools keep raw CRs.
         var MAX_TOOL_OUTPUT = 8192;
-        if (stdout && stdout.length > MAX_TOOL_OUTPUT) {
-            stdout = stdout.substring(0, MAX_TOOL_OUTPUT) + "\n;;; (output truncated at " + MAX_TOOL_OUTPUT + " bytes)";
+        var MAX_DISPLAY_OUTPUT = 32768;
+        var rawStdout = stdout || "";
+        var isTerminalTool = (name === "plm_run_command");
+        var cleanStdout = isTerminalTool ? Ansi.normalizeCr(Ansi.stripAnsi(rawStdout)) : rawStdout;
+        var cleanStderr = stderr ? (isTerminalTool ? Ansi.normalizeCr(Ansi.stripAnsi(stderr)) : stderr) : "";
+        if (cleanStdout.length > MAX_TOOL_OUTPUT) {
+            cleanStdout = cleanStdout.substring(0, MAX_TOOL_OUTPUT) + "\n;;; (output truncated at " + MAX_TOOL_OUTPUT + " bytes)";
         }
 
         var result = header;
-        if (stdout) result += "\n" + stdout;
-        if (stderr) result += (stdout ? "\n" : "") + "stderr: " + stderr;
+        if (cleanStdout) result += "\n" + cleanStdout;
+        if (cleanStderr) result += (cleanStdout ? "\n" : "") + "stderr: " + cleanStderr;
 
         // Privacy: contract absolute home paths back to ~
         result = ToolManager.contractAllPaths(result, home, homeEnv);
@@ -4417,7 +4424,9 @@ PlasmoidItem {
         // system prompt's Active Skills section, so dumping thousands of
         // characters into the transcript window is pure noise.
         var displayContent = result;
-        var displayStdout = stdout || "";
+        var displayStdout = rawStdout.length > MAX_DISPLAY_OUTPUT
+            ? Ansi.truncateAnsi(rawStdout, MAX_DISPLAY_OUTPUT) + "\n;;; (output truncated at " + MAX_DISPLAY_OUTPUT + " bytes)"
+            : rawStdout;
         if (name === "plm_skill" && exitCode === 0) {
             displayStdout = i18n("Loaded '%1' skill — its full instructions were added to this conversation's context.", args.name || "");
             displayContent = "[" + name + "] " + displayStdout;
