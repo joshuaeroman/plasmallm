@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PlasmaLLM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-16 19:43-0400\n"
+"POT-Creation-Date: 2026-12-18 14:11-0500\n"
 "PO-Revision-Date: 2026-04-28 12:00-0400\n"
 "Last-Translator: Claude (machine translation)\n"
 "Language-Team: Japanese\n"
@@ -15,14 +15,41 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Color button"
+msgstr "カラーボタン"
+
+msgid "Current color is %1. This button will open a color chooser dialog."
+msgstr "現在の色は %1 です。このボタンを押すと色選択ダイアログが開きます。"
+
+msgid "Current color is %1."
+msgstr "現在の色は %1 です。"
+
+msgid ""
+"Decisions models cannot generate chat text. Use it as your active profile "
+"for single-shot evaluations, or select it as the Command Validator profile "
+"in Tools settings."
+msgstr ""
+"Decisionsモデルはチャットテキストを生成できません。単発の評価に使う場合はアク"
+"ティブなプロファイルとして使用し、コマンド検証に使う場合はツール設定でコマン"
+"ドバリデーターのプロファイルとして選択してください。"
+
 msgid "Request timed out after 30 seconds"
 msgstr "30秒後にリクエストがタイムアウトしました"
 
 msgid "Failed to parse models: %1"
 msgstr "モデルの解析に失敗しました: %1"
 
-msgid "Failed to fetch models: HTTP %1"
-msgstr "モデルの取得に失敗しました: HTTP %1"
+msgid "Failed to fetch models"
+msgstr "モデルの取得に失敗しました..."
+
+msgid "Authentication failed — check your API key (HTTP 400): %1"
+msgstr "認証に失敗しました — APIキーを確認してください (HTTP 400): %1"
+
+msgid "Authentication failed (HTTP %1) — check your API key: %2"
+msgstr "認証に失败しました (HTTP %1) — APIキーを確認してください: %2"
+
+msgid "no response — check your endpoint URL"
+msgstr "応答なし — エンドポイントURLを確認してください..."
 
 msgid "Invalid response format"
 msgstr "無効なレスポンス形式"
@@ -32,6 +59,21 @@ msgstr "レスポンスの解析に失敗しました: %1"
 
 msgid "Request timed out"
 msgstr "リクエストがタイムアウトしました"
+
+msgid "Request failed"
+msgstr "リクエストに失敗しました..."
+
+msgid ""
+"This model version does not support combining Native tools (Search/Code) "
+"with custom commands. Please select a newer model (e.g., Gemini 3+) or "
+"disable Native features in Settings."
+msgstr ""
+"このモデルバージョンは、ネイティブツール（検索/コード）とカスタムコマンドの組"
+"み合わせをサポートしていません。新しいモデル（例：Gemini 3+）を選択するか、設"
+"定でネイティブ機能を無効にしてください。"
+
+msgid "Failed to fetch models: HTTP %1"
+msgstr "モデルの取得に失敗しました: HTTP %1"
 
 msgid "Authentication failed (HTTP %1) — check your API key"
 msgstr "認証に失敗しました (HTTP %1) — APIキーを確認してください"
@@ -52,104 +94,8 @@ msgid "Request failed (no response) — check your endpoint URL"
 msgstr ""
 "リクエストに失敗しました（応答なし） — エンドポイントURLを確認してください..."
 
-msgid "Failed to fetch models"
-msgstr "モデルの取得に失敗しました..."
-
-msgid "Authentication failed — check your API key (HTTP 400): %1"
-msgstr "認証に失敗しました — APIキーを確認してください (HTTP 400): %1"
-
-msgid "Authentication failed (HTTP %1) — check your API key: %2"
-msgstr "認証に失败しました (HTTP %1) — APIキーを確認してください: %2"
-
-msgid "no response — check your endpoint URL"
-msgstr "応答なし — エンドポイントURLを確認してください..."
-
-msgid "Request failed"
-msgstr "リクエストに失敗しました..."
-
-msgid ""
-"This model version does not support combining Native tools (Search/Code) "
-"with custom commands. Please select a newer model (e.g., Gemini 3+) or "
-"disable Native features in Settings."
-msgstr ""
-"このモデルバージョンは、ネイティブツール（検索/コード）とカスタムコマンドの組"
-"み合わせをサポートしていません。新しいモデル（例：Gemini 3+）を選択するか、設"
-"定でネイティブ機能を無効にしてください。"
-
-msgid ""
-"Decisions models cannot generate chat text. Use it as your active profile "
-"for single-shot evaluations, or select it as the Command Validator profile "
-"in Tools settings."
-msgstr ""
-"Decisionsモデルはチャットテキストを生成できません。単発の評価に使う場合はアク"
-"ティブなプロファイルとして使用し、コマンド検証に使う場合はツール設定でコマン"
-"ドバリデーターのプロファイルとして選択してください。"
-
-msgid "No tasks configured. Add a task to create reusable prompt shortcuts."
-msgstr ""
-"タスクが設定されていません。再利用可能なプロンプトショートカットを作成するに"
-"はタスクを追加してください。"
-
-msgid "AUTO"
-msgstr "自動"
-
-msgid "Cancel"
-msgstr "キャンセル"
-
-msgid "Add Task"
-msgstr "タスクを追加"
-
-msgid "Task name"
-msgstr "タスク名"
-
-msgid "Prompt to send"
-msgstr "送信するプロンプト"
-
-msgid "Skip approvals"
-msgstr "承認をスキップ"
-
-msgid "Auto-submit task prompt to chat"
-msgstr "タスクプロンプトをチャットに自動送信"
-
-msgid "Update Task"
-msgstr "タスクを更新"
-
-msgid "Save Task"
-msgstr "タスクを保存"
-
-msgid "A task named \"%1\" already exists."
-msgstr "\"%1\"という名前のタスクは既に存在します。"
-
-msgid ""
-"Tasks are reusable prompt shortcuts. Use /task <name> in chat or the toolbar "
-"button to run them. Tasks with skip approvals enabled will run tools "
-"automatically."
-msgstr ""
-"タスクは再利用可能なプロンプトショートカットです。/task <名前> をチャットで使"
-"用するか、ツールバーボタンを使って実行します。承認スキップが有効なタスクは、"
-"ツールを自動的に実行します。"
-
 msgid "Ask before running"
 msgstr "実行前に確認"
-
-msgid "Error: URL must start with http:// or https://"
-msgstr "エラー：URLはhttp://またはhttps://で始まる必要があります"
-
-msgid "Error: content exceeds max write size (%1 bytes)"
-msgstr "エラー：コンテンツが最大書き込みサイズを超えています（%1バイト）"
-
-msgid ""
-"Error: Invalid HTTP method. Only GET, POST, PUT, DELETE, PATCH, HEAD, "
-"OPTIONS are allowed."
-msgstr ""
-"エラー: 無効なHTTPメソッドです。GET、POST、PUT、DELETE、PATCH、HEAD、OPTIONS"
-"のみが許可されています。"
-
-msgid "Search provider %1 not supported"
-msgstr "検索プロバイダー %1 はサポートされていません"
-
-msgid "Searching the web for: %1…"
-msgstr "ウェブを検索中：%1…"
 
 msgid ""
 "This tool allows the primary assistant to retrieve original transcripts from "
@@ -159,40 +105,6 @@ msgstr ""
 "このツールを使用すると、メインアシスタントが引用されたメッセージ範囲から元の"
 "会話記録を取得できます。コンテキスト圧縮が有効な場合、許可を求めずに自動的に"
 "実行されます。"
-
-msgid "No command provided."
-msgstr "コマンドが指定されていません。"
-
-msgid "Saved phrases:"
-msgstr "保存されたフレーズ:"
-
-msgid ""
-"Nothing remembered yet. The assistant can save phrases with its plm_edit_memory "
-"tool, or add them below."
-msgstr ""
-"まだ記憶されている内容はありません。アシスタントは plm_edit_memory ツールを使用し"
-"てフレーズを保存するか、以下から追加できます。"
-
-msgid "Edit"
-msgstr "編集"
-
-msgid "Save"
-msgstr "保存"
-
-msgid "Remove"
-msgstr "削除"
-
-msgid "Memory is full"
-msgstr "メモリがいっぱいです"
-
-msgid "Add a phrase…"
-msgstr "フレーズを追加…"
-
-msgid "Add"
-msgstr "追加"
-
-msgid "Manage and discover skills in the Skills settings page."
-msgstr "「スキル」設定ページでスキルを管理および検索します。"
 
 msgid "Ollama API"
 msgstr "Ollama API"
@@ -264,6 +176,9 @@ msgstr "Exa APIを介したLLMトリガーのニューラルウェブ検索を�
 msgid "Enables LLM-triggered web searches via Ollama's search API"
 msgstr "OllamaのSearch APIを介したLLMトリガーのウェブ検索を有効にする"
 
+msgid "Manage and discover skills in the Skills settings page."
+msgstr "「スキル」設定ページでスキルを管理および検索します。"
+
 msgid ""
 "Runs a .sh file inside a skill folder. Per-run approval is skipped only when "
 "that skill has “Allow running skill scripts without approval” checked on the "
@@ -272,6 +187,56 @@ msgstr ""
 "スキルフォルダー内の .sh ファイルを実行します。そのスキルで「スキル設定」ペー"
 "ジの「承認なしでのスキルのスクリプト実行を許可」がチェックされている場合の"
 "み、実行ごとの承認がスキップされます。"
+
+msgid "Saved phrases:"
+msgstr "保存されたフレーズ:"
+
+msgid ""
+"Nothing remembered yet. The assistant can save phrases with its "
+"plm_edit_memory tool, or add them below."
+msgstr ""
+"まだ記憶されている内容はありません。アシスタントは plm_edit_memory ツールを使"
+"用してフレーズを保存するか、以下から追加できます。"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Memory is full"
+msgstr "メモリがいっぱいです"
+
+msgid "Add a phrase…"
+msgstr "フレーズを追加…"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Error: URL must start with http:// or https://"
+msgstr "エラー：URLはhttp://またはhttps://で始まる必要があります"
+
+msgid ""
+"Error: Invalid HTTP method. Only GET, POST, PUT, DELETE, PATCH, HEAD, "
+"OPTIONS are allowed."
+msgstr ""
+"エラー: 無効なHTTPメソッドです。GET、POST、PUT、DELETE、PATCH、HEAD、OPTIONS"
+"のみが許可されています。"
+
+msgid "Search provider %1 not supported"
+msgstr "検索プロバイダー %1 はサポートされていません"
+
+msgid "Searching the web for: %1…"
+msgstr "ウェブを検索中：%1…"
+
+msgid "Error: content exceeds max write size (%1 bytes)"
+msgstr "エラー：コンテンツが最大書き込みサイズを超えています（%1バイト）"
+
+msgid "No command provided."
+msgstr "コマンドが指定されていません。"
 
 msgid "Ask before running commands from LLM"
 msgstr "LLMからのコマンドを実行する前に確認"
@@ -294,6 +259,21 @@ msgstr ""
 
 msgid "Note: This tool is not restricted by the path whitelist."
 msgstr "注意：このツールはパスホワイトリストによる制限を受けません。"
+
+msgid "Run commands in a PTY"
+msgstr "PTY 内でコマンドを実行"
+
+msgid "Not supported with the screen backend (uses standard stdout pipes)."
+msgstr ""
+"screen バックエンドではサポートされていません（標準の stdout パイプを使用しま"
+"す）。"
+
+msgid ""
+"Execute commands inside a pseudo-terminal (with pagers disabled via "
+"PAGER=cat). Uncheck to use standard stdout pipes."
+msgstr ""
+"擬似端末内でコマンドを実行します（PAGER=cat でページャーを無効化）。標準の "
+"stdout パイプを使用する場合はチェックを外してください。"
 
 msgid "Session Multiplexer"
 msgstr "セッションマルチプレクサー"
@@ -397,15 +377,6 @@ msgstr "テスト中…"
 
 msgid "Test Validator"
 msgstr "バリデーターをテスト"
-
-msgid "Color button"
-msgstr "カラーボタン"
-
-msgid "Current color is %1. This button will open a color chooser dialog."
-msgstr "現在の色は %1 です。このボタンを押すと色選択ダイアログが開きます。"
-
-msgid "Current color is %1."
-msgstr "現在の色は %1 です。"
 
 msgid "Microphone recording failed"
 msgstr "マイク録音に失敗しました"
@@ -518,261 +489,293 @@ msgstr "\"%1\" を使用"
 msgid "Fetching…"
 msgstr "取得中…"
 
-msgid "Stop command"
-msgstr "コマンドを停止"
+msgid "Speech-to-text is not configured"
+msgstr "音声認識が設定されていません"
 
-msgid "Open terminal attached to this session"
-msgstr "このセッションに接続されたターミナルを開く"
+msgid "Unknown STT backend: %1"
+msgstr "不明なSTTバックエンド: %1"
 
-msgid "Collapse result"
-msgstr "結果を折りたたむ"
+msgid "Whisper CLI runner is not available"
+msgstr "Whisper CLI ランナーは利用できません"
 
-msgid "Copy output"
-msgstr "出力をコピー"
+msgid "Could not build Whisper command"
+msgstr "Whisper コマンドを作成できませんでした"
 
-msgid ""
-"No custom tools configured. Add a custom tool to expose your own commands to "
-"the LLM."
-msgstr ""
-"カスタムツールが設定されていません。LLMに独自のコマンドを公開するカスタムツー"
-"ルを追加してください。"
+msgid "STT backend does not support model listing"
+msgstr "STTバックエンドはモデル一覧の取得をサポートしていません"
 
-msgid "Add Custom Tool"
-msgstr "カスタムツールを追加"
+msgid "New chat"
+msgstr "新しいチャット"
 
-msgid "Echoes back the message provided."
-msgstr "提供されたメッセージをエコーバックします。"
+msgid "Today"
+msgstr "今日"
 
-msgid "Tool name (e.g. systemctl_service)"
-msgstr "ツール名（例：systemctl_service）"
+msgid "Yesterday"
+msgstr "昨日"
 
-msgid "Description (instructs the LLM what this tool does)"
-msgstr "説明（このツールの機能をLLMに指示する）"
+msgid "Previous 7 days"
+msgstr "過去 7 日間"
 
-msgid "Command template (e.g. systemctl {action} {service})"
-msgstr "コマンドテンプレート（例：systemctl {action} {service}）"
+msgid "Older"
+msgstr "それ以前"
 
-msgid "Require Superuser (runs with pkexec)"
-msgstr "スーパーユーザーが必要（pkexecで実行）"
+msgid "No recent chats"
+msgstr "最近のチャットはありません"
 
-msgid "Auto-run tool (no confirmation dialog)"
-msgstr "ツールを自動実行（確認ダイアログなし）"
+msgid "Open history folder..."
+msgstr "履歴フォルダーを開く..."
 
-msgid "Collapse results"
-msgstr "結果を折りたたむ"
+msgid "Clear all history..."
+msgstr "すべての履歴を消去..."
 
-msgid ""
-"Show finished results as a small pill; click the pill to view the full "
-"output."
-msgstr ""
-"完了した結果を小さなピルとして表示します。ピルをクリックすると完全な出力が表"
-"示されます。"
+msgid "Approve the pending tool request"
+msgstr "保留中のツールリクエストを承認"
 
-msgid "Update Tool"
-msgstr "ツールを更新"
+msgid "Toggle skip approvals for this session"
+msgstr "このセッションの承認スキップを切り替え"
 
-msgid "Save Tool"
-msgstr "ツールを保存"
+msgid "Clear the chat"
+msgstr "チャットをクリア"
 
-msgid "A tool named \"%1\" already exists."
-msgstr "\"%1\" という名前のツールが既に存在します。"
+msgid "Close the panel"
+msgstr "パネルを閉じる"
 
-msgid ""
-"Custom tools allow you to expose your own commands to the LLM. Use "
-"placeholders like {variable} in the Command Template to define parameters "
-"the LLM can fill. Values provided by the LLM are automatically shell-escaped."
-msgstr ""
-"カスタムツールを使用すると、独自のコマンドをLLMに公開できます。コマンドテンプ"
-"レートで {variable} のようなプレースホルダーを使用して、LLMが入力できるパラ"
-"メーターを定義します。LLMが提供する値は自動的にシェルエスケープされます。"
+msgid "Copy conversation to clipboard"
+msgstr "会話をクリップボードにコピー"
 
-msgid "Enable skills"
-msgstr "スキルを有効にする"
+msgid "Deny the pending tool request"
+msgstr "保留中のツールリクエストを拒否"
 
-msgid ""
-"Skills are reusable instruction sets the model loads on demand via the skill "
-"tool. PlasmaLLM ships built-in skills (source: bundled). Add your own to "
-"~/.local/share/plasmallm/skills/ as a folder containing SKILL.md or a self-"
-"contained <name>.md file; a user skill with the same name overrides the "
-"bundled one."
-msgstr ""
-"スキルは、モデルが skill ツールを介してオンデマンドで読み込む再利用可能な指示"
-"セットです。PlasmaLLM には組み込みスキル（提供元: 同梱）が含まれています。"
-"~/.local/share/plasmallm/skills/ に SKILL.md を含むフォルダーまたは単一の自己"
-"完結型 <name>.md ファイルとして独自のスキルを追加できます。同名のユーザースキ"
-"ルは同梱のスキルを上書きします。"
+msgid "Open chat history folder"
+msgstr "チャット履歴フォルダーを開く"
 
-msgid ""
-"No skills discovered yet. Add a SKILL.md folder to the directory above or "
-"enable the extra directories below."
-msgstr ""
-"検出されたスキルはまだありません。上のディレクトリに SKILL.md フォルダーを追"
-"加するか、下部で追加のディレクトリを有効にしてください。"
+msgid "Show or switch model (/model <name>)"
+msgstr "モデルを表示または切り替え (/model <name>)"
 
-msgid "DISABLED"
-msgstr "無効"
+msgid "Start a new chat"
+msgstr "新しいチャットを開始"
 
-msgid "Allow running skill scripts without approval"
-msgstr "承認なしでのスキルのスクリプト実行を許可"
+msgid "Switch profile (/profile <name>)"
+msgstr "プロファイルを切り替え (/profile <名前>)"
 
-msgid "Refreshing…"
-msgstr "更新中…"
+msgid "Save chat to file"
+msgstr "チャットをファイルに保存"
 
-msgid "Refresh"
-msgstr "更新"
+msgid "Open settings"
+msgstr "設定を開く"
 
-msgid "Open Folder"
-msgstr "フォルダーを開く"
+msgid "List discovered skills and their status"
+msgstr "検出されたスキルとそのステータスを一覧表示"
 
-msgid "Open the skills directory in the file manager"
-msgstr "ファイルマネージャーでスキルディレクトリを開く"
+msgid "Run a saved task (/task <name>)"
+msgstr "保存したタスクを実行 (/task <name>)"
 
-msgid "Also scan ~/.claude/skills"
-msgstr "~/.claude/skills もスキャンする"
+msgid "Toggle Drive Desktop mode (starts handshake and auto mode)"
+msgstr "Drive Desktopモードを切り替える（ハンドシェイクと自動モードを開始）"
 
-msgid "Also scan ~/.agents/skills"
-msgstr "~/.agents/skills もスキャンする"
+msgid "Show sidebar"
+msgstr "サイドバーを表示"
 
-msgid "/absolute/path/to/skills"
-msgstr "/skills/への/絶対パス"
+msgid "Hide sidebar"
+msgstr "サイドバーを隠す"
 
-msgid "Save directory"
-msgstr "ディレクトリを保存"
-
-msgid "Add directory"
-msgstr "ディレクトリを追加"
+msgid "Toggle Full Auto Mode"
+msgstr "完全自動モードの切り替え"
 
 msgid ""
-"Enabled skills are advertised to the model by name and description; the "
-"model loads full instructions on demand with the skill tool. Loaded skill "
-"content is re-sent in full every turn and is never affected by context "
-"compaction. Toggles here are global (not per-profile)."
+"Toggle Full Auto Mode: When enabled, all tools run automatically for this "
+"session."
 msgstr ""
-"有効化されたスキルは名前と説明によってモデルに通知され、モデルは skill ツール"
-"を使用してオンデマンドで完全な指示を読み込みます。読み込まれたスキルの内容は"
-"毎ターン完全に再送信され、コンテキスト圧縮の影響を受けることはありません。こ"
-"こでの切り替えはグローバルです (プロファイルごとではありません)。"
+"完全自動モードの切り替え：有効にすると、このセッションのすべてのツールが自動"
+"的に実行されます。"
 
-msgid "System Info:"
-msgstr "システム情報:"
+msgid "Drive Desktop"
+msgstr "Drive Desktop"
 
-msgid "OS"
-msgstr "OS"
+msgid "Stop Driving Desktop (disconnect)"
+msgstr "デスクトップの操作を停止する（切断）"
 
-msgid "Shell"
-msgstr "シェル"
+msgid "Drive Desktop (starts handshake and enables auto mode)"
+msgstr "Drive Desktop（ハンドシェイクを開始し、自動モードを有効化）"
 
-msgid "Hostname"
-msgstr "ホスト名"
+msgid "Run a task"
+msgstr "タスクを実行"
 
-msgid "Kernel"
-msgstr "カーネル"
+msgid "Chat History"
+msgstr "チャット履歴"
 
-msgid "Desktop"
-msgstr "デスクトップ"
+msgid "Loading..."
+msgstr "読み込み中..."
 
-msgid "User"
-msgstr "ユーザー"
-
-msgid "CPU"
-msgstr "CPU"
-
-msgid "Memory"
-msgstr "メモリ"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Block Devices"
-msgstr "ブロックデバイス"
-
-msgid "Network"
-msgstr "ネットワーク"
-
-msgid "Locale"
-msgstr "ロケール"
-
-msgid "Date/Time"
-msgstr "日付/時刻"
-
-msgid "Template:"
-msgstr "テンプレート:"
+msgid "Clear All History"
+msgstr "すべての履歴を消去"
 
 msgid ""
-"This is the full system prompt sent to the model. Use {{placeholders}} to "
-"pull in dynamic content like system details, enabled tools, or desktop "
-"automation instructions. Anything else you write is used verbatim. Critical "
-"runtime instructions (driving, skip-approvals mode) are appended "
-"automatically when active, even if you remove their placeholder."
+"Are you sure you want to delete all chat history files? This action cannot "
+"be undone."
 msgstr ""
-"これはモデルに送信される完全なシステムプロンプトです。{{placeholders}}を使用"
-"して、システム詳細、有効なツール、デスクトップ自動化手順などの動的コンテンツ"
-"を取り込みます。それ以外に記述した内容はそのまま使用されます。重要な実行時指"
-"示（デスクトップ操作、承認スキップモード）は、プレースホルダーを削除した場合"
-"でも、有効時に自動的に追加されます。"
+"すべてのチャット履歴ファイルを削除してもよろしいですか？この操作は取り消せま"
+"せん。"
 
-msgid "System Prompt:"
-msgstr "システムプロンプト:"
+msgid "Clear All"
+msgstr "すべて消去"
 
-msgid "Write your system prompt here…"
-msgstr "ここにシステムプロンプトを入力…"
+msgid "Cancel"
+msgstr "キャンセル"
 
-msgid "Placeholders:"
-msgstr "プレースホルダー:"
-
-msgid "Enabled system info selected in the checklist above"
-msgstr "上のチェックリストで選択された有効なシステム情報"
-
-msgid "Enabled tool descriptions and guidelines from the Tools menu"
-msgstr "ツールメニューからの有効なツールの説明とガイドライン"
+msgid "Retry from this message?"
+msgstr "このメッセージから再試行しますか？"
 
 msgid ""
-"Available skills index and instructions for skills loaded this session (from "
-"the Skills settings page)"
+"This will remove %1 message(s) after this point and generate a new response."
 msgstr ""
-"利用可能なスキルのインデックスと、このセッションで読み込まれたスキルの指示 "
-"(「スキル」設定ページより)"
+"これにより、この後の%1件のメッセージが削除され、新しい応答が生成されます。"
+
+msgid "Retry"
+msgstr "再試行"
+
+msgid "Compacted Context Summary"
+msgstr "圧縮されたコンテキストの要約"
+
+#, javascript-format
+msgid "Compacted up to %1%2 • Citations active"
+msgstr "%1%2 まで圧縮済み • 引用は有効"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "No compaction summary available."
+msgstr "利用可能な圧縮要約はありません。"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Compacting…"
+msgstr "圧縮中…"
+
+msgid "Re-compact"
+msgstr "再圧縮"
+
+msgid "Incrementally compact new uncompacted conversation turns."
+msgstr "未圧縮の新しい会話ターンを段階的に圧縮します。"
+
+msgid "Recompact All"
+msgstr "すべて再圧縮"
 
 msgid ""
-"Persistent tmux or screen session multiplexer instructions (when active)"
+"Re-summarize the entire conversation from turn 1 from scratch, creating a "
+"fresh, unified compaction."
 msgstr ""
-"永続的な tmux または screen セッションマルチプレクサの指示（アクティブ時）"
+"第1ターンから会話全体を最初から要約し直し、新しく統一された圧縮を作成します。"
 
-msgid "Notice indicating skip-approvals mode (/auto) is active"
-msgstr "承認スキップモード（/auto）がアクティブであることを示す通知"
+msgid "Copy conversation"
+msgstr "会話をコピー"
 
-msgid "Desktop automation coordinates and guidelines (when driving)"
-msgstr "デスクトップ自動化の座標とガイドライン（操作時）"
+msgid "You"
+msgstr "あなた"
 
-msgid "Localization:"
-msgstr "ローカライゼーション:"
+msgid "Assistant"
+msgstr "アシスタント"
 
-msgid "Localize System Prompt"
-msgstr "システムプロンプトをローカライズ"
+msgid "Command"
+msgstr "コマンド"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "View compacted context summary"
+msgstr "圧縮されたコンテキストの要約を表示"
+
+msgid "Compacting context in background…"
+msgstr "バックグラウンドでコンテキストを圧縮中…"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Don't keep open"
+msgstr "開いたままにしない"
+
+msgid "Keep open"
+msgstr "開いたままにする"
+
+msgid "Dismiss"
+msgstr "閉じる"
+
+msgid "The user denied this tool call."
+msgstr "ユーザーがこのツール呼び出しを拒否しました。"
+
+msgid "Send a message to start chatting"
+msgstr "メッセージを送信してチャットを開始"
+
+msgid "Attach File"
+msgstr "ファイルを添付"
+
+msgid "Images (*.png *.jpg *.jpeg *.gif *.webp *.bmp *.svg)"
+msgstr "画像 (*.png *.jpg *.jpeg *.gif *.webp *.bmp *.svg)"
 
 msgid ""
-"Translate default prompt templates and dynamic system sections into your "
-"desktop language."
+"Text files (*.txt *.md *.json *.csv *.log *.xml *.yaml *.yml *.ini *.conf "
+"*.sh *.py *.js *.ts *.qml)"
 msgstr ""
-"デフォルトのプロンプトテンプレートと動的システムセクションをデスクトップ言語"
-"に翻訳します。"
+"テキストファイル (*.txt *.md *.json *.csv *.log *.xml *.yaml *.yml *.ini "
+"*.conf *.sh *.py *.js *.ts *.qml)"
 
-msgid ""
-"Note: Localizing system instructions and tools into non-English languages "
-"may reduce tool-calling reliability and instruction-following accuracy on "
-"some models."
-msgstr ""
-"注意: システムの指示やツールを英語以外の言語にローカライズすると、一部のモデ"
-"ルでツール呼び出しの信頼性や指示追従の精度が低下する可能性があります。"
+msgid "All files (*)"
+msgstr "すべてのファイル (*)"
 
-msgid "Actions:"
-msgstr "アクション:"
+msgid "Message input"
+msgstr "メッセージ入力"
 
-msgid "Reset to Default Template"
-msgstr "デフォルトテンプレートにリセット"
+msgid "Type a message…"
+msgstr "メッセージを入力…"
 
-msgid "Preview:"
-msgstr "プレビュー:"
+msgid "Initializing…"
+msgstr "初期化中…"
+
+msgid "AUTO"
+msgstr "自動"
+
+msgid "Attach file or image"
+msgstr "ファイルまたは画像を添付"
+
+msgid "Transcribing…"
+msgstr "文字起こし中…"
+
+msgid "Preparing…"
+msgstr "準備中…"
+
+msgid "Wait for the current reply"
+msgstr "現在の応答を待機中"
+
+msgid "Click to stop and send"
+msgstr "クリックして停止し送信"
+
+msgid "Release to send"
+msgstr "離して送信"
+
+msgid "Click to start"
+msgstr "クリックして開始"
+
+msgid "Hold to talk"
+msgstr "長押しして話す"
+
+msgid "Click to toggle, hold to talk"
+msgstr "クリックで切り替え、長押しで話す"
+
+msgid "Send"
+msgstr "送信"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Cancel LLM request"
+msgstr "LLMリクエストをキャンセル"
+
+msgid "Stop reading aloud"
+msgstr "読み上げを停止"
+
+msgid "Drop files here to attach"
+msgstr "ここにファイルをドロップして添付します"
 
 msgid "Tool Request: %1"
 msgstr "ツールリクエスト：%1"
@@ -802,278 +805,6 @@ msgstr "拒否"
 msgid "Approve"
 msgstr "承認"
 
-msgid "Loaded %1 skill"
-msgstr "%1 スキルを読み込みました"
-
-msgid "Yes"
-msgstr "はい"
-
-msgid "No"
-msgstr "いいえ"
-
-msgid "Uncertain"
-msgstr "不明"
-
-msgid "Voice message"
-msgstr "音声メッセージ"
-
-msgid "You"
-msgstr "あなた"
-
-msgid "Error"
-msgstr "エラー"
-
-msgid "Web Search"
-msgstr "ウェブ検索..."
-
-msgid "Assistant"
-msgstr "アシスタント"
-
-msgid "compacted"
-msgstr "圧縮済み"
-
-msgid ""
-"This message has been summarized into the compacted context. Citations "
-"active."
-msgstr ""
-"このメッセージは圧縮されたコンテキストに要約されました。引用は有効です。"
-
-msgid ""
-"Mathtext rendering fell back to Unicode replacement (matplotlib not "
-"installed or error occurred)"
-msgstr ""
-"Mathtext レンダリングは Unicode 置換にフォールバックしました (matplotlib がイ"
-"ンストールされていないか、エラーが発生しました)"
-
-msgid "Thinking"
-msgstr "思考中…"
-
-msgid "Searched for: %1"
-msgstr "検索した内容：%1"
-
-msgid "Show %1 results"
-msgstr "%1 件の結果を表示"
-
-msgid "Save & Retry"
-msgstr "保存して再試行"
-
-msgid "Copy to clipboard"
-msgstr "クリップボードにコピー"
-
-msgid "Edit message"
-msgstr "メッセージを編集"
-
-msgid "Edit response"
-msgstr "応答を編集"
-
-msgid "Retry from here"
-msgstr "ここから再試行"
-
-msgid "Regenerate response"
-msgstr "応答を再生成"
-
-msgid "Share output with assistant"
-msgstr "出力をアシスタントと共有"
-
-msgid "Stop reading"
-msgstr "読み上げを停止"
-
-msgid "Read aloud"
-msgstr "読み上げ"
-
-msgid "The model loaded this skill's instructions into context before acting."
-msgstr ""
-"モデルは動作を実行する前に、このスキルの指示をコンテキストに読み込みました。"
-
-msgid "Text to Speech"
-msgstr "音声読み上げ"
-
-msgid "Text-to-speech test completed successfully."
-msgstr "テキスト読み上げのテストが正常に完了しました。"
-
-msgid "TTS test failed (exit %1): %2"
-msgstr "TTSテストに失敗しました（終了コード %1）: %2"
-
-msgid "TTS test failed (exit %1)."
-msgstr "TTSテストに失敗しました（終了コード %1）。"
-
-msgid "Reused API key from Speech to Text."
-msgstr "音声認識の API キーを再利用しました。"
-
-msgid "Reused API key from General settings."
-msgstr "一般設定の API キーを再利用しました。"
-
-msgid "Reused API key from Chat profile (%1)."
-msgstr "チャットプロファイル（%1）の API キーを再利用しました。"
-
-msgid "API key saved to KWallet."
-msgstr "APIキーをKWalletに保存しました。"
-
-msgid "API key saved to local fallback."
-msgstr "APIキーをローカルフォールバックに保存しました。"
-
-msgid "Set an API endpoint first."
-msgstr "最初にAPIエンドポイントを設定してください。"
-
-msgid "Fetching TTS models…"
-msgstr "TTSモデルを取得中…"
-
-msgid "Loaded %1 TTS model(s)."
-msgstr "TTSモデルを %1 件読み込みました。"
-
-msgid "Hello! Text to speech is working in PlasmaLLM."
-msgstr "こんにちは！PlasmaLLM でテキスト読み上げが動作しています。"
-
-msgid "Text to Speech:"
-msgstr "テキスト読み上げ："
-
-msgid "Enable text-to-speech output"
-msgstr "テキスト読み上げ出力を有効にする"
-
-msgid ""
-"Enables speech synthesis. Messages can be read aloud using the speaker "
-"button on chat responses."
-msgstr ""
-"音声合成を有効にします。チャットの応答にあるスピーカーボタンで、メッセージを"
-"読み上げることができます。"
-
-msgid "Auto-read:"
-msgstr "自動読み上げ："
-
-msgid "Automatically read new assistant responses aloud"
-msgstr "新しいアシスタントの応答を自動的に読み上げる"
-
-msgid "Only auto-read when prompted with voice (STT)"
-msgstr "音声で話しかけた場合のみ自動読み上げ（STT）"
-
-msgid ""
-"When 'Only when prompted with voice' is checked, typed prompts won't trigger "
-"audio playback, but voice-dictated questions will speak the answer back."
-msgstr ""
-"「音声で話しかけた場合のみ」にチェックを入れると、キーボードで入力したプロン"
-"プトでは音声再生は行われませんが、音声で入力した質問には回答を読み上げます。"
-
-msgid "Don't output text until TTS is ready"
-msgstr "TTS の準備ができるまでテキストを出力しない"
-
-msgid ""
-"Hides response text while generating and preparing audio, displaying the "
-"response only when speech is ready to play."
-msgstr ""
-"生成と音声の準備中は応答テキストを非表示にし、再生の準備ができたときにのみ表"
-"示します。"
-
-msgid "Style / tone hint:"
-msgstr "スタイル / トーンのヒント："
-
-msgid "e.g. <sarcastic>, [whispering], <excited>"
-msgstr "例: <sarcastic>, [whispering], <excited>"
-
-msgid ""
-"Speech hint or tone directive (supported by Gemini and modern TTS "
-"endpoints). You can use tags like <sarcastic> or placeholders like [tone: "
-"sarcastic] {text}."
-msgstr ""
-"音声のヒントまたはトーン指示（Gemini や最新の TTS エンドポイントで対応）。"
-"<sarcastic> のようなタグや [tone: sarcastic] {text} のようなプレースホルダー"
-"を使用できます。"
-
-msgid "Allow agent to set their own tone/style"
-msgstr "エージェントが自身のトーン/スタイルを設定できるようにする"
-
-msgid ""
-"Exposes a tool allowing the assistant to dynamically adjust its speech style "
-"or emotion based on conversation context or user requests."
-msgstr ""
-"会話の文脈やユーザーの要求に応じて、アシスタントが話し方や感情を動的に調整で"
-"きるツールを提供します。"
-
-msgid "Synthesizer"
-msgstr "シンセサイザー"
-
-msgid "TTS backend:"
-msgstr "TTS バックエンド："
-
-msgid "Speech rate:"
-msgstr "話す速度："
-
-msgid "Speech pitch:"
-msgstr "声の高さ："
-
-msgid "Voice name:"
-msgstr "音声名："
-
-msgid "Default or specific voice (spd-say -L)"
-msgstr "既定または特定の音声（spd-say -L）"
-
-msgid "Language hint:"
-msgstr "言語ヒント:"
-
-msgid "Optional ISO code, e.g. en, de, fr"
-msgstr "任意の ISO コード（例: en, de, fr）"
-
-msgid "Provider preset:"
-msgstr "プロバイダーのプリセット："
-
-msgid "API Endpoint:"
-msgstr "APIエンドポイント:"
-
-msgid "API key:"
-msgstr "APIキー:"
-
-msgid "Provider API key"
-msgstr "プロバイダーAPIキー"
-
-msgid "Show/hide key"
-msgstr "キーの表示/非表示"
-
-msgid "Save API key"
-msgstr "APIキーを保存"
-
-msgid "Model:"
-msgstr "モデル:"
-
-msgid "Fetch TTS models"
-msgstr "TTS モデルを取得"
-
-msgid "Voice:"
-msgstr "音声："
-
-msgid "Audio format:"
-msgstr "音声フォーマット："
-
-msgid ""
-"Note: Gemini TTS requires 'pcm'. PlasmaLLM automatically converts the raw "
-"24kHz stream into playable WAV audio."
-msgstr ""
-"注: Gemini TTS には 'pcm' が必要です。PlasmaLLM は 24kHz の生ストリームを再生"
-"可能な WAV 音声に自動変換します。"
-
-msgid "Command / binary:"
-msgstr "コマンド / バイナリ："
-
-msgid "e.g. espeak-ng, piper"
-msgstr "例: espeak-ng, piper"
-
-msgid "Command template:"
-msgstr "コマンドテンプレート："
-
-msgid "e.g. echo {text} | piper --model en.onnx --output_raw | pw-play -"
-msgstr "例: echo {text} | piper --model en.onnx --output_raw | pw-play -"
-
-msgid ""
-"Placeholders: {text} (quoted text), {voice} (voice identifier), {rate} "
-"(speech rate). If omitted, text is appended."
-msgstr ""
-"プレースホルダー: {text}（引用されたテキスト）、{voice}（音声ID）、{rate}（話"
-"す速度）。省略した場合はテキストが末尾に追加されます。"
-
-msgid "Test:"
-msgstr "テスト:"
-
-msgid "Test Voice"
-msgstr "音声をテスト"
-
 msgid ""
 "Execute a shell command on the user's system and return its output. "
 "Guidelines:\n"
@@ -1091,9 +822,9 @@ msgid ""
 "- For auto-run tools: Be conservative and prefer read-only commands. If an "
 "action is potentially disruptive, describe it in plain text and wait for "
 "explicit user approval before calling the tool.\n"
-"- You MUST prefer other, more specific tools (like plm_read_file, plm_write_file, "
-"plm_search_files, etc.) if they can accomplish the task. Only use this tool if "
-"no other tool is suitable."
+"- You MUST prefer other, more specific tools (like plm_read_file, "
+"plm_write_file, plm_search_files, etc.) if they can accomplish the task. "
+"Only use this tool if no other tool is suitable."
 msgstr ""
 "ユーザーのシステム上でシェルコマンドを実行し、その出力を返します。ガイドライ"
 "ン:\n"
@@ -1112,9 +843,9 @@ msgstr ""
 "- 自動実行ツールの場合: 慎重になり、読み取り専用コマンドを優先してください。"
 "アクションが中断を伴う可能性がある場合は、プレーンテキストで説明し、ツールを"
 "呼び出す前にユーザーの明示的な承認を待ってください。\n"
-"- タスクを達成できる場合は、より具体的な他のツール（plm_read_file、plm_write_file、"
-"plm_search_files など）を必ず優先してください。他のツールが適していない場合にの"
-"み、このツールを使用してください。"
+"- タスクを達成できる場合は、より具体的な他のツール（plm_read_file、"
+"plm_write_file、plm_search_files など）を必ず優先してください。他のツールが適"
+"していない場合にのみ、このツールを使用してください。"
 
 msgid ""
 "Read the contents of a file at the specified path. Access is restricted to "
@@ -1179,6 +910,124 @@ msgstr ""
 "コマンドの実行前に、あなたの理由がコマンドと照合して検証され、コマンドのシェ"
 "ル構文エラーがチェックされます。どちらかのチェックに失敗したコマンドは拒否さ"
 "れます。"
+
+msgid "Profile Header:"
+msgstr "プロファイルヘッダー:"
+
+msgid "Show provider and model in profile header"
+msgstr "プロファイルヘッダーにプロバイダーとモデルを表示"
+
+msgid "Chat Spacing: %1px"
+msgstr "チャット間隔: %1px"
+
+msgid "Compact"
+msgstr "コンパクト"
+
+msgid "Spacious"
+msgstr "ゆったり"
+
+msgid "Chat Labels:"
+msgstr "チャットのラベル:"
+
+msgid "User label:"
+msgstr "ユーザーのラベル:"
+
+msgid "Assistant label:"
+msgstr "アシスタントのラベル:"
+
+msgid "Use model name as assistant label"
+msgstr "モデル名をアシスタントのラベルとして使用する"
+
+msgid "Chat Colors:"
+msgstr "チャットの色:"
+
+msgid "Use custom user color"
+msgstr "ユーザーの色をカスタマイズする"
+
+msgid "Use custom assistant color"
+msgstr "アシスタントの色をカスタマイズする"
+
+msgid "UI Font:"
+msgstr "UIフォント："
+
+msgid "Use custom UI font"
+msgstr "カスタムUIフォントを使用"
+
+msgid "Code Font:"
+msgstr "コードフォント："
+
+msgid "Use custom code font"
+msgstr "カスタムコードフォントを使用"
+
+msgid "Thoughts Font:"
+msgstr "思考フォント："
+
+msgid "Use custom thoughts font"
+msgstr "カスタム思考フォントを使用"
+
+msgid "LaTeX Rendering:"
+msgstr "LaTeX レンダリング:"
+
+msgid "Leave as TeX"
+msgstr "TeX のまま残す"
+
+msgid "Replace with Unicode (Default)"
+msgstr "Unicode で置換 (デフォルト)"
+
+msgid "Mathtext"
+msgstr "Mathtext"
+
+msgid "Mathtext (python3-matplotlib missing)"
+msgstr "Mathtext (python3-matplotlib が見つかりません)"
+
+msgid "Header Icons:"
+msgstr "ヘッダーアイコン:"
+
+msgid "Profile Header"
+msgstr "プロファイルヘッダー"
+
+msgid "Always show Tasks"
+msgstr "タスクを常に表示"
+
+msgid "Always show Auto Toggle"
+msgstr "自動切り替えを常に表示"
+
+msgid "Show History"
+msgstr "履歴を表示"
+
+msgid "History placement:"
+msgstr "履歴の配置:"
+
+msgid "Auto"
+msgstr "自動"
+
+msgid "Header button"
+msgstr "ヘッダーのボタン"
+
+msgid "Sidebar"
+msgstr "サイドバー"
+
+msgid ""
+"Auto shows the sidebar when it fits beside the chat. Sidebar always shows it "
+"and widens the minimum size to fit both."
+msgstr ""
+"自動: チャットの横に収まる場合にサイドバーを表示します。サイドバー: 常に表示"
+"し、両方が収まるように最小サイズを広げます。"
+
+msgid "Show Copy conversation"
+msgstr "会話のコピーを表示"
+
+msgid "Show Context compaction summary"
+msgstr "コンテキスト圧縮の要約を表示"
+
+msgid "Show New chat"
+msgstr "新しいチャットを表示"
+
+msgid "Show Settings"
+msgstr "設定を表示"
+
+msgid "Show Pin"
+msgstr "ピンを表示"
 
 msgid "Context Compaction"
 msgstr "コンテキスト圧縮"
@@ -1304,6 +1153,419 @@ msgstr "圧縮接続をテスト"
 msgid "Model Summary Response:"
 msgstr "モデル要約応答:"
 
+msgid ""
+"No custom tools configured. Add a custom tool to expose your own commands to "
+"the LLM."
+msgstr ""
+"カスタムツールが設定されていません。LLMに独自のコマンドを公開するカスタムツー"
+"ルを追加してください。"
+
+msgid "Add Custom Tool"
+msgstr "カスタムツールを追加"
+
+msgid "Echoes back the message provided."
+msgstr "提供されたメッセージをエコーバックします。"
+
+msgid "Tool name (e.g. systemctl_service)"
+msgstr "ツール名（例：systemctl_service）"
+
+msgid "Description (instructs the LLM what this tool does)"
+msgstr "説明（このツールの機能をLLMに指示する）"
+
+msgid "Command template (e.g. systemctl {action} {service})"
+msgstr "コマンドテンプレート（例：systemctl {action} {service}）"
+
+msgid "Require Superuser (runs with pkexec)"
+msgstr "スーパーユーザーが必要（pkexecで実行）"
+
+msgid "Auto-run tool (no confirmation dialog)"
+msgstr "ツールを自動実行（確認ダイアログなし）"
+
+msgid "Collapse results"
+msgstr "結果を折りたたむ"
+
+msgid ""
+"Show finished results as a small pill; click the pill to view the full "
+"output."
+msgstr ""
+"完了した結果を小さなピルとして表示します。ピルをクリックすると完全な出力が表"
+"示されます。"
+
+msgid "Update Tool"
+msgstr "ツールを更新"
+
+msgid "Save Tool"
+msgstr "ツールを保存"
+
+msgid "A tool named \"%1\" already exists."
+msgstr "\"%1\" という名前のツールが既に存在します。"
+
+msgid ""
+"Custom tools allow you to expose your own commands to the LLM. Use "
+"placeholders like {variable} in the Command Template to define parameters "
+"the LLM can fill. Values provided by the LLM are automatically shell-escaped."
+msgstr ""
+"カスタムツールを使用すると、独自のコマンドをLLMに公開できます。コマンドテンプ"
+"レートで {variable} のようなプレースホルダーを使用して、LLMが入力できるパラ"
+"メーターを定義します。LLMが提供する値は自動的にシェルエスケープされます。"
+
+msgid "Failed to fetch gcloud token (exit %1): %2"
+msgstr "gcloudトークンを取得できませんでした（終了コード %1）：%2"
+
+msgid "New Profile"
+msgstr "新しいプロファイル"
+
+msgid "%1 (Copy)"
+msgstr "%1 (コピー)"
+
+msgid "Profile:"
+msgstr "プロファイル:"
+
+msgid "Rename Profile"
+msgstr "プロファイルの名前変更"
+
+msgid "Duplicate Profile"
+msgstr "プロファイルの複製"
+
+msgid "Delete Profile"
+msgstr "プロファイルの削除"
+
+msgid "Profile Name"
+msgstr "プロファイル名"
+
+msgid "Rename"
+msgstr "名前変更"
+
+msgid "Adapter:"
+msgstr "アダプター:"
+
+msgid "Exa does not support tool use"
+msgstr "Exaはツールの使用をサポートしていません"
+
+msgid ""
+"Decisions profiles evaluate each message once and reply with a verdict and "
+"confidence. They have no conversation memory, system prompt, or tools. They "
+"can also be selected as the Command Validator in Tools settings."
+msgstr ""
+"Decisionsプロファイルは各メッセージを一度だけ評価し、判定と信頼度を返します。"
+"会話メモリ、システムプロンプト、ツールはありません。ツール設定でコマンドバリ"
+"データーとして選択することもできます。"
+
+msgid "Platform:"
+msgstr "プラットフォーム:"
+
+msgid "Google AI Studio"
+msgstr "Google AI Studio"
+
+msgid "Google Cloud Agent Platform (Vertex AI)"
+msgstr "Google Cloud Agent Platform (Vertex AI)"
+
+msgid "Authentication:"
+msgstr "認証:"
+
+msgid "API Key (Express Mode)"
+msgstr "APIキー（エクスプレスモード）"
+
+msgid "Google Cloud CLI (gcloud)"
+msgstr "Google Cloud CLI (gcloud)"
+
+msgid ""
+"gcloud CLI not found. Please install it to use this authentication method."
+msgstr ""
+"gcloud CLIが見つかりません。この認証方法を使用するにはインストールしてくださ"
+"い。"
+
+msgid "API Variant:"
+msgstr "APIバリアント:"
+
+msgid "Legacy (generateContent)"
+msgstr "レガシー（generateContent）"
+
+msgid "Interactions API (Stateful)"
+msgstr "Interactions API（ステートフル）"
+
+msgid "Project ID:"
+msgstr "プロジェクトID:"
+
+msgid "Location:"
+msgstr "場所:"
+
+msgid "Provider:"
+msgstr "プロバイダー:"
+
+msgid "API Endpoint:"
+msgstr "APIエンドポイント:"
+
+msgid "Model:"
+msgstr "モデル:"
+
+msgid "API Key:"
+msgstr "APIキー:"
+
+msgid "Paste short-lived access token"
+msgstr "短命アクセストークンを貼り付け"
+
+msgid "Paste OpenCode API key"
+msgstr "OpenCode APIキーを貼り付け"
+
+msgid "Optional - for OpenAI, etc."
+msgstr "オプション – OpenAIなど用"
+
+msgid "Stored in KDE Wallet"
+msgstr "KDE Walletに保存済み"
+
+msgid "KDE Wallet unavailable — key stored in config file"
+msgstr "KDE Walletが利用不可 — キーは設定ファイルに保存されました"
+
+#, javascript-format
+msgid "Temperature: %1%"
+msgstr "温度: %1%"
+
+msgid "Precise"
+msgstr "正確"
+
+msgid "Creative"
+msgstr "創造的"
+
+msgid "Max Tokens:"
+msgstr "最大トークン数:"
+
+msgid "Thinking:"
+msgstr "思考:"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "High"
+msgstr "高"
+
+msgid "Send reasoning via model_options"
+msgstr "model_options 経由で推論を送信"
+
+msgid ""
+"Some gateways (for example Hermes Agent) read reasoning from model_options "
+"instead of the top-level reasoning_effort field. Enable only for endpoints "
+"that expect it; other APIs may reject the unknown field."
+msgstr ""
+"一部のゲートウェイ（例: Hermes Agent）はトップレベルの reasoning_effort "
+"フィールドではなく model_options から推論を読み取ります。これを想定するエンド"
+"ポイントでのみ有効にしてください。他の API では不明なフィールドとして拒否され"
+"る場合があります。"
+
+msgid "Thinking budget:"
+msgstr "思考バジェット:"
+
+msgid "Show thoughts in chat (collapsible)"
+msgstr "チャットに思考を表示（折りたたみ可能）"
+
+msgid ""
+"When enabled, the model's reasoning is shown above each reply with a "
+"collapsible header. Round-trip of signed thoughts to the API still happens "
+"regardless of this setting."
+msgstr ""
+"有効にすると、モデルの推論が各返答の上に折りたたみ可能なヘッダーで表示されま"
+"す。署名された思考のAPIへの往復は、この設定に関係なく行われます。"
+
+msgid "Use Responses API"
+msgstr "Responses APIを使用"
+
+msgid ""
+"Required to surface reasoning content on OpenAI / Poe / OpenRouter / Azure "
+"(POSTs to /v1/responses instead of /v1/chat/completions). Auto-set when "
+"picking a preset."
+msgstr ""
+"OpenAI / Poe / OpenRouter / Azureで推論コンテンツを表示するために必要です（/"
+"v1/chat/completionsの代わりに/v1/responsesにPOSTします）。プリセット選択時に"
+"自動設定されます。"
+
+msgid "Enable OpenRouter attribution"
+msgstr "OpenRouter の帰属表示を有効にする"
+
+msgid ""
+"OpenRouter usage is credited to PlasmaLLM in its public app rankings while "
+"requests include only the app name and URL. Uncheck to stop sending these "
+"headers."
+msgstr ""
+"OpenRouter の利用は、公開されているアプリのランキングで PlasmaLLM に帰属され"
+"ます。リクエストにはアプリ名と URL のみが含まれます。送信を停止するにはチェッ"
+"クを外してください。"
+
+msgid ""
+"OpenRouter attribution lets OpenRouter see that you used PlasmaLLM to access "
+"their API. Nothing about your conversations is shared."
+msgstr ""
+"OpenRouter の帰属表示により、PlasmaLLM を使って API にアクセスしたことが "
+"OpenRouter に伝わります。会話内容が共有されることはありません。"
+
+msgid "Attachments:"
+msgstr "添付ファイル:"
+
+msgid "Resize image attachments"
+msgstr "画像添付ファイルのサイズ変更"
+
+msgid ""
+"Resizes large image attachments to fit within 800x600 before sending, "
+"reducing upload size and context tokens."
+msgstr ""
+"送信前に大きな画像添付ファイルを800x600以内に収まるように縮小し、アップロード"
+"サイズとコンテキストトークン数を削減します。"
+
+msgid "Chat History:"
+msgstr "チャット履歴:"
+
+msgid "Auto-save chat history"
+msgstr "チャット履歴を自動保存"
+
+msgid "Saves to ~/.local/share/plasmallm/chats/"
+msgstr "~/.local/share/plasmallm/chats/ に保存"
+
+msgid "Notifications:"
+msgstr "通知:"
+
+msgid "Show notifications when minimized"
+msgstr "最小化時に通知を表示する"
+
+msgid ""
+"Show system notifications for incoming messages and tool calls when the chat "
+"window is minimized or closed."
+msgstr ""
+"チャットウィンドウが最小化または閉じられているときに、受信メッセージとツール"
+"呼び出しのシステム通知を表示します。"
+
+msgid "Save format:"
+msgstr "保存形式:"
+
+msgid "Plain text (.txt)"
+msgstr "プレーンテキスト (.txt)"
+
+msgid "Structured (.jsonl)"
+msgstr "構造化 (.jsonl)"
+
+msgid "Open Folder"
+msgstr "フォルダーを開く"
+
+msgid "Open the folder where chat histories are saved"
+msgstr "チャット履歴が保存されているフォルダーを開きます"
+
+msgid "Summarize chats:"
+msgstr "チャットを要約:"
+
+msgid "First message only"
+msgstr "最初のメッセージのみ"
+
+msgid "Re-summarize as the chat grows"
+msgstr "チャットの進行に合わせて再要約"
+
+msgid "Re-summarize every:"
+msgstr "再要約の間隔:"
+
+msgid "user message (every message)"
+msgstr "件のユーザーメッセージ (毎回)"
+
+msgid "user messages"
+msgstr "件のユーザーメッセージ"
+
+msgid "Summary profile:"
+msgstr "要約に使うプロファイル:"
+
+msgid ""
+"Sends the first message and the start of recent ones to the chosen profile "
+"to title chats in history."
+msgstr ""
+"最初のメッセージと最近のメッセージの冒頭を選択したプロファイルに送り、履歴の"
+"チャットにタイトルを付けます。"
+
+msgid "Needs auto-saved history in the Structured (.jsonl) format."
+msgstr "構造化形式 (.jsonl) での履歴の自動保存が必要です。"
+
+msgid "Auto-clear:"
+msgstr "自動クリア:"
+
+msgid "Disabled"
+msgstr "無効"
+
+msgid "Instant (always clear when panel opens)"
+msgstr "即時（パネルを開くたびにクリア）"
+
+msgid "After"
+msgstr "後"
+
+msgid "seconds"
+msgstr "秒"
+
+msgid "minutes"
+msgstr "分"
+
+msgid "Enable skills"
+msgstr "スキルを有効にする"
+
+msgid ""
+"Skills are reusable instruction sets the model loads on demand via the skill "
+"tool. PlasmaLLM ships built-in skills (source: bundled). Add your own to "
+"~/.local/share/plasmallm/skills/ as a folder containing SKILL.md or a self-"
+"contained <name>.md file; a user skill with the same name overrides the "
+"bundled one."
+msgstr ""
+"スキルは、モデルが skill ツールを介してオンデマンドで読み込む再利用可能な指示"
+"セットです。PlasmaLLM には組み込みスキル（提供元: 同梱）が含まれています。"
+"~/.local/share/plasmallm/skills/ に SKILL.md を含むフォルダーまたは単一の自己"
+"完結型 <name>.md ファイルとして独自のスキルを追加できます。同名のユーザースキ"
+"ルは同梱のスキルを上書きします。"
+
+msgid ""
+"No skills discovered yet. Add a SKILL.md folder to the directory above or "
+"enable the extra directories below."
+msgstr ""
+"検出されたスキルはまだありません。上のディレクトリに SKILL.md フォルダーを追"
+"加するか、下部で追加のディレクトリを有効にしてください。"
+
+msgid "DISABLED"
+msgstr "無効"
+
+msgid "Allow running skill scripts without approval"
+msgstr "承認なしでのスキルのスクリプト実行を許可"
+
+msgid "Refreshing…"
+msgstr "更新中…"
+
+msgid "Refresh"
+msgstr "更新"
+
+msgid "Open the skills directory in the file manager"
+msgstr "ファイルマネージャーでスキルディレクトリを開く"
+
+msgid "Also scan ~/.claude/skills"
+msgstr "~/.claude/skills もスキャンする"
+
+msgid "Also scan ~/.agents/skills"
+msgstr "~/.agents/skills もスキャンする"
+
+msgid "/absolute/path/to/skills"
+msgstr "/skills/への/絶対パス"
+
+msgid "Save directory"
+msgstr "ディレクトリを保存"
+
+msgid "Add directory"
+msgstr "ディレクトリを追加"
+
+msgid ""
+"Enabled skills are advertised to the model by name and description; the "
+"model loads full instructions on demand with the skill tool. Loaded skill "
+"content is re-sent in full every turn and is never affected by context "
+"compaction. Toggles here are global (not per-profile)."
+msgstr ""
+"有効化されたスキルは名前と説明によってモデルに通知され、モデルは skill ツール"
+"を使用してオンデマンドで完全な指示を読み込みます。読み込まれたスキルの内容は"
+"毎ターン完全に再送信され、コンテキスト圧縮の影響を受けることはありません。こ"
+"こでの切り替えはグローバルです (プロファイルごとではありません)。"
+
 msgid "Speech to Text"
 msgstr "音声認識 (STT)"
 
@@ -1343,6 +1605,12 @@ msgstr ""
 "Whisper CLI テストに失敗しました (終了コード %1)。コマンドを確認してくださ"
 "い。"
 
+msgid "API key saved to KWallet."
+msgstr "APIキーをKWalletに保存しました。"
+
+msgid "API key saved to local fallback."
+msgstr "APIキーをローカルフォールバックに保存しました。"
+
 msgid "Checking whether “%1” is downloaded…"
 msgstr "“%1” がダウンロードされているか確認中…"
 
@@ -1354,6 +1622,9 @@ msgstr "Whisper CLI をテスト中…"
 
 msgid "Loaded %1 STT model(s)."
 msgstr "%1 個のSTTモデルを読み込みました。"
+
+msgid "Set an API endpoint first."
+msgstr "最初にAPIエンドポイントを設定してください。"
 
 msgid "Fetching STT models…"
 msgstr "STTモデルを取得中…"
@@ -1373,12 +1644,6 @@ msgstr ""
 
 msgid "Mic button:"
 msgstr "マイクボタン:"
-
-msgid "Auto"
-msgstr "自動"
-
-msgid "Hold to talk"
-msgstr "長押しして話す"
 
 msgid "Toggle"
 msgstr "切り替え"
@@ -1410,9 +1675,6 @@ msgstr "文字起こし"
 msgid "STT backend:"
 msgstr "STTバックエンド:"
 
-msgid "Provider:"
-msgstr "プロバイダー:"
-
 msgid "Endpoint:"
 msgstr "エンドポイント:"
 
@@ -1426,6 +1688,15 @@ msgstr ""
 "OpenRouterは文字起こしモダリティ経由でのみSTTモデルを一覧表示します（このペー"
 "ジはその処理を行います）。"
 
+msgid "API key:"
+msgstr "APIキー:"
+
+msgid "Provider API key"
+msgstr "プロバイダーAPIキー"
+
+msgid "Save API key"
+msgstr "APIキーを保存"
+
 msgid "Command:"
 msgstr "コマンド:"
 
@@ -1435,6 +1706,9 @@ msgid ""
 msgstr ""
 "そのまま挿入されるコマンドプレフィックス。例: whisper, python3 -m whisper, "
 "toolbox run whisper。"
+
+msgid "Test:"
+msgstr "テスト:"
 
 msgid "Test CLI"
 msgstr "CLI をテスト"
@@ -1460,25 +1734,6 @@ msgstr "--fp16 True を使用 (GPU)"
 msgid "OpenRouter:"
 msgstr "OpenRouter："
 
-msgid "Enable OpenRouter attribution"
-msgstr "OpenRouter の帰属表示を有効にする"
-
-msgid ""
-"OpenRouter usage is credited to PlasmaLLM in its public app rankings while "
-"requests include only the app name and URL. Uncheck to stop sending these "
-"headers."
-msgstr ""
-"OpenRouter の利用は、公開されているアプリのランキングで PlasmaLLM に帰属され"
-"ます。リクエストにはアプリ名と URL のみが含まれます。送信を停止するにはチェッ"
-"クを外してください。"
-
-msgid ""
-"OpenRouter attribution lets OpenRouter see that you used PlasmaLLM to access "
-"their API. Nothing about your conversations is shared."
-msgstr ""
-"OpenRouter の帰属表示により、PlasmaLLM を使って API にアクセスしたことが "
-"OpenRouter に伝わります。会話内容が共有されることはありません。"
-
 msgid "Threads:"
 msgstr "スレッド数:"
 
@@ -1502,11 +1757,173 @@ msgstr "オプション、そのまま追加されます"
 msgid "Options"
 msgstr "オプション"
 
+msgid "Language hint:"
+msgstr "言語ヒント:"
+
 msgid "Optional, e.g. en or ja (empty = auto)"
 msgstr "省略可能、例: ja または en (空 = 自動)"
 
 msgid "Max recording (seconds):"
 msgstr "最大録音時間 (秒):"
+
+msgid "System Info:"
+msgstr "システム情報:"
+
+msgid "OS"
+msgstr "OS"
+
+msgid "Shell"
+msgstr "シェル"
+
+msgid "Hostname"
+msgstr "ホスト名"
+
+msgid "Kernel"
+msgstr "カーネル"
+
+msgid "Desktop"
+msgstr "デスクトップ"
+
+msgid "User"
+msgstr "ユーザー"
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "Memory"
+msgstr "メモリ"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "Block Devices"
+msgstr "ブロックデバイス"
+
+msgid "Network"
+msgstr "ネットワーク"
+
+msgid "Locale"
+msgstr "ロケール"
+
+msgid "Date/Time"
+msgstr "日付/時刻"
+
+msgid "Template:"
+msgstr "テンプレート:"
+
+msgid ""
+"This is the full system prompt sent to the model. Use {{placeholders}} to "
+"pull in dynamic content like system details, enabled tools, or desktop "
+"automation instructions. Anything else you write is used verbatim. Critical "
+"runtime instructions (driving, skip-approvals mode) are appended "
+"automatically when active, even if you remove their placeholder."
+msgstr ""
+"これはモデルに送信される完全なシステムプロンプトです。{{placeholders}}を使用"
+"して、システム詳細、有効なツール、デスクトップ自動化手順などの動的コンテンツ"
+"を取り込みます。それ以外に記述した内容はそのまま使用されます。重要な実行時指"
+"示（デスクトップ操作、承認スキップモード）は、プレースホルダーを削除した場合"
+"でも、有効時に自動的に追加されます。"
+
+msgid "System Prompt:"
+msgstr "システムプロンプト:"
+
+msgid "Write your system prompt here…"
+msgstr "ここにシステムプロンプトを入力…"
+
+msgid "Placeholders:"
+msgstr "プレースホルダー:"
+
+msgid "Enabled system info selected in the checklist above"
+msgstr "上のチェックリストで選択された有効なシステム情報"
+
+msgid "Enabled tool descriptions and guidelines from the Tools menu"
+msgstr "ツールメニューからの有効なツールの説明とガイドライン"
+
+msgid ""
+"Available skills index and instructions for skills loaded this session (from "
+"the Skills settings page)"
+msgstr ""
+"利用可能なスキルのインデックスと、このセッションで読み込まれたスキルの指示 "
+"(「スキル」設定ページより)"
+
+msgid ""
+"Persistent tmux or screen session multiplexer instructions (when active)"
+msgstr ""
+"永続的な tmux または screen セッションマルチプレクサの指示（アクティブ時）"
+
+msgid "Notice indicating skip-approvals mode (/auto) is active"
+msgstr "承認スキップモード（/auto）がアクティブであることを示す通知"
+
+msgid "Desktop automation coordinates and guidelines (when driving)"
+msgstr "デスクトップ自動化の座標とガイドライン（操作時）"
+
+msgid "Localization:"
+msgstr "ローカライゼーション:"
+
+msgid "Localize System Prompt"
+msgstr "システムプロンプトをローカライズ"
+
+msgid ""
+"Translate default prompt templates and dynamic system sections into your "
+"desktop language."
+msgstr ""
+"デフォルトのプロンプトテンプレートと動的システムセクションをデスクトップ言語"
+"に翻訳します。"
+
+msgid ""
+"Note: Localizing system instructions and tools into non-English languages "
+"may reduce tool-calling reliability and instruction-following accuracy on "
+"some models."
+msgstr ""
+"注意: システムの指示やツールを英語以外の言語にローカライズすると、一部のモデ"
+"ルでツール呼び出しの信頼性や指示追従の精度が低下する可能性があります。"
+
+msgid "Actions:"
+msgstr "アクション:"
+
+msgid "Reset to Default Template"
+msgstr "デフォルトテンプレートにリセット"
+
+msgid "Preview:"
+msgstr "プレビュー:"
+
+msgid "No tasks configured. Add a task to create reusable prompt shortcuts."
+msgstr ""
+"タスクが設定されていません。再利用可能なプロンプトショートカットを作成するに"
+"はタスクを追加してください。"
+
+msgid "Add Task"
+msgstr "タスクを追加"
+
+msgid "Task name"
+msgstr "タスク名"
+
+msgid "Prompt to send"
+msgstr "送信するプロンプト"
+
+msgid "Skip approvals"
+msgstr "承認をスキップ"
+
+msgid "Auto-submit task prompt to chat"
+msgstr "タスクプロンプトをチャットに自動送信"
+
+msgid "Update Task"
+msgstr "タスクを更新"
+
+msgid "Save Task"
+msgstr "タスクを保存"
+
+msgid "A task named \"%1\" already exists."
+msgstr "\"%1\"という名前のタスクは既に存在します。"
+
+msgid ""
+"Tasks are reusable prompt shortcuts. Use /task <name> in chat or the toolbar "
+"button to run them. Tasks with skip approvals enabled will run tools "
+"automatically."
+msgstr ""
+"タスクは再利用可能なプロンプトショートカットです。/task <名前> をチャットで使"
+"用するか、ツールバーボタンを使って実行します。承認スキップが有効なタスクは、"
+"ツールを自動的に実行します。"
 
 msgid "Testing command validation with '%1'…"
 msgstr "コマンド検証を '%1' でテスト中…"
@@ -1534,9 +1951,6 @@ msgstr "ツールを有効にする"
 
 msgid "Master switch for all tool-calling functionality."
 msgstr "すべてのツール呼び出し機能のマスタースイッチ。"
-
-msgid "Exa does not support tool use"
-msgstr "Exaはツールの使用をサポートしていません"
 
 msgid "Desktop Automation:"
 msgstr "デスクトップ自動化:"
@@ -1631,636 +2045,259 @@ msgstr "プロンプトの指示:"
 msgid "Reset"
 msgstr "リセット"
 
-msgid "Speech-to-text is not configured"
-msgstr "音声認識が設定されていません"
+msgid "Text to Speech"
+msgstr "音声読み上げ"
 
-msgid "Unknown STT backend: %1"
-msgstr "不明なSTTバックエンド: %1"
+msgid "Text-to-speech test completed successfully."
+msgstr "テキスト読み上げのテストが正常に完了しました。"
 
-msgid "Whisper CLI runner is not available"
-msgstr "Whisper CLI ランナーは利用できません"
+msgid "TTS test failed (exit %1): %2"
+msgstr "TTSテストに失敗しました（終了コード %1）: %2"
 
-msgid "Could not build Whisper command"
-msgstr "Whisper コマンドを作成できませんでした"
+msgid "TTS test failed (exit %1)."
+msgstr "TTSテストに失敗しました（終了コード %1）。"
 
-msgid "STT backend does not support model listing"
-msgstr "STTバックエンドはモデル一覧の取得をサポートしていません"
+msgid "Reused API key from Speech to Text."
+msgstr "音声認識の API キーを再利用しました。"
 
-msgid "Profile Header:"
-msgstr "プロファイルヘッダー:"
+msgid "Reused API key from General settings."
+msgstr "一般設定の API キーを再利用しました。"
 
-msgid "Show provider and model in profile header"
-msgstr "プロファイルヘッダーにプロバイダーとモデルを表示"
+msgid "Reused API key from Chat profile (%1)."
+msgstr "チャットプロファイル（%1）の API キーを再利用しました。"
 
-msgid "Chat Spacing: %1px"
-msgstr "チャット間隔: %1px"
+msgid "Fetching TTS models…"
+msgstr "TTSモデルを取得中…"
 
-msgid "Compact"
-msgstr "コンパクト"
+msgid "Loaded %1 TTS model(s)."
+msgstr "TTSモデルを %1 件読み込みました。"
 
-msgid "Spacious"
-msgstr "ゆったり"
+msgid "Hello! Text to speech is working in PlasmaLLM."
+msgstr "こんにちは！PlasmaLLM でテキスト読み上げが動作しています。"
 
-msgid "Chat Labels:"
-msgstr "チャットのラベル:"
+msgid "Text to Speech:"
+msgstr "テキスト読み上げ："
 
-msgid "User label:"
-msgstr "ユーザーのラベル:"
-
-msgid "Assistant label:"
-msgstr "アシスタントのラベル:"
-
-msgid "Use model name as assistant label"
-msgstr "モデル名をアシスタントのラベルとして使用する"
-
-msgid "Chat Colors:"
-msgstr "チャットの色:"
-
-msgid "Use custom user color"
-msgstr "ユーザーの色をカスタマイズする"
-
-msgid "Use custom assistant color"
-msgstr "アシスタントの色をカスタマイズする"
-
-msgid "UI Font:"
-msgstr "UIフォント："
-
-msgid "Use custom UI font"
-msgstr "カスタムUIフォントを使用"
-
-msgid "Code Font:"
-msgstr "コードフォント："
-
-msgid "Use custom code font"
-msgstr "カスタムコードフォントを使用"
-
-msgid "Thoughts Font:"
-msgstr "思考フォント："
-
-msgid "Use custom thoughts font"
-msgstr "カスタム思考フォントを使用"
-
-msgid "LaTeX Rendering:"
-msgstr "LaTeX レンダリング:"
-
-msgid "Leave as TeX"
-msgstr "TeX のまま残す"
-
-msgid "Replace with Unicode (Default)"
-msgstr "Unicode で置換 (デフォルト)"
-
-msgid "Mathtext"
-msgstr "Mathtext"
-
-msgid "Mathtext (python3-matplotlib missing)"
-msgstr "Mathtext (python3-matplotlib が見つかりません)"
-
-msgid "Header Icons:"
-msgstr "ヘッダーアイコン:"
-
-msgid "Profile Header"
-msgstr "プロファイルヘッダー"
-
-msgid "Always show Tasks"
-msgstr "タスクを常に表示"
-
-msgid "Always show Auto Toggle"
-msgstr "自動切り替えを常に表示"
-
-msgid "Show History"
-msgstr "履歴を表示"
-
-msgid "History placement:"
-msgstr "履歴の配置:"
-
-msgid "Header button"
-msgstr "ヘッダーのボタン"
-
-msgid "Sidebar"
-msgstr "サイドバー"
+msgid "Enable text-to-speech output"
+msgstr "テキスト読み上げ出力を有効にする"
 
 msgid ""
-"Auto shows the sidebar when it fits beside the chat. Sidebar always shows it "
-"and widens the minimum size to fit both."
+"Enables speech synthesis. Messages can be read aloud using the speaker "
+"button on chat responses."
 msgstr ""
-"自動: チャットの横に収まる場合にサイドバーを表示します。サイドバー: 常に表示"
-"し、両方が収まるように最小サイズを広げます。"
+"音声合成を有効にします。チャットの応答にあるスピーカーボタンで、メッセージを"
+"読み上げることができます。"
 
-msgid "Show Copy conversation"
-msgstr "会話のコピーを表示"
+msgid "Auto-read:"
+msgstr "自動読み上げ："
 
-msgid "Show Context compaction summary"
-msgstr "コンテキスト圧縮の要約を表示"
+msgid "Automatically read new assistant responses aloud"
+msgstr "新しいアシスタントの応答を自動的に読み上げる"
 
-msgid "Show New chat"
-msgstr "新しいチャットを表示"
-
-msgid "Show Settings"
-msgstr "設定を表示"
-
-msgid "Show Pin"
-msgstr "ピンを表示"
-
-msgid "New chat"
-msgstr "新しいチャット"
-
-msgid "Today"
-msgstr "今日"
-
-msgid "Yesterday"
-msgstr "昨日"
-
-msgid "Previous 7 days"
-msgstr "過去 7 日間"
-
-msgid "Older"
-msgstr "それ以前"
-
-msgid "No recent chats"
-msgstr "最近のチャットはありません"
-
-msgid "Open history folder..."
-msgstr "履歴フォルダーを開く..."
-
-msgid "Clear all history..."
-msgstr "すべての履歴を消去..."
-
-msgid "Approve the pending tool request"
-msgstr "保留中のツールリクエストを承認"
-
-msgid "Toggle skip approvals for this session"
-msgstr "このセッションの承認スキップを切り替え"
-
-msgid "Clear the chat"
-msgstr "チャットをクリア"
-
-msgid "Close the panel"
-msgstr "パネルを閉じる"
-
-msgid "Copy conversation to clipboard"
-msgstr "会話をクリップボードにコピー"
-
-msgid "Deny the pending tool request"
-msgstr "保留中のツールリクエストを拒否"
-
-msgid "Open chat history folder"
-msgstr "チャット履歴フォルダーを開く"
-
-msgid "Show or switch model (/model <name>)"
-msgstr "モデルを表示または切り替え (/model <name>)"
-
-msgid "Start a new chat"
-msgstr "新しいチャットを開始"
-
-msgid "Switch profile (/profile <name>)"
-msgstr "プロファイルを切り替え (/profile <名前>)"
-
-msgid "Save chat to file"
-msgstr "チャットをファイルに保存"
-
-msgid "Open settings"
-msgstr "設定を開く"
-
-msgid "List discovered skills and their status"
-msgstr "検出されたスキルとそのステータスを一覧表示"
-
-msgid "Run a saved task (/task <name>)"
-msgstr "保存したタスクを実行 (/task <name>)"
-
-msgid "Toggle Drive Desktop mode (starts handshake and auto mode)"
-msgstr "Drive Desktopモードを切り替える（ハンドシェイクと自動モードを開始）"
-
-msgid "Show sidebar"
-msgstr "サイドバーを表示"
-
-msgid "Hide sidebar"
-msgstr "サイドバーを隠す"
-
-msgid "Toggle Full Auto Mode"
-msgstr "完全自動モードの切り替え"
+msgid "Only auto-read when prompted with voice (STT)"
+msgstr "音声で話しかけた場合のみ自動読み上げ（STT）"
 
 msgid ""
-"Toggle Full Auto Mode: When enabled, all tools run automatically for this "
-"session."
+"When 'Only when prompted with voice' is checked, typed prompts won't trigger "
+"audio playback, but voice-dictated questions will speak the answer back."
 msgstr ""
-"完全自動モードの切り替え：有効にすると、このセッションのすべてのツールが自動"
-"的に実行されます。"
+"「音声で話しかけた場合のみ」にチェックを入れると、キーボードで入力したプロン"
+"プトでは音声再生は行われませんが、音声で入力した質問には回答を読み上げます。"
 
-msgid "Drive Desktop"
-msgstr "Drive Desktop"
-
-msgid "Stop Driving Desktop (disconnect)"
-msgstr "デスクトップの操作を停止する（切断）"
-
-msgid "Drive Desktop (starts handshake and enables auto mode)"
-msgstr "Drive Desktop（ハンドシェイクを開始し、自動モードを有効化）"
-
-msgid "Run a task"
-msgstr "タスクを実行"
-
-msgid "Chat History"
-msgstr "チャット履歴"
-
-msgid "Loading..."
-msgstr "読み込み中..."
-
-msgid "Clear All History"
-msgstr "すべての履歴を消去"
+msgid "Don't output text until TTS is ready"
+msgstr "TTS の準備ができるまでテキストを出力しない"
 
 msgid ""
-"Are you sure you want to delete all chat history files? This action cannot "
-"be undone."
+"Hides response text while generating and preparing audio, displaying the "
+"response only when speech is ready to play."
 msgstr ""
-"すべてのチャット履歴ファイルを削除してもよろしいですか？この操作は取り消せま"
-"せん。"
+"生成と音声の準備中は応答テキストを非表示にし、再生の準備ができたときにのみ表"
+"示します。"
 
-msgid "Clear All"
-msgstr "すべて消去"
+msgid "Style / tone hint:"
+msgstr "スタイル / トーンのヒント："
 
-msgid "Retry from this message?"
-msgstr "このメッセージから再試行しますか？"
+msgid "e.g. <sarcastic>, [whispering], <excited>"
+msgstr "例: <sarcastic>, [whispering], <excited>"
 
 msgid ""
-"This will remove %1 message(s) after this point and generate a new response."
+"Speech hint or tone directive (supported by Gemini and modern TTS "
+"endpoints). You can use tags like <sarcastic> or placeholders like [tone: "
+"sarcastic] {text}."
 msgstr ""
-"これにより、この後の%1件のメッセージが削除され、新しい応答が生成されます。"
+"音声のヒントまたはトーン指示（Gemini や最新の TTS エンドポイントで対応）。"
+"<sarcastic> のようなタグや [tone: sarcastic] {text} のようなプレースホルダー"
+"を使用できます。"
 
-msgid "Retry"
-msgstr "再試行"
-
-msgid "Compacted Context Summary"
-msgstr "圧縮されたコンテキストの要約"
-
-#, javascript-format
-msgid "Compacted up to %1%2 • Citations active"
-msgstr "%1%2 まで圧縮済み • 引用は有効"
-
-msgid "Close"
-msgstr "閉じる"
-
-msgid "No compaction summary available."
-msgstr "利用可能な圧縮要約はありません。"
-
-msgid "Copy"
-msgstr "コピー"
-
-msgid "Compacting…"
-msgstr "圧縮中…"
-
-msgid "Re-compact"
-msgstr "再圧縮"
-
-msgid "Incrementally compact new uncompacted conversation turns."
-msgstr "未圧縮の新しい会話ターンを段階的に圧縮します。"
-
-msgid "Recompact All"
-msgstr "すべて再圧縮"
+msgid "Allow agent to set their own tone/style"
+msgstr "エージェントが自身のトーン/スタイルを設定できるようにする"
 
 msgid ""
-"Re-summarize the entire conversation from turn 1 from scratch, creating a "
-"fresh, unified compaction."
+"Exposes a tool allowing the assistant to dynamically adjust its speech style "
+"or emotion based on conversation context or user requests."
 msgstr ""
-"第1ターンから会話全体を最初から要約し直し、新しく統一された圧縮を作成します。"
+"会話の文脈やユーザーの要求に応じて、アシスタントが話し方や感情を動的に調整で"
+"きるツールを提供します。"
 
-msgid "Copy conversation"
-msgstr "会話をコピー"
+msgid "Synthesizer"
+msgstr "シンセサイザー"
 
-msgid "Command"
-msgstr "コマンド"
+msgid "TTS backend:"
+msgstr "TTS バックエンド："
 
-msgid "View compacted context summary"
-msgstr "圧縮されたコンテキストの要約を表示"
+msgid "Speech rate:"
+msgstr "話す速度："
 
-msgid "Compacting context in background…"
-msgstr "バックグラウンドでコンテキストを圧縮中…"
+msgid "Speech pitch:"
+msgstr "声の高さ："
 
-msgid "Settings"
-msgstr "設定"
+msgid "Voice name:"
+msgstr "音声名："
 
-msgid "Don't keep open"
-msgstr "開いたままにしない"
+msgid "Default or specific voice (spd-say -L)"
+msgstr "既定または特定の音声（spd-say -L）"
 
-msgid "Keep open"
-msgstr "開いたままにする"
+msgid "Optional ISO code, e.g. en, de, fr"
+msgstr "任意の ISO コード（例: en, de, fr）"
 
-msgid "Dismiss"
-msgstr "閉じる"
+msgid "Provider preset:"
+msgstr "プロバイダーのプリセット："
 
-msgid "The user denied this tool call."
-msgstr "ユーザーがこのツール呼び出しを拒否しました。"
+msgid "Show/hide key"
+msgstr "キーの表示/非表示"
 
-msgid "Send a message to start chatting"
-msgstr "メッセージを送信してチャットを開始"
+msgid "Fetch TTS models"
+msgstr "TTS モデルを取得"
 
-msgid "Attach File"
-msgstr "ファイルを添付"
+msgid "Voice:"
+msgstr "音声："
 
-msgid "Images (*.png *.jpg *.jpeg *.gif *.webp *.bmp *.svg)"
-msgstr "画像 (*.png *.jpg *.jpeg *.gif *.webp *.bmp *.svg)"
+msgid "Audio format:"
+msgstr "音声フォーマット："
 
 msgid ""
-"Text files (*.txt *.md *.json *.csv *.log *.xml *.yaml *.yml *.ini *.conf "
-"*.sh *.py *.js *.ts *.qml)"
+"Note: Gemini TTS requires 'pcm'. PlasmaLLM automatically converts the raw "
+"24kHz stream into playable WAV audio."
 msgstr ""
-"テキストファイル (*.txt *.md *.json *.csv *.log *.xml *.yaml *.yml *.ini "
-"*.conf *.sh *.py *.js *.ts *.qml)"
+"注: Gemini TTS には 'pcm' が必要です。PlasmaLLM は 24kHz の生ストリームを再生"
+"可能な WAV 音声に自動変換します。"
 
-msgid "All files (*)"
-msgstr "すべてのファイル (*)"
+msgid "Command / binary:"
+msgstr "コマンド / バイナリ："
 
-msgid "Message input"
-msgstr "メッセージ入力"
+msgid "e.g. espeak-ng, piper"
+msgstr "例: espeak-ng, piper"
 
-msgid "Type a message…"
-msgstr "メッセージを入力…"
+msgid "Command template:"
+msgstr "コマンドテンプレート："
 
-msgid "Initializing…"
-msgstr "初期化中…"
+msgid "e.g. echo {text} | piper --model en.onnx --output_raw | pw-play -"
+msgstr "例: echo {text} | piper --model en.onnx --output_raw | pw-play -"
 
-msgid "Attach file or image"
-msgstr "ファイルまたは画像を添付"
+msgid ""
+"Placeholders: {text} (quoted text), {voice} (voice identifier), {rate} "
+"(speech rate). If omitted, text is appended."
+msgstr ""
+"プレースホルダー: {text}（引用されたテキスト）、{voice}（音声ID）、{rate}（話"
+"す速度）。省略した場合はテキストが末尾に追加されます。"
 
-msgid "Transcribing…"
-msgstr "文字起こし中…"
+msgid "Test Voice"
+msgstr "音声をテスト"
 
-msgid "Preparing…"
-msgstr "準備中…"
+msgid "Loaded %1 skill"
+msgstr "%1 スキルを読み込みました"
 
-msgid "Wait for the current reply"
-msgstr "現在の応答を待機中"
+msgid "Yes"
+msgstr "はい"
 
-msgid "Click to stop and send"
-msgstr "クリックして停止し送信"
+msgid "No"
+msgstr "いいえ"
 
-msgid "Release to send"
-msgstr "離して送信"
+msgid "Uncertain"
+msgstr "不明"
 
-msgid "Click to start"
-msgstr "クリックして開始"
+msgid "Voice message"
+msgstr "音声メッセージ"
 
-msgid "Click to toggle, hold to talk"
-msgstr "クリックで切り替え、長押しで話す"
+msgid "Web Search"
+msgstr "ウェブ検索..."
 
-msgid "Send"
-msgstr "送信"
+msgid "compacted"
+msgstr "圧縮済み"
 
-msgid "Stop"
-msgstr "停止"
+msgid ""
+"This message has been summarized into the compacted context. Citations "
+"active."
+msgstr ""
+"このメッセージは圧縮されたコンテキストに要約されました。引用は有効です。"
 
-msgid "Cancel LLM request"
-msgstr "LLMリクエストをキャンセル"
+msgid ""
+"Mathtext rendering fell back to Unicode replacement (matplotlib not "
+"installed or error occurred)"
+msgstr ""
+"Mathtext レンダリングは Unicode 置換にフォールバックしました (matplotlib がイ"
+"ンストールされていないか、エラーが発生しました)"
 
-msgid "Stop reading aloud"
+msgid "Thinking"
+msgstr "思考中…"
+
+msgid "Searched for: %1"
+msgstr "検索した内容：%1"
+
+msgid "Show %1 results"
+msgstr "%1 件の結果を表示"
+
+msgid "Save & Retry"
+msgstr "保存して再試行"
+
+msgid "Copy to clipboard"
+msgstr "クリップボードにコピー"
+
+msgid "Edit message"
+msgstr "メッセージを編集"
+
+msgid "Edit response"
+msgstr "応答を編集"
+
+msgid "Retry from here"
+msgstr "ここから再試行"
+
+msgid "Regenerate response"
+msgstr "応答を再生成"
+
+msgid "Share output with assistant"
+msgstr "出力をアシスタントと共有"
+
+msgid "Stop reading"
 msgstr "読み上げを停止"
 
-msgid "Drop files here to attach"
-msgstr "ここにファイルをドロップして添付します"
+msgid "Read aloud"
+msgstr "読み上げ"
 
-msgid "Failed to fetch gcloud token (exit %1): %2"
-msgstr "gcloudトークンを取得できませんでした（終了コード %1）：%2"
-
-msgid "New Profile"
-msgstr "新しいプロファイル"
-
-msgid "%1 (Copy)"
-msgstr "%1 (コピー)"
-
-msgid "Profile:"
-msgstr "プロファイル:"
-
-msgid "Rename Profile"
-msgstr "プロファイルの名前変更"
-
-msgid "Duplicate Profile"
-msgstr "プロファイルの複製"
-
-msgid "Delete Profile"
-msgstr "プロファイルの削除"
-
-msgid "Profile Name"
-msgstr "プロファイル名"
-
-msgid "Rename"
-msgstr "名前変更"
-
-msgid "Adapter:"
-msgstr "アダプター:"
-
-msgid ""
-"Decisions profiles evaluate each message once and reply with a verdict and "
-"confidence. They have no conversation memory, system prompt, or tools. They "
-"can also be selected as the Command Validator in Tools settings."
+msgid "The model loaded this skill's instructions into context before acting."
 msgstr ""
-"Decisionsプロファイルは各メッセージを一度だけ評価し、判定と信頼度を返します。"
-"会話メモリ、システムプロンプト、ツールはありません。ツール設定でコマンドバリ"
-"データーとして選択することもできます。"
+"モデルは動作を実行する前に、このスキルの指示をコンテキストに読み込みました。"
 
-msgid "Platform:"
-msgstr "プラットフォーム:"
+msgid "Code"
+msgstr "コード"
 
-msgid "Google AI Studio"
-msgstr "Google AI Studio"
+msgid "Copied"
+msgstr "コピーしました"
 
-msgid "Google Cloud Agent Platform (Vertex AI)"
-msgstr "Google Cloud Agent Platform (Vertex AI)"
+msgid "Copy code"
+msgstr "コードをコピー"
 
-msgid "Authentication:"
-msgstr "認証:"
+msgid "Stop command"
+msgstr "コマンドを停止"
 
-msgid "API Key (Express Mode)"
-msgstr "APIキー（エクスプレスモード）"
+msgid "Open terminal attached to this session"
+msgstr "このセッションに接続されたターミナルを開く"
 
-msgid "Google Cloud CLI (gcloud)"
-msgstr "Google Cloud CLI (gcloud)"
+msgid "Collapse result"
+msgstr "結果を折りたたむ"
 
-msgid ""
-"gcloud CLI not found. Please install it to use this authentication method."
-msgstr ""
-"gcloud CLIが見つかりません。この認証方法を使用するにはインストールしてくださ"
-"い。"
-
-msgid "API Variant:"
-msgstr "APIバリアント:"
-
-msgid "Legacy (generateContent)"
-msgstr "レガシー（generateContent）"
-
-msgid "Interactions API (Stateful)"
-msgstr "Interactions API（ステートフル）"
-
-msgid "Project ID:"
-msgstr "プロジェクトID:"
-
-msgid "Location:"
-msgstr "場所:"
-
-msgid "API Key:"
-msgstr "APIキー:"
-
-msgid "Paste short-lived access token"
-msgstr "短命アクセストークンを貼り付け"
-
-msgid "Paste OpenCode API key"
-msgstr "OpenCode APIキーを貼り付け"
-
-msgid "Optional - for OpenAI, etc."
-msgstr "オプション – OpenAIなど用"
-
-msgid "Stored in KDE Wallet"
-msgstr "KDE Walletに保存済み"
-
-msgid "KDE Wallet unavailable — key stored in config file"
-msgstr "KDE Walletが利用不可 — キーは設定ファイルに保存されました"
-
-#, javascript-format
-msgid "Temperature: %1%"
-msgstr "温度: %1%"
-
-msgid "Precise"
-msgstr "正確"
-
-msgid "Creative"
-msgstr "創造的"
-
-msgid "Max Tokens:"
-msgstr "最大トークン数:"
-
-msgid "Thinking:"
-msgstr "思考:"
-
-msgid "Off"
-msgstr "オフ"
-
-msgid "Low"
-msgstr "低"
-
-msgid "Medium"
-msgstr "中"
-
-msgid "High"
-msgstr "高"
-
-msgid "Thinking budget:"
-msgstr "思考バジェット:"
-
-msgid "Show thoughts in chat (collapsible)"
-msgstr "チャットに思考を表示（折りたたみ可能）"
-
-msgid ""
-"When enabled, the model's reasoning is shown above each reply with a "
-"collapsible header. Round-trip of signed thoughts to the API still happens "
-"regardless of this setting."
-msgstr ""
-"有効にすると、モデルの推論が各返答の上に折りたたみ可能なヘッダーで表示されま"
-"す。署名された思考のAPIへの往復は、この設定に関係なく行われます。"
-
-msgid "Use Responses API"
-msgstr "Responses APIを使用"
-
-msgid ""
-"Required to surface reasoning content on OpenAI / Poe / OpenRouter / Azure "
-"(POSTs to /v1/responses instead of /v1/chat/completions). Auto-set when "
-"picking a preset."
-msgstr ""
-"OpenAI / Poe / OpenRouter / Azureで推論コンテンツを表示するために必要です（/"
-"v1/chat/completionsの代わりに/v1/responsesにPOSTします）。プリセット選択時に"
-"自動設定されます。"
-
-msgid "Attachments:"
-msgstr "添付ファイル:"
-
-msgid "Resize image attachments"
-msgstr "画像添付ファイルのサイズ変更"
-
-msgid ""
-"Resizes large image attachments to fit within 800x600 before sending, "
-"reducing upload size and context tokens."
-msgstr ""
-"送信前に大きな画像添付ファイルを800x600以内に収まるように縮小し、アップロード"
-"サイズとコンテキストトークン数を削減します。"
-
-msgid "Chat History:"
-msgstr "チャット履歴:"
-
-msgid "Auto-save chat history"
-msgstr "チャット履歴を自動保存"
-
-msgid "Saves to ~/.local/share/plasmallm/chats/"
-msgstr "~/.local/share/plasmallm/chats/ に保存"
-
-msgid "Notifications:"
-msgstr "通知:"
-
-msgid "Show notifications when minimized"
-msgstr "最小化時に通知を表示する"
-
-msgid ""
-"Show system notifications for incoming messages and tool calls when the chat "
-"window is minimized or closed."
-msgstr ""
-"チャットウィンドウが最小化または閉じられているときに、受信メッセージとツール"
-"呼び出しのシステム通知を表示します。"
-
-msgid "Save format:"
-msgstr "保存形式:"
-
-msgid "Plain text (.txt)"
-msgstr "プレーンテキスト (.txt)"
-
-msgid "Structured (.jsonl)"
-msgstr "構造化 (.jsonl)"
-
-msgid "Open the folder where chat histories are saved"
-msgstr "チャット履歴が保存されているフォルダーを開きます"
-
-msgid "Summarize chats:"
-msgstr "チャットを要約:"
-
-msgid "First message only"
-msgstr "最初のメッセージのみ"
-
-msgid "Re-summarize as the chat grows"
-msgstr "チャットの進行に合わせて再要約"
-
-msgid "Re-summarize every:"
-msgstr "再要約の間隔:"
-
-msgid "user message (every message)"
-msgstr "件のユーザーメッセージ (毎回)"
-
-msgid "user messages"
-msgstr "件のユーザーメッセージ"
-
-msgid "Summary profile:"
-msgstr "要約に使うプロファイル:"
-
-msgid ""
-"Sends the first message and the start of recent ones to the chosen profile "
-"to title chats in history."
-msgstr ""
-"最初のメッセージと最近のメッセージの冒頭を選択したプロファイルに送り、履歴の"
-"チャットにタイトルを付けます。"
-
-msgid "Needs auto-saved history in the Structured (.jsonl) format."
-msgstr "構造化形式 (.jsonl) での履歴の自動保存が必要です。"
-
-msgid "Auto-clear:"
-msgstr "自動クリア:"
-
-msgid "Disabled"
-msgstr "無効"
-
-msgid "Instant (always clear when panel opens)"
-msgstr "即時（パネルを開くたびにクリア）"
-
-msgid "After"
-msgstr "後"
-
-msgid "seconds"
-msgstr "秒"
-
-msgid "minutes"
-msgstr "分"
+msgid "Copy output"
+msgstr "出力をコピー"
 
 msgid ""
 "Internal scheme for API keys has been migrated. If your key is now missing "
@@ -2525,6 +2562,172 @@ msgstr "ツール..."
 
 msgid "Custom Tools"
 msgstr "カスタムツール"
+
+#~ msgid "Chat"
+#~ msgstr "チャット"
+
+#~ msgid "Attachments"
+#~ msgstr "添付ファイル"
+
+#~ msgid "Images:"
+#~ msgstr "画像:"
+
+#~ msgid "History & Titles"
+#~ msgstr "履歴とタイトル"
+
+#~ msgid "Chat history:"
+#~ msgstr "チャット履歴:"
+
+#~ msgid "History titles:"
+#~ msgstr "履歴タイトル:"
+
+#~ msgid "Run with:"
+#~ msgstr "実行先:"
+
+#~ msgid ""
+#~ "Generates titles for saved history. For in-chat context summarization, "
+#~ "see Compaction."
+#~ msgstr ""
+#~ "保存された履歴のタイトルを生成します。チャット内のコンテキスト要約について"
+#~ "は「圧縮」を参照してください。"
+
+#~ msgid "Requires auto-saved history in Structured (.jsonl) format."
+#~ msgstr "構造化 (.jsonl) 形式での履歴の自動保存が必要です。"
+
+#~ msgid "Notifications"
+#~ msgstr "通知"
+
+#~ msgid "Desktop alerts:"
+#~ msgstr "デスクトップ通知:"
+
+#~ msgid "Auto-Clear"
+#~ msgstr "自動クリア"
+
+#~ msgid "Clear chat:"
+#~ msgstr "チャットをクリア:"
+
+#~ msgid "Every time panel opens"
+#~ msgstr "パネルを開くたび"
+
+#~ msgid "Toolbar"
+#~ msgstr "ツールバー"
+
+#~ msgid "Header buttons:"
+#~ msgstr "ヘッダーボタン:"
+
+#~ msgid "Show Profile switcher"
+#~ msgstr "プロファイル切替を表示"
+
+#~ msgid "Always show Tasks (even when none configured)"
+#~ msgstr "タスクを常に表示（未設定でも表示）"
+
+#~ msgid "Always show Auto-Run toggle (even when off)"
+#~ msgstr "自動実行トグルを常に表示（オフでも表示）"
+
+#~ msgid ""
+#~ "Auto shows the sidebar when it fits; Sidebar always shows it and widens "
+#~ "the minimum size."
+#~ msgstr ""
+#~ "「自動」は収まる場合にサイドバーを表示します。「サイドバー」は常に表示し、"
+#~ "最小サイズを広げます。"
+
+#~ msgid "Show Compaction summary"
+#~ msgstr "圧縮の要約を表示"
+
+#~ msgid ""
+#~ "Drive Desktop appears automatically when Desktop Automation is enabled "
+#~ "and the driver is running."
+#~ msgstr ""
+#~ "デスクトップ自動化が有効でドライバーが実行中の場合、Drive Desktop が自動的"
+#~ "に表示されます。"
+
+#~ msgid "Model"
+#~ msgstr "モデル"
+
+#~ msgid "Profile"
+#~ msgstr "プロファイル"
+
+#~ msgid "Connection"
+#~ msgstr "接続"
+
+#~ msgid "Generation & Thinking"
+#~ msgstr "生成と思考"
+
+#~ msgid "Enable OpenRouter attribution (all profiles)"
+#~ msgstr "OpenRouter の帰属表示を有効にする（全プロファイル）"
+
+#~ msgid "Voice"
+#~ msgstr "音声"
+
+#~ msgid "Speech Input"
+#~ msgstr "音声入力"
+
+#~ msgid ""
+#~ "Configures the speech-to-text engine only. Transcripts use your active "
+#~ "chat profile (Model)."
+#~ msgstr ""
+#~ "音声認識エンジンのみを設定します。文字起こしには現在のチャットプロファイル"
+#~ "（モデル）を使用します。"
+
+#~ msgid "Playback"
+#~ msgstr "再生"
+
+#~ msgid "Test"
+#~ msgstr "テスト"
+
+#~ msgid "Capabilities"
+#~ msgstr "機能"
+
+#~ msgid ""
+#~ "Tools and Custom Tools apply to this profile; Global Defaults and Skills "
+#~ "apply to all profiles."
+#~ msgstr ""
+#~ "ツールとカスタムツールはこのプロファイルに適用されます。グローバル既定値と"
+#~ "スキルは全プロファイルに適用されます。"
+
+#~ msgid "Custom Tools (This Profile)"
+#~ msgstr "カスタムツール（このプロファイル）"
+
+#~ msgid "Skills settings are global and apply to all profiles."
+#~ msgstr "スキル設定はグローバルで、全プロファイルに適用されます。"
+
+#~ msgid "Skills (All Profiles)"
+#~ msgstr "スキル（全プロファイル）"
+
+#~ msgid ""
+#~ "Enabled skills are advertised to the model by name and description; the "
+#~ "model loads full instructions on demand with the skill tool. Loaded skill "
+#~ "content is re-sent in full every turn and is never affected by context "
+#~ "compaction."
+#~ msgstr ""
+#~ "有効なスキルは名前と説明によってモデルに通知され、モデルは skill ツールで"
+#~ "必要に応じて完全な手順を読み込みます。読み込まれたスキル内容は毎ターン全文"
+#~ "が再送信され、コンテキスト圧縮の影響を受けません。"
+
+#~ msgid "General Tool Settings (This Profile)"
+#~ msgstr "全般ツール設定（このプロファイル）"
+
+#~ msgid "Global Tool Defaults (All Profiles)"
+#~ msgstr "グローバルツール既定値（全プロファイル）"
+
+#~ msgid "Individual Tools (This Profile)"
+#~ msgstr "個別ツール（このプロファイル）"
+
+#~ msgid "Collapse results (all profiles)"
+#~ msgstr "結果を折りたたむ（全プロファイル）"
+
+#~ msgid "Prompt Instructions (Customized)"
+#~ msgstr "プロンプト指示（カスタマイズ済み）"
+
+#~ msgid "Prompt Instructions"
+#~ msgstr "プロンプト指示"
+
+#~ msgid "Skill tools require Skills to be enabled globally."
+#~ msgstr ""
+#~ "スキルツールを使用するには、スキルをグローバルで有効にする必要があります。"
+
+#~ msgid "Open Skills Tab"
+#~ msgstr "スキルタブを開く"
 
 #~ msgid "Clear chat"
 #~ msgstr "チャットをクリア"

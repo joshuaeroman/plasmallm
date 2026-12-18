@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PlasmaLLM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-16 19:43-0400\n"
+"POT-Creation-Date: 2026-12-18 14:11-0500\n"
 "PO-Revision-Date: 2026-04-07 21:00-0400\n"
 "Last-Translator: Claude (machine translation)\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -17,14 +17,41 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Color button"
+msgstr "Botão de cor"
+
+msgid "Current color is %1. This button will open a color chooser dialog."
+msgstr "A cor atual é %1. Este botão abrirá um diálogo de seleção de cores."
+
+msgid "Current color is %1."
+msgstr "A cor atual é %1."
+
+msgid ""
+"Decisions models cannot generate chat text. Use it as your active profile "
+"for single-shot evaluations, or select it as the Command Validator profile "
+"in Tools settings."
+msgstr ""
+"Modelos Decisions não podem gerar texto de chat. Use-o como seu perfil ativo "
+"para avaliações únicas, ou selecione-o como perfil do validador de comandos "
+"nas configurações de Ferramentas."
+
 msgid "Request timed out after 30 seconds"
 msgstr "Solicitação expirou após 30 segundos"
 
 msgid "Failed to parse models: %1"
 msgstr "Falha ao analisar modelos: %1"
 
-msgid "Failed to fetch models: HTTP %1"
-msgstr "Falha ao buscar modelos: HTTP %1"
+msgid "Failed to fetch models"
+msgstr "Falha ao buscar modelos"
+
+msgid "Authentication failed — check your API key (HTTP 400): %1"
+msgstr "Falha na autenticação — verifique sua chave de API (HTTP 400): %1"
+
+msgid "Authentication failed (HTTP %1) — check your API key: %2"
+msgstr "Falha na autenticação (HTTP %1) — verifique sua chave de API: %2"
+
+msgid "no response — check your endpoint URL"
+msgstr "sem resposta — verifique a URL do seu endpoint"
 
 msgid "Invalid response format"
 msgstr "Formato de resposta inválido"
@@ -34,6 +61,22 @@ msgstr "Falha ao analisar resposta: %1"
 
 msgid "Request timed out"
 msgstr "Solicitação expirou"
+
+msgid "Request failed"
+msgstr "Falha na solicitação"
+
+msgid ""
+"This model version does not support combining Native tools (Search/Code) "
+"with custom commands. Please select a newer model (e.g., Gemini 3+) or "
+"disable Native features in Settings."
+msgstr ""
+"Esta versão do modelo não suporta a combinação de ferramentas nativas "
+"(Pesquisa/Código) com comandos personalizados. Selecione um modelo mais "
+"recente (p. ex., Gemini 3+) ou desabilite os recursos nativos nas "
+"Configurações."
+
+msgid "Failed to fetch models: HTTP %1"
+msgstr "Falha ao buscar modelos: HTTP %1"
 
 msgid "Authentication failed (HTTP %1) — check your API key"
 msgstr "Autenticação falhou (HTTP %1) — verifique sua chave de API"
@@ -53,105 +96,8 @@ msgstr "Erro de API %1"
 msgid "Request failed (no response) — check your endpoint URL"
 msgstr "Solicitação falhou (sem resposta) — verifique a URL do seu endpoint"
 
-msgid "Failed to fetch models"
-msgstr "Falha ao buscar modelos"
-
-msgid "Authentication failed — check your API key (HTTP 400): %1"
-msgstr "Falha na autenticação — verifique sua chave de API (HTTP 400): %1"
-
-msgid "Authentication failed (HTTP %1) — check your API key: %2"
-msgstr "Falha na autenticação (HTTP %1) — verifique sua chave de API: %2"
-
-msgid "no response — check your endpoint URL"
-msgstr "sem resposta — verifique a URL do seu endpoint"
-
-msgid "Request failed"
-msgstr "Falha na solicitação"
-
-msgid ""
-"This model version does not support combining Native tools (Search/Code) "
-"with custom commands. Please select a newer model (e.g., Gemini 3+) or "
-"disable Native features in Settings."
-msgstr ""
-"Esta versão do modelo não suporta a combinação de ferramentas nativas "
-"(Pesquisa/Código) com comandos personalizados. Selecione um modelo mais "
-"recente (p. ex., Gemini 3+) ou desabilite os recursos nativos nas "
-"Configurações."
-
-msgid ""
-"Decisions models cannot generate chat text. Use it as your active profile "
-"for single-shot evaluations, or select it as the Command Validator profile "
-"in Tools settings."
-msgstr ""
-"Modelos Decisions não podem gerar texto de chat. Use-o como seu perfil ativo "
-"para avaliações únicas, ou selecione-o como perfil do validador de comandos "
-"nas configurações de Ferramentas."
-
-msgid "No tasks configured. Add a task to create reusable prompt shortcuts."
-msgstr ""
-"Nenhuma tarefa configurada. Adicione uma tarefa para criar atalhos de prompt "
-"reutilizáveis."
-
-msgid "AUTO"
-msgstr "AUTO"
-
-msgid "Cancel"
-msgstr "Cancelar"
-
-msgid "Add Task"
-msgstr "Adicionar tarefa"
-
-msgid "Task name"
-msgstr "Nome da tarefa"
-
-msgid "Prompt to send"
-msgstr "Prompt a enviar"
-
-msgid "Skip approvals"
-msgstr "Pular aprovações"
-
-msgid "Auto-submit task prompt to chat"
-msgstr "Enviar automaticamente o prompt de tarefa para o chat"
-
-msgid "Update Task"
-msgstr "Atualizar tarefa"
-
-msgid "Save Task"
-msgstr "Salvar tarefa"
-
-msgid "A task named \"%1\" already exists."
-msgstr "Já existe uma tarefa chamada \"%1\"."
-
-msgid ""
-"Tasks are reusable prompt shortcuts. Use /task <name> in chat or the toolbar "
-"button to run them. Tasks with skip approvals enabled will run tools "
-"automatically."
-msgstr ""
-"As tarefas são atalhos de prompt reutilizáveis. Use /task <nome> no chat ou "
-"o botão da barra de ferramentas para executá-las. Tarefas com pular "
-"aprovações habilitado executarão ferramentas automaticamente."
-
 msgid "Ask before running"
 msgstr "Perguntar antes de executar"
-
-msgid "Error: URL must start with http:// or https://"
-msgstr "Erro: a URL deve começar com http:// ou https://"
-
-msgid "Error: content exceeds max write size (%1 bytes)"
-msgstr "Erro: o conteúdo excede o tamanho máximo de gravação (%1 bytes)"
-
-msgid ""
-"Error: Invalid HTTP method. Only GET, POST, PUT, DELETE, PATCH, HEAD, "
-"OPTIONS are allowed."
-msgstr ""
-"Erro: Método HTTP inválido. Apenas GET, POST, PUT, DELETE, PATCH, HEAD, "
-"OPTIONS são permitidos."
-
-msgid "Search provider %1 not supported"
-msgstr "Provedor de busca %1 não suportado"
-
-msgid "Searching the web for: %1…"
-msgstr "Pesquisando na web por: %1…"
 
 msgid ""
 "This tool allows the primary assistant to retrieve original transcripts from "
@@ -162,41 +108,6 @@ msgstr ""
 "originais de intervalos de mensagens citados. Ela é executada "
 "automaticamente sem pedir permissão quando a compactação de contexto está "
 "ativa."
-
-msgid "No command provided."
-msgstr "Nenhum comando fornecido."
-
-msgid "Saved phrases:"
-msgstr "Frases salvas:"
-
-msgid ""
-"Nothing remembered yet. The assistant can save phrases with its plm_edit_memory "
-"tool, or add them below."
-msgstr ""
-"Nada lembrado ainda. O assistente pode salvar frases com sua ferramenta "
-"plm_edit_memory ou adicioná-las abaixo."
-
-msgid "Edit"
-msgstr "Editar"
-
-msgid "Save"
-msgstr "Salvar"
-
-msgid "Remove"
-msgstr "Remover"
-
-msgid "Memory is full"
-msgstr "A memória está cheia"
-
-msgid "Add a phrase…"
-msgstr "Adicionar uma frase…"
-
-msgid "Add"
-msgstr "Adicionar"
-
-msgid "Manage and discover skills in the Skills settings page."
-msgstr ""
-"Gerencie e descubra habilidades na página de configurações Habilidades."
 
 msgid "Ollama API"
 msgstr "API do Ollama"
@@ -268,6 +179,10 @@ msgstr "Habilita buscas neurais na web acionadas pelo LLM via API do Exa."
 msgid "Enables LLM-triggered web searches via Ollama's search API"
 msgstr "Habilita buscas na web acionadas pelo LLM via API de busca do Ollama"
 
+msgid "Manage and discover skills in the Skills settings page."
+msgstr ""
+"Gerencie e descubra habilidades na página de configurações Habilidades."
+
 msgid ""
 "Runs a .sh file inside a skill folder. Per-run approval is skipped only when "
 "that skill has “Allow running skill scripts without approval” checked on the "
@@ -277,6 +192,56 @@ msgstr ""
 "execução é ignorada apenas quando essa habilidade tiver a opção “Permitir "
 "execução de scripts de habilidades sem aprovação” marcada na página de "
 "configurações de Habilidades."
+
+msgid "Saved phrases:"
+msgstr "Frases salvas:"
+
+msgid ""
+"Nothing remembered yet. The assistant can save phrases with its "
+"plm_edit_memory tool, or add them below."
+msgstr ""
+"Nada lembrado ainda. O assistente pode salvar frases com sua ferramenta "
+"plm_edit_memory ou adicioná-las abaixo."
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Save"
+msgstr "Salvar"
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "Memory is full"
+msgstr "A memória está cheia"
+
+msgid "Add a phrase…"
+msgstr "Adicionar uma frase…"
+
+msgid "Add"
+msgstr "Adicionar"
+
+msgid "Error: URL must start with http:// or https://"
+msgstr "Erro: a URL deve começar com http:// ou https://"
+
+msgid ""
+"Error: Invalid HTTP method. Only GET, POST, PUT, DELETE, PATCH, HEAD, "
+"OPTIONS are allowed."
+msgstr ""
+"Erro: Método HTTP inválido. Apenas GET, POST, PUT, DELETE, PATCH, HEAD, "
+"OPTIONS são permitidos."
+
+msgid "Search provider %1 not supported"
+msgstr "Provedor de busca %1 não suportado"
+
+msgid "Searching the web for: %1…"
+msgstr "Pesquisando na web por: %1…"
+
+msgid "Error: content exceeds max write size (%1 bytes)"
+msgstr "Erro: o conteúdo excede o tamanho máximo de gravação (%1 bytes)"
+
+msgid "No command provided."
+msgstr "Nenhum comando fornecido."
 
 msgid "Ask before running commands from LLM"
 msgstr "Perguntar antes de executar comandos do LLM"
@@ -300,6 +265,19 @@ msgstr ""
 msgid "Note: This tool is not restricted by the path whitelist."
 msgstr ""
 "Nota: Esta ferramenta não é restringida pela lista de permissões de caminhos."
+
+msgid "Run commands in a PTY"
+msgstr "Executar comandos em um PTY"
+
+msgid "Not supported with the screen backend (uses standard stdout pipes)."
+msgstr "Não suportado com o backend screen (usa pipes stdout padrão)."
+
+msgid ""
+"Execute commands inside a pseudo-terminal (with pagers disabled via "
+"PAGER=cat). Uncheck to use standard stdout pipes."
+msgstr ""
+"Executa comandos dentro de um pseudoterminal (com paginadores desativados "
+"via PAGER=cat). Desmarque para usar pipes stdout padrão."
 
 msgid "Session Multiplexer"
 msgstr "Multiplexador de Sessão"
@@ -405,15 +383,6 @@ msgstr "Testando…"
 
 msgid "Test Validator"
 msgstr "Testar validador"
-
-msgid "Color button"
-msgstr "Botão de cor"
-
-msgid "Current color is %1. This button will open a color chooser dialog."
-msgstr "A cor atual é %1. Este botão abrirá um diálogo de seleção de cores."
-
-msgid "Current color is %1."
-msgstr "A cor atual é %1."
 
 msgid "Microphone recording failed"
 msgstr "Falha na gravação do microfone"
@@ -525,268 +494,294 @@ msgstr "Usar \"%1\""
 msgid "Fetching…"
 msgstr "Buscando…"
 
-msgid "Stop command"
-msgstr "Parar comando"
+msgid "Speech-to-text is not configured"
+msgstr "Voz para texto não está configurado"
 
-msgid "Open terminal attached to this session"
-msgstr "Abrir terminal vinculado a esta sessão"
+msgid "Unknown STT backend: %1"
+msgstr "Backend STT desconhecido: %1"
 
-msgid "Collapse result"
-msgstr "Recolher resultado"
+msgid "Whisper CLI runner is not available"
+msgstr "O executor da CLI do Whisper não está disponível"
 
-msgid "Copy output"
-msgstr "Copiar saída"
+msgid "Could not build Whisper command"
+msgstr "Não foi possível construir o comando Whisper"
 
-msgid ""
-"No custom tools configured. Add a custom tool to expose your own commands to "
-"the LLM."
-msgstr ""
-"Nenhuma ferramenta personalizada configurada. Adicione uma ferramenta "
-"personalizada para expor seus próprios comandos ao LLM."
+msgid "STT backend does not support model listing"
+msgstr "O backend STT não suporta listagem de modelos"
 
-msgid "Add Custom Tool"
-msgstr "Adicionar ferramenta personalizada"
+msgid "New chat"
+msgstr "Novo chat"
 
-msgid "Echoes back the message provided."
-msgstr "Ecoa de volta a mensagem fornecida."
+msgid "Today"
+msgstr "Hoje"
 
-msgid "Tool name (e.g. systemctl_service)"
-msgstr "Nome da ferramenta (ex. systemctl_service)"
+msgid "Yesterday"
+msgstr "Ontem"
 
-msgid "Description (instructs the LLM what this tool does)"
-msgstr "Descrição (instrui o LLM sobre o que esta ferramenta faz)"
+msgid "Previous 7 days"
+msgstr "Últimos 7 dias"
 
-msgid "Command template (e.g. systemctl {action} {service})"
-msgstr "Modelo de comando (ex. systemctl {action} {service})"
+msgid "Older"
+msgstr "Mais antigos"
 
-msgid "Require Superuser (runs with pkexec)"
-msgstr "Requer superusuário (executa com pkexec)"
+msgid "No recent chats"
+msgstr "Sem chats recentes"
 
-msgid "Auto-run tool (no confirmation dialog)"
-msgstr "Executar ferramenta automaticamente (sem diálogo de confirmação)"
+msgid "Open history folder..."
+msgstr "Abrir pasta de histórico..."
 
-msgid "Collapse results"
-msgstr "Recolher resultados"
+msgid "Clear all history..."
+msgstr "Limpar todo o histórico..."
 
-msgid ""
-"Show finished results as a small pill; click the pill to view the full "
-"output."
-msgstr ""
-"Mostrar resultados concluídos como uma pequena pílula; clique na pílula para "
-"ver a saída completa."
+msgid "Approve the pending tool request"
+msgstr "Aprovar a solicitação de ferramenta pendente"
 
-msgid "Update Tool"
-msgstr "Atualizar ferramenta"
+msgid "Toggle skip approvals for this session"
+msgstr "Alternar pular aprovações para esta sessão"
 
-msgid "Save Tool"
-msgstr "Salvar ferramenta"
+msgid "Clear the chat"
+msgstr "Limpar o chat"
 
-msgid "A tool named \"%1\" already exists."
-msgstr "Uma ferramenta chamada \"%1\" já existe."
+msgid "Close the panel"
+msgstr "Fechar o painel"
 
-msgid ""
-"Custom tools allow you to expose your own commands to the LLM. Use "
-"placeholders like {variable} in the Command Template to define parameters "
-"the LLM can fill. Values provided by the LLM are automatically shell-escaped."
-msgstr ""
-"As ferramentas personalizadas permitem expor seus próprios comandos ao LLM. "
-"Use marcadores de posição como {variable} no Modelo de Comando para definir "
-"parâmetros que o LLM pode preencher. Os valores fornecidos pelo LLM são "
-"automaticamente escapados do shell."
+msgid "Copy conversation to clipboard"
+msgstr "Copiar conversa para a área de transferência"
 
-msgid "Enable skills"
-msgstr "Habilitar habilidades"
+msgid "Deny the pending tool request"
+msgstr "Negar a solicitação de ferramenta pendente"
 
-msgid ""
-"Skills are reusable instruction sets the model loads on demand via the skill "
-"tool. PlasmaLLM ships built-in skills (source: bundled). Add your own to "
-"~/.local/share/plasmallm/skills/ as a folder containing SKILL.md or a self-"
-"contained <name>.md file; a user skill with the same name overrides the "
-"bundled one."
-msgstr ""
-"As habilidades são conjuntos de instruções reutilizáveis que o modelo "
-"carrega sob demanda por meio da ferramenta de habilidades. O PlasmaLLM "
-"inclui habilidades integradas (origem: incluídas). Adicione as suas a "
-"~/.local/share/plasmallm/skills/ como uma pasta contendo SKILL.md ou um "
-"arquivo independente <nome>.md; uma habilidade do usuário com o mesmo nome "
-"substitui a integrada."
+msgid "Open chat history folder"
+msgstr "Abrir pasta de histórico de chat"
 
-msgid ""
-"No skills discovered yet. Add a SKILL.md folder to the directory above or "
-"enable the extra directories below."
-msgstr ""
-"Nenhuma habilidade descoberta ainda. Adicione uma pasta com SKILL.md ao "
-"diretório acima ou habilite os diretórios adicionais abaixo."
+msgid "Show or switch model (/model <name>)"
+msgstr "Mostrar ou trocar modelo (/model <name>)"
 
-msgid "DISABLED"
-msgstr "DESABILITADO"
+msgid "Start a new chat"
+msgstr "Iniciar um novo chat"
 
-msgid "Allow running skill scripts without approval"
-msgstr "Permitir execução de scripts de habilidades sem aprovação"
+msgid "Switch profile (/profile <name>)"
+msgstr "Mudar perfil (/profile <nome>)"
 
-msgid "Refreshing…"
-msgstr "Atualizando…"
+msgid "Save chat to file"
+msgstr "Salvar chat em arquivo"
 
-msgid "Refresh"
-msgstr "Atualizar"
+msgid "Open settings"
+msgstr "Abrir configurações"
 
-msgid "Open Folder"
-msgstr "Abrir pasta"
+msgid "List discovered skills and their status"
+msgstr "Listar habilidades descobertas e seu status"
 
-msgid "Open the skills directory in the file manager"
-msgstr "Abrir o diretório de habilidades no gerenciador de arquivos"
+msgid "Run a saved task (/task <name>)"
+msgstr "Executar uma tarefa salva (/task <name>)"
 
-msgid "Also scan ~/.claude/skills"
-msgstr "Escanear também ~/.claude/skills"
+msgid "Toggle Drive Desktop mode (starts handshake and auto mode)"
+msgstr "Alternar o modo Drive Desktop (inicia o handshake e o modo automático)"
 
-msgid "Also scan ~/.agents/skills"
-msgstr "Escanear também ~/.agents/skills"
+msgid "Show sidebar"
+msgstr "Mostrar barra lateral"
 
-msgid "/absolute/path/to/skills"
-msgstr "/caminho/absoluto/para/habilidades"
+msgid "Hide sidebar"
+msgstr "Ocultar barra lateral"
 
-msgid "Save directory"
-msgstr "Salvar diretório"
-
-msgid "Add directory"
-msgstr "Adicionar diretório"
+msgid "Toggle Full Auto Mode"
+msgstr "Alternar modo totalmente automático"
 
 msgid ""
-"Enabled skills are advertised to the model by name and description; the "
-"model loads full instructions on demand with the skill tool. Loaded skill "
-"content is re-sent in full every turn and is never affected by context "
-"compaction. Toggles here are global (not per-profile)."
+"Toggle Full Auto Mode: When enabled, all tools run automatically for this "
+"session."
 msgstr ""
-"As habilidades habilitadas são anunciadas ao modelo por nome e descrição; o "
-"modelo carrega as instruções completas sob demanda com a ferramenta skill. O "
-"conteúdo da habilidade carregada é reenviado por completo a cada turno e "
-"nunca é afetado pela compactação de contexto. As opções aqui são globais "
-"(não por perfil)."
+"Alternar modo totalmente automático: Quando habilitado, todas as ferramentas "
+"são executadas automaticamente para esta sessão."
 
-msgid "System Info:"
-msgstr "Info do sistema:"
+msgid "Drive Desktop"
+msgstr "Drive Desktop"
 
-msgid "OS"
-msgstr "SO"
+msgid "Stop Driving Desktop (disconnect)"
+msgstr "Parar de controlar a área de trabalho (desconectar)"
 
-msgid "Shell"
-msgstr "Shell"
+msgid "Drive Desktop (starts handshake and enables auto mode)"
+msgstr "Drive Desktop (inicia o handshake e habilita o modo automático)"
 
-msgid "Hostname"
-msgstr "Nome do host"
+msgid "Run a task"
+msgstr "Executar uma tarefa"
 
-msgid "Kernel"
-msgstr "Kernel"
+msgid "Chat History"
+msgstr "Histórico de Chat"
 
-msgid "Desktop"
-msgstr "Área de trabalho"
+msgid "Loading..."
+msgstr "Carregando..."
 
-msgid "User"
-msgstr "Usuário"
-
-msgid "CPU"
-msgstr "CPU"
-
-msgid "Memory"
-msgstr "Memória"
-
-msgid "GPU"
-msgstr "GPU"
-
-msgid "Block Devices"
-msgstr "Dispositivos de bloco"
-
-msgid "Network"
-msgstr "Rede"
-
-msgid "Locale"
-msgstr "Localidade"
-
-msgid "Date/Time"
-msgstr "Data/Hora"
-
-msgid "Template:"
-msgstr "Modelo:"
+msgid "Clear All History"
+msgstr "Limpar Todo o Histórico"
 
 msgid ""
-"This is the full system prompt sent to the model. Use {{placeholders}} to "
-"pull in dynamic content like system details, enabled tools, or desktop "
-"automation instructions. Anything else you write is used verbatim. Critical "
-"runtime instructions (driving, skip-approvals mode) are appended "
-"automatically when active, even if you remove their placeholder."
+"Are you sure you want to delete all chat history files? This action cannot "
+"be undone."
 msgstr ""
-"Este é o prompt de sistema completo enviado ao modelo. Use {{placeholders}} "
-"para incluir conteúdo dinâmico como detalhes do sistema, ferramentas "
-"habilitadas ou instruções de automação da área de trabalho. Tudo o que você "
-"escrever é usado literalmente. Instruções críticas de tempo de execução "
-"(condução, modo sem aprovações) são anexadas automaticamente quando ativas, "
-"mesmo se você remover o espaço reservado."
+"Tem certeza de que deseja excluir todos os arquivos de histórico de chat? "
+"Esta ação não pode ser desfeita."
 
-msgid "System Prompt:"
-msgstr "Prompt do sistema:"
+msgid "Clear All"
+msgstr "Limpar Tudo"
 
-msgid "Write your system prompt here…"
-msgstr "Escreva seu prompt de sistema aqui…"
+msgid "Cancel"
+msgstr "Cancelar"
 
-msgid "Placeholders:"
-msgstr "Espaços reservados:"
-
-msgid "Enabled system info selected in the checklist above"
-msgstr "Informações do sistema selecionadas na lista de verificação acima"
-
-msgid "Enabled tool descriptions and guidelines from the Tools menu"
-msgstr "Descrições e diretrizes de ferramentas habilitadas no menu Ferramentas"
+msgid "Retry from this message?"
+msgstr "Tentar novamente a partir desta mensagem?"
 
 msgid ""
-"Available skills index and instructions for skills loaded this session (from "
-"the Skills settings page)"
+"This will remove %1 message(s) after this point and generate a new response."
 msgstr ""
-"Índice de habilidades disponíveis e instruções para habilidades carregadas "
-"nesta sessão (da página de configurações Habilidades)"
+"Isso removerá %1 mensagem(ns) após este ponto e gerará uma nova resposta."
+
+msgid "Retry"
+msgstr "Tentar novamente"
+
+msgid "Compacted Context Summary"
+msgstr "Resumo do contexto compactado"
+
+#, javascript-format
+msgid "Compacted up to %1%2 • Citations active"
+msgstr "Compactado até %1%2 • Citações ativas"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "No compaction summary available."
+msgstr "Nenhum resumo de compactação disponível."
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Compacting…"
+msgstr "Compactando…"
+
+msgid "Re-compact"
+msgstr "Recompactar"
+
+msgid "Incrementally compact new uncompacted conversation turns."
+msgstr "Compactar incrementalmente novos turnos de conversa não compactados."
+
+msgid "Recompact All"
+msgstr "Recompactar tudo"
 
 msgid ""
-"Persistent tmux or screen session multiplexer instructions (when active)"
+"Re-summarize the entire conversation from turn 1 from scratch, creating a "
+"fresh, unified compaction."
 msgstr ""
-"Instruções do multiplexador de sessão persistente tmux ou screen (quando "
-"ativo)"
+"Resumir novamente toda a conversa a partir do turno 1 do zero, criando uma "
+"compactação nova e unificada."
 
-msgid "Notice indicating skip-approvals mode (/auto) is active"
-msgstr "Aviso indicando que o modo sem aprovações (/auto) está ativo"
+msgid "Copy conversation"
+msgstr "Copiar conversa"
 
-msgid "Desktop automation coordinates and guidelines (when driving)"
-msgstr ""
-"Coordenadas e diretrizes de automação da área de trabalho (ao conduzir)"
+msgid "You"
+msgstr "Você"
 
-msgid "Localization:"
-msgstr "Localização:"
+msgid "Assistant"
+msgstr "Assistente"
 
-msgid "Localize System Prompt"
-msgstr "Localizar prompt do sistema"
+msgid "Command"
+msgstr "Comando"
+
+msgid "Error"
+msgstr "Erro"
+
+msgid "View compacted context summary"
+msgstr "Exibir resumo do contexto compactado"
+
+msgid "Compacting context in background…"
+msgstr "Compactando contexto em segundo plano…"
+
+msgid "Settings"
+msgstr "Configurações"
+
+msgid "Don't keep open"
+msgstr "Não manter aberto"
+
+msgid "Keep open"
+msgstr "Manter aberto"
+
+msgid "Dismiss"
+msgstr "Dispensar"
+
+msgid "The user denied this tool call."
+msgstr "O usuário negou esta chamada de ferramenta."
+
+msgid "Send a message to start chatting"
+msgstr "Envie uma mensagem para começar a conversar"
+
+msgid "Attach File"
+msgstr "Anexar arquivo"
+
+msgid "Images (*.png *.jpg *.jpeg *.gif *.webp *.bmp *.svg)"
+msgstr "Imagens (*.png *.jpg *.jpeg *.gif *.webp *.bmp *.svg)"
 
 msgid ""
-"Translate default prompt templates and dynamic system sections into your "
-"desktop language."
+"Text files (*.txt *.md *.json *.csv *.log *.xml *.yaml *.yml *.ini *.conf "
+"*.sh *.py *.js *.ts *.qml)"
 msgstr ""
-"Traduza modelos de prompt padrão e seções dinâmicas do sistema para o idioma "
-"da sua área de trabalho."
+"Arquivos de texto (*.txt *.md *.json *.csv *.log *.xml *.yaml *.yml *.ini "
+"*.conf *.sh *.py *.js *.ts *.qml)"
 
-msgid ""
-"Note: Localizing system instructions and tools into non-English languages "
-"may reduce tool-calling reliability and instruction-following accuracy on "
-"some models."
-msgstr ""
-"Nota: A localização de instruções do sistema e ferramentas para idiomas "
-"diferentes do inglês pode reduzir a confiabilidade das chamadas de "
-"ferramentas e a precisão do seguimento de instruções em alguns modelos."
+msgid "All files (*)"
+msgstr "Todos os arquivos (*)"
 
-msgid "Actions:"
-msgstr "Ações:"
+msgid "Message input"
+msgstr "Entrada de mensagem"
 
-msgid "Reset to Default Template"
-msgstr "Redefinir para o modelo padrão"
+msgid "Type a message…"
+msgstr "Digite uma mensagem…"
 
-msgid "Preview:"
-msgstr "Pré-visualização:"
+msgid "Initializing…"
+msgstr "Inicializando…"
+
+msgid "AUTO"
+msgstr "AUTO"
+
+msgid "Attach file or image"
+msgstr "Anexar arquivo ou imagem"
+
+msgid "Transcribing…"
+msgstr "Transcrevendo…"
+
+msgid "Preparing…"
+msgstr "Preparando…"
+
+msgid "Wait for the current reply"
+msgstr "Aguarde a resposta atual"
+
+msgid "Click to stop and send"
+msgstr "Clique para parar e enviar"
+
+msgid "Release to send"
+msgstr "Solte para enviar"
+
+msgid "Click to start"
+msgstr "Clique para iniciar"
+
+msgid "Hold to talk"
+msgstr "Segure para falar"
+
+msgid "Click to toggle, hold to talk"
+msgstr "Clique para alternar, segure para falar"
+
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Stop"
+msgstr "Parar"
+
+msgid "Cancel LLM request"
+msgstr "Cancelar solicitação ao LLM"
+
+msgid "Stop reading aloud"
+msgstr "Parar leitura em voz alta"
+
+msgid "Drop files here to attach"
+msgstr "Solte os arquivos aqui para anexar"
 
 msgid "Tool Request: %1"
 msgstr "Solicitação de ferramenta: %1"
@@ -816,279 +811,6 @@ msgstr "Negar"
 msgid "Approve"
 msgstr "Aprovar"
 
-msgid "Loaded %1 skill"
-msgstr "Habilidade %1 carregada"
-
-msgid "Yes"
-msgstr "Sim"
-
-msgid "No"
-msgstr "Não"
-
-msgid "Uncertain"
-msgstr "Incerto"
-
-msgid "Voice message"
-msgstr "Mensagem de voz"
-
-msgid "You"
-msgstr "Você"
-
-msgid "Error"
-msgstr "Erro"
-
-msgid "Web Search"
-msgstr "Busca na Web"
-
-msgid "Assistant"
-msgstr "Assistente"
-
-msgid "compacted"
-msgstr "compactado"
-
-msgid ""
-"This message has been summarized into the compacted context. Citations "
-"active."
-msgstr "Esta mensagem foi resumida no contexto compactado. Citações ativas."
-
-msgid ""
-"Mathtext rendering fell back to Unicode replacement (matplotlib not "
-"installed or error occurred)"
-msgstr ""
-"A renderização do Mathtext reverteu para substituição por Unicode "
-"(matplotlib não instalado ou ocorreu um erro)"
-
-msgid "Thinking"
-msgstr "Pensando…"
-
-msgid "Searched for: %1"
-msgstr "Pesquisado: %1"
-
-msgid "Show %1 results"
-msgstr "Mostrar %1 resultados"
-
-msgid "Save & Retry"
-msgstr "Salvar e tentar novamente"
-
-msgid "Copy to clipboard"
-msgstr "Copiar para a área de transferência"
-
-msgid "Edit message"
-msgstr "Editar mensagem"
-
-msgid "Edit response"
-msgstr "Editar resposta"
-
-msgid "Retry from here"
-msgstr "Tentar novamente a partir daqui"
-
-msgid "Regenerate response"
-msgstr "Regenerar resposta"
-
-msgid "Share output with assistant"
-msgstr "Compartilhar saída com o assistente"
-
-msgid "Stop reading"
-msgstr "Parar leitura"
-
-msgid "Read aloud"
-msgstr "Ler em voz alta"
-
-msgid "The model loaded this skill's instructions into context before acting."
-msgstr ""
-"O modelo carregou as instruções desta habilidade no contexto antes de agir."
-
-msgid "Text to Speech"
-msgstr "Texto para fala"
-
-msgid "Text-to-speech test completed successfully."
-msgstr "Teste de texto para fala concluído com sucesso."
-
-msgid "TTS test failed (exit %1): %2"
-msgstr "Falha no teste de TTS (saída %1): %2"
-
-msgid "TTS test failed (exit %1)."
-msgstr "Falha no teste de TTS (saída %1)."
-
-msgid "Reused API key from Speech to Text."
-msgstr "Chave de API reutilizada de Fala para texto."
-
-msgid "Reused API key from General settings."
-msgstr "Chave de API reutilizada das configurações gerais."
-
-msgid "Reused API key from Chat profile (%1)."
-msgstr "Chave de API reutilizada do perfil de chat (%1)."
-
-msgid "API key saved to KWallet."
-msgstr "Chave API salva no KWallet."
-
-msgid "API key saved to local fallback."
-msgstr "Chave API salva no fallback local."
-
-msgid "Set an API endpoint first."
-msgstr "Defina um endpoint de API primeiro."
-
-msgid "Fetching TTS models…"
-msgstr "Buscando modelos de TTS…"
-
-msgid "Loaded %1 TTS model(s)."
-msgstr "%1 modelo(s) de TTS carregado(s)."
-
-msgid "Hello! Text to speech is working in PlasmaLLM."
-msgstr "Olá! O texto para fala está funcionando no PlasmaLLM."
-
-msgid "Text to Speech:"
-msgstr "Texto para fala:"
-
-msgid "Enable text-to-speech output"
-msgstr "Ativar saída de texto para fala"
-
-msgid ""
-"Enables speech synthesis. Messages can be read aloud using the speaker "
-"button on chat responses."
-msgstr ""
-"Ativa a síntese de voz. As mensagens podem ser lidas em voz alta com o botão "
-"de alto-falante nas respostas do chat."
-
-msgid "Auto-read:"
-msgstr "Leitura automática:"
-
-msgid "Automatically read new assistant responses aloud"
-msgstr "Ler automaticamente em voz alta as novas respostas do assistente"
-
-msgid "Only auto-read when prompted with voice (STT)"
-msgstr "Ler automaticamente apenas quando solicitado por voz (STT)"
-
-msgid ""
-"When 'Only when prompted with voice' is checked, typed prompts won't trigger "
-"audio playback, but voice-dictated questions will speak the answer back."
-msgstr ""
-"Quando 'Somente quando solicitado por voz' está marcado, os prompts "
-"digitados não acionam a reprodução de áudio, mas as perguntas ditadas por "
-"voz terão a resposta falada."
-
-msgid "Don't output text until TTS is ready"
-msgstr "Não exibir texto até que o TTS esteja pronto"
-
-msgid ""
-"Hides response text while generating and preparing audio, displaying the "
-"response only when speech is ready to play."
-msgstr ""
-"Oculta o texto da resposta enquanto ela é gerada e o áudio é preparado, "
-"exibindo-o somente quando a fala estiver pronta para reprodução."
-
-msgid "Style / tone hint:"
-msgstr "Dica de estilo / tom:"
-
-msgid "e.g. <sarcastic>, [whispering], <excited>"
-msgstr "ex.: <sarcastic>, [whispering], <excited>"
-
-msgid ""
-"Speech hint or tone directive (supported by Gemini and modern TTS "
-"endpoints). You can use tags like <sarcastic> or placeholders like [tone: "
-"sarcastic] {text}."
-msgstr ""
-"Dica ou diretiva de tom para a fala (compatível com Gemini e endpoints "
-"modernos de TTS). Você pode usar tags como <sarcastic> ou marcadores como "
-"[tone: sarcastic] {text}."
-
-msgid "Allow agent to set their own tone/style"
-msgstr "Permitir que o agente defina seu próprio tom/estilo"
-
-msgid ""
-"Exposes a tool allowing the assistant to dynamically adjust its speech style "
-"or emotion based on conversation context or user requests."
-msgstr ""
-"Expõe uma ferramenta que permite ao assistente ajustar dinamicamente seu "
-"estilo de fala ou emoção com base no contexto da conversa ou em pedidos do "
-"usuário."
-
-msgid "Synthesizer"
-msgstr "Sintetizador"
-
-msgid "TTS backend:"
-msgstr "Backend de TTS:"
-
-msgid "Speech rate:"
-msgstr "Velocidade da fala:"
-
-msgid "Speech pitch:"
-msgstr "Tom da fala:"
-
-msgid "Voice name:"
-msgstr "Nome da voz:"
-
-msgid "Default or specific voice (spd-say -L)"
-msgstr "Voz padrão ou específica (spd-say -L)"
-
-msgid "Language hint:"
-msgstr "Dica de idioma:"
-
-msgid "Optional ISO code, e.g. en, de, fr"
-msgstr "Código ISO opcional, ex.: en, de, fr"
-
-msgid "Provider preset:"
-msgstr "Predefinição do provedor:"
-
-msgid "API Endpoint:"
-msgstr "Endpoint de API:"
-
-msgid "API key:"
-msgstr "Chave API:"
-
-msgid "Provider API key"
-msgstr "Chave API do provedor"
-
-msgid "Show/hide key"
-msgstr "Mostrar/ocultar chave"
-
-msgid "Save API key"
-msgstr "Salvar chave API"
-
-msgid "Model:"
-msgstr "Modelo:"
-
-msgid "Fetch TTS models"
-msgstr "Buscar modelos de TTS"
-
-msgid "Voice:"
-msgstr "Voz:"
-
-msgid "Audio format:"
-msgstr "Formato de áudio:"
-
-msgid ""
-"Note: Gemini TTS requires 'pcm'. PlasmaLLM automatically converts the raw "
-"24kHz stream into playable WAV audio."
-msgstr ""
-"Observação: o Gemini TTS requer 'pcm'. O PlasmaLLM converte automaticamente "
-"o fluxo bruto de 24 kHz em áudio WAV reproduzível."
-
-msgid "Command / binary:"
-msgstr "Comando / binário:"
-
-msgid "e.g. espeak-ng, piper"
-msgstr "ex.: espeak-ng, piper"
-
-msgid "Command template:"
-msgstr "Modelo de comando:"
-
-msgid "e.g. echo {text} | piper --model en.onnx --output_raw | pw-play -"
-msgstr "ex.: echo {text} | piper --model en.onnx --output_raw | pw-play -"
-
-msgid ""
-"Placeholders: {text} (quoted text), {voice} (voice identifier), {rate} "
-"(speech rate). If omitted, text is appended."
-msgstr ""
-"Marcadores: {text} (texto entre aspas), {voice} (identificador da voz), "
-"{rate} (velocidade da fala). Se omitido, o texto é anexado ao final."
-
-msgid "Test:"
-msgstr "Teste:"
-
-msgid "Test Voice"
-msgstr "Testar voz"
-
 msgid ""
 "Execute a shell command on the user's system and return its output. "
 "Guidelines:\n"
@@ -1106,9 +828,9 @@ msgid ""
 "- For auto-run tools: Be conservative and prefer read-only commands. If an "
 "action is potentially disruptive, describe it in plain text and wait for "
 "explicit user approval before calling the tool.\n"
-"- You MUST prefer other, more specific tools (like plm_read_file, plm_write_file, "
-"plm_search_files, etc.) if they can accomplish the task. Only use this tool if "
-"no other tool is suitable."
+"- You MUST prefer other, more specific tools (like plm_read_file, "
+"plm_write_file, plm_search_files, etc.) if they can accomplish the task. "
+"Only use this tool if no other tool is suitable."
 msgstr ""
 "Executa um comando de shell no sistema do usuário e retorna sua saída. "
 "Diretrizes:\n"
@@ -1128,9 +850,9 @@ msgstr ""
 "comandos somente leitura. Se uma ação for potencialmente prejudicial, "
 "descreva-a em texto simples e aguarde a aprovação explícita do usuário antes "
 "de chamar a ferramenta.\n"
-"- Você DEVE preferir outras ferramentas mais específicas (como plm_read_file, "
-"plm_write_file, plm_search_files, etc.) se elas puderem realizar a tarefa. Use esta "
-"ferramenta apenas se nenhuma outra for adequada."
+"- Você DEVE preferir outras ferramentas mais específicas (como "
+"plm_read_file, plm_write_file, plm_search_files, etc.) se elas puderem "
+"realizar a tarefa. Use esta ferramenta apenas se nenhuma outra for adequada."
 
 msgid ""
 "Read the contents of a file at the specified path. Access is restricted to "
@@ -1199,6 +921,124 @@ msgstr ""
 "Sua justificativa é verificada em relação ao comando antes de ele ser "
 "executado, e o comando é verificado quanto a erros de sintaxe de shell; "
 "comandos que falharem em qualquer uma das verificações são rejeitados."
+
+msgid "Profile Header:"
+msgstr "Cabeçalho de perfil:"
+
+msgid "Show provider and model in profile header"
+msgstr "Mostrar provedor e modelo no cabeçalho de perfil"
+
+msgid "Chat Spacing: %1px"
+msgstr "Espaçamento do chat: %1px"
+
+msgid "Compact"
+msgstr "Compacto"
+
+msgid "Spacious"
+msgstr "Espaçoso"
+
+msgid "Chat Labels:"
+msgstr "Rótulos do chat:"
+
+msgid "User label:"
+msgstr "Rótulo do usuário:"
+
+msgid "Assistant label:"
+msgstr "Rótulo do assistente:"
+
+msgid "Use model name as assistant label"
+msgstr "Usar o nome do modelo como rótulo do assistente"
+
+msgid "Chat Colors:"
+msgstr "Cores do chat:"
+
+msgid "Use custom user color"
+msgstr "Usar cor de usuário personalizada"
+
+msgid "Use custom assistant color"
+msgstr "Usar cor de assistente personalizada"
+
+msgid "UI Font:"
+msgstr "Fonte da interface:"
+
+msgid "Use custom UI font"
+msgstr "Usar fonte de interface personalizada"
+
+msgid "Code Font:"
+msgstr "Fonte de código:"
+
+msgid "Use custom code font"
+msgstr "Usar fonte de código personalizada"
+
+msgid "Thoughts Font:"
+msgstr "Fonte de pensamentos:"
+
+msgid "Use custom thoughts font"
+msgstr "Usar fonte de pensamentos personalizada"
+
+msgid "LaTeX Rendering:"
+msgstr "Renderização do LaTeX:"
+
+msgid "Leave as TeX"
+msgstr "Deixar como TeX"
+
+msgid "Replace with Unicode (Default)"
+msgstr "Substituir por Unicode (padrão)"
+
+msgid "Mathtext"
+msgstr "Mathtext"
+
+msgid "Mathtext (python3-matplotlib missing)"
+msgstr "Mathtext (python3-matplotlib ausente)"
+
+msgid "Header Icons:"
+msgstr "Ícones do cabeçalho:"
+
+msgid "Profile Header"
+msgstr "Cabeçalho de perfil"
+
+msgid "Always show Tasks"
+msgstr "Sempre mostrar Tarefas"
+
+msgid "Always show Auto Toggle"
+msgstr "Sempre mostrar o botão Auto"
+
+msgid "Show History"
+msgstr "Mostrar histórico"
+
+msgid "History placement:"
+msgstr "Posição do histórico:"
+
+msgid "Auto"
+msgstr "Automático"
+
+msgid "Header button"
+msgstr "Botão no cabeçalho"
+
+msgid "Sidebar"
+msgstr "Barra lateral"
+
+msgid ""
+"Auto shows the sidebar when it fits beside the chat. Sidebar always shows it "
+"and widens the minimum size to fit both."
+msgstr ""
+"Automático mostra a barra lateral quando ela cabe ao lado do chat. Barra "
+"lateral sempre a mostra e aumenta o tamanho mínimo para caber ambos."
+
+msgid "Show Copy conversation"
+msgstr "Mostrar Copiar conversa"
+
+msgid "Show Context compaction summary"
+msgstr "Mostrar resumo da compactação de contexto"
+
+msgid "Show New chat"
+msgstr "Mostrar Novo chat"
+
+msgid "Show Settings"
+msgstr "Mostrar Configurações"
+
+msgid "Show Pin"
+msgstr "Mostrar fixar"
 
 msgid "Context Compaction"
 msgstr "Compactação de contexto"
@@ -1325,6 +1165,426 @@ msgstr "Testar conexão de compactação"
 msgid "Model Summary Response:"
 msgstr "Resposta do resumo do modelo:"
 
+msgid ""
+"No custom tools configured. Add a custom tool to expose your own commands to "
+"the LLM."
+msgstr ""
+"Nenhuma ferramenta personalizada configurada. Adicione uma ferramenta "
+"personalizada para expor seus próprios comandos ao LLM."
+
+msgid "Add Custom Tool"
+msgstr "Adicionar ferramenta personalizada"
+
+msgid "Echoes back the message provided."
+msgstr "Ecoa de volta a mensagem fornecida."
+
+msgid "Tool name (e.g. systemctl_service)"
+msgstr "Nome da ferramenta (ex. systemctl_service)"
+
+msgid "Description (instructs the LLM what this tool does)"
+msgstr "Descrição (instrui o LLM sobre o que esta ferramenta faz)"
+
+msgid "Command template (e.g. systemctl {action} {service})"
+msgstr "Modelo de comando (ex. systemctl {action} {service})"
+
+msgid "Require Superuser (runs with pkexec)"
+msgstr "Requer superusuário (executa com pkexec)"
+
+msgid "Auto-run tool (no confirmation dialog)"
+msgstr "Executar ferramenta automaticamente (sem diálogo de confirmação)"
+
+msgid "Collapse results"
+msgstr "Recolher resultados"
+
+msgid ""
+"Show finished results as a small pill; click the pill to view the full "
+"output."
+msgstr ""
+"Mostrar resultados concluídos como uma pequena pílula; clique na pílula para "
+"ver a saída completa."
+
+msgid "Update Tool"
+msgstr "Atualizar ferramenta"
+
+msgid "Save Tool"
+msgstr "Salvar ferramenta"
+
+msgid "A tool named \"%1\" already exists."
+msgstr "Uma ferramenta chamada \"%1\" já existe."
+
+msgid ""
+"Custom tools allow you to expose your own commands to the LLM. Use "
+"placeholders like {variable} in the Command Template to define parameters "
+"the LLM can fill. Values provided by the LLM are automatically shell-escaped."
+msgstr ""
+"As ferramentas personalizadas permitem expor seus próprios comandos ao LLM. "
+"Use marcadores de posição como {variable} no Modelo de Comando para definir "
+"parâmetros que o LLM pode preencher. Os valores fornecidos pelo LLM são "
+"automaticamente escapados do shell."
+
+msgid "Failed to fetch gcloud token (exit %1): %2"
+msgstr "Falha ao obter o token do gcloud (saída %1): %2"
+
+msgid "New Profile"
+msgstr "Novo perfil"
+
+msgid "%1 (Copy)"
+msgstr "%1 (Cópia)"
+
+msgid "Profile:"
+msgstr "Perfil:"
+
+msgid "Rename Profile"
+msgstr "Renomear perfil"
+
+msgid "Duplicate Profile"
+msgstr "Duplicar perfil"
+
+msgid "Delete Profile"
+msgstr "Excluir perfil"
+
+msgid "Profile Name"
+msgstr "Nome do perfil"
+
+msgid "Rename"
+msgstr "Renomear"
+
+msgid "Adapter:"
+msgstr "Adaptador:"
+
+msgid "Exa does not support tool use"
+msgstr "O Exa não suporta o uso de ferramentas"
+
+msgid ""
+"Decisions profiles evaluate each message once and reply with a verdict and "
+"confidence. They have no conversation memory, system prompt, or tools. They "
+"can also be selected as the Command Validator in Tools settings."
+msgstr ""
+"Perfis Decisions avaliam cada mensagem uma vez e respondem com um veredito e "
+"confiança. Eles não têm memória de conversa, prompt de sistema ou "
+"ferramentas. Também podem ser selecionados como validador de comandos nas "
+"configurações de Ferramentas."
+
+msgid "Platform:"
+msgstr "Plataforma:"
+
+msgid "Google AI Studio"
+msgstr "Google AI Studio"
+
+msgid "Google Cloud Agent Platform (Vertex AI)"
+msgstr "Google Cloud Agent Platform (Vertex AI)"
+
+msgid "Authentication:"
+msgstr "Autenticação:"
+
+msgid "API Key (Express Mode)"
+msgstr "Chave de API (Modo Express)"
+
+msgid "Google Cloud CLI (gcloud)"
+msgstr "Google Cloud CLI (gcloud)"
+
+msgid ""
+"gcloud CLI not found. Please install it to use this authentication method."
+msgstr ""
+"gcloud CLI não encontrado. Por favor, instale-o para usar este método de "
+"autenticação."
+
+msgid "API Variant:"
+msgstr "Variante de API:"
+
+msgid "Legacy (generateContent)"
+msgstr "Legado (generateContent)"
+
+msgid "Interactions API (Stateful)"
+msgstr "API de Interactions (Stateful)"
+
+msgid "Project ID:"
+msgstr "ID do projeto:"
+
+msgid "Location:"
+msgstr "Local:"
+
+msgid "Provider:"
+msgstr "Provedor:"
+
+msgid "API Endpoint:"
+msgstr "Endpoint de API:"
+
+msgid "Model:"
+msgstr "Modelo:"
+
+msgid "API Key:"
+msgstr "Chave de API:"
+
+msgid "Paste short-lived access token"
+msgstr "Colar token de acesso de curta duração"
+
+msgid "Paste OpenCode API key"
+msgstr "Colar chave de API do OpenCode"
+
+msgid "Optional - for OpenAI, etc."
+msgstr "Opcional – para OpenAI, etc."
+
+msgid "Stored in KDE Wallet"
+msgstr "Armazenado no KDE Wallet"
+
+msgid "KDE Wallet unavailable — key stored in config file"
+msgstr "KDE Wallet indisponível — chave armazenada no arquivo de configuração"
+
+#, javascript-format
+msgid "Temperature: %1%"
+msgstr "Temperatura: %1%"
+
+msgid "Precise"
+msgstr "Preciso"
+
+msgid "Creative"
+msgstr "Criativo"
+
+msgid "Max Tokens:"
+msgstr "Tokens máximos:"
+
+msgid "Thinking:"
+msgstr "Raciocínio:"
+
+msgid "Off"
+msgstr "Desligado"
+
+msgid "Low"
+msgstr "Baixo"
+
+msgid "Medium"
+msgstr "Médio"
+
+msgid "High"
+msgstr "Alto"
+
+msgid "Send reasoning via model_options"
+msgstr "Enviar raciocínio via model_options"
+
+msgid ""
+"Some gateways (for example Hermes Agent) read reasoning from model_options "
+"instead of the top-level reasoning_effort field. Enable only for endpoints "
+"that expect it; other APIs may reject the unknown field."
+msgstr ""
+"Alguns gateways (por exemplo, Hermes Agent) leem o raciocínio de "
+"model_options em vez do campo de nível superior reasoning_effort. Ative "
+"apenas para endpoints que esperam isso; outras APIs podem rejeitar o campo "
+"desconhecido."
+
+msgid "Thinking budget:"
+msgstr "Orçamento de raciocínio:"
+
+msgid "Show thoughts in chat (collapsible)"
+msgstr "Mostrar raciocínio no chat (recolhível)"
+
+msgid ""
+"When enabled, the model's reasoning is shown above each reply with a "
+"collapsible header. Round-trip of signed thoughts to the API still happens "
+"regardless of this setting."
+msgstr ""
+"Quando ativado, o raciocínio do modelo é exibido acima de cada resposta com "
+"um cabeçalho recolhível. A troca de pensamentos assinados com a API acontece "
+"independentemente desta configuração."
+
+msgid "Use Responses API"
+msgstr "Usar API Responses"
+
+msgid ""
+"Required to surface reasoning content on OpenAI / Poe / OpenRouter / Azure "
+"(POSTs to /v1/responses instead of /v1/chat/completions). Auto-set when "
+"picking a preset."
+msgstr ""
+"Necessário para exibir conteúdo de raciocínio no OpenAI / Poe / OpenRouter / "
+"Azure (POST para /v1/responses em vez de /v1/chat/completions). Definido "
+"automaticamente ao escolher um preset."
+
+msgid "Enable OpenRouter attribution"
+msgstr "Ativar atribuição do OpenRouter"
+
+msgid ""
+"OpenRouter usage is credited to PlasmaLLM in its public app rankings while "
+"requests include only the app name and URL. Uncheck to stop sending these "
+"headers."
+msgstr ""
+"O uso do OpenRouter é creditado ao PlasmaLLM nos rankings públicos de apps, "
+"e as requisições incluem apenas o nome e a URL do app. Desmarque para parar "
+"de enviar esses cabeçalhos."
+
+msgid ""
+"OpenRouter attribution lets OpenRouter see that you used PlasmaLLM to access "
+"their API. Nothing about your conversations is shared."
+msgstr ""
+"A atribuição do OpenRouter permite que o OpenRouter saiba que você usou o "
+"PlasmaLLM para acessar a API dele. Nenhuma das suas conversas é "
+"compartilhada."
+
+msgid "Attachments:"
+msgstr "Anexos:"
+
+msgid "Resize image attachments"
+msgstr "Redimensionar imagens anexadas"
+
+msgid ""
+"Resizes large image attachments to fit within 800x600 before sending, "
+"reducing upload size and context tokens."
+msgstr ""
+"Redimensiona imagens anexadas grandes para caberem em 800x600 antes do "
+"envio, reduzindo o tamanho do upload e os tokens de contexto."
+
+msgid "Chat History:"
+msgstr "Histórico de chat:"
+
+msgid "Auto-save chat history"
+msgstr "Salvar histórico de chat automaticamente"
+
+msgid "Saves to ~/.local/share/plasmallm/chats/"
+msgstr "Salva em ~/.local/share/plasmallm/chats/"
+
+msgid "Notifications:"
+msgstr "Notificações:"
+
+msgid "Show notifications when minimized"
+msgstr "Mostrar notificações quando minimizado"
+
+msgid ""
+"Show system notifications for incoming messages and tool calls when the chat "
+"window is minimized or closed."
+msgstr ""
+"Mostrar notificações do sistema para mensagens recebidas e chamadas de "
+"ferramentas quando a janela de chat estiver minimizada ou fechada."
+
+msgid "Save format:"
+msgstr "Formato de salvamento:"
+
+msgid "Plain text (.txt)"
+msgstr "Texto simples (.txt)"
+
+msgid "Structured (.jsonl)"
+msgstr "Estruturado (.jsonl)"
+
+msgid "Open Folder"
+msgstr "Abrir pasta"
+
+msgid "Open the folder where chat histories are saved"
+msgstr "Abrir a pasta onde os históricos de chat são salvos"
+
+msgid "Summarize chats:"
+msgstr "Resumir chats:"
+
+msgid "First message only"
+msgstr "Somente a primeira mensagem"
+
+msgid "Re-summarize as the chat grows"
+msgstr "Resumir novamente conforme o chat cresce"
+
+msgid "Re-summarize every:"
+msgstr "Resumir novamente a cada:"
+
+msgid "user message (every message)"
+msgstr "mensagem do usuário (toda mensagem)"
+
+msgid "user messages"
+msgstr "mensagens do usuário"
+
+msgid "Summary profile:"
+msgstr "Perfil de resumo:"
+
+msgid ""
+"Sends the first message and the start of recent ones to the chosen profile "
+"to title chats in history."
+msgstr ""
+"Envia a primeira mensagem e o início das recentes ao perfil escolhido para "
+"dar título aos chats no histórico."
+
+msgid "Needs auto-saved history in the Structured (.jsonl) format."
+msgstr ""
+"Requer histórico salvo automaticamente no formato estruturado (.jsonl)."
+
+msgid "Auto-clear:"
+msgstr "Limpeza automática:"
+
+msgid "Disabled"
+msgstr "Desativado"
+
+msgid "Instant (always clear when panel opens)"
+msgstr "Instantâneo (sempre limpar ao abrir o painel)"
+
+msgid "After"
+msgstr "Após"
+
+msgid "seconds"
+msgstr "segundos"
+
+msgid "minutes"
+msgstr "minutos"
+
+msgid "Enable skills"
+msgstr "Habilitar habilidades"
+
+msgid ""
+"Skills are reusable instruction sets the model loads on demand via the skill "
+"tool. PlasmaLLM ships built-in skills (source: bundled). Add your own to "
+"~/.local/share/plasmallm/skills/ as a folder containing SKILL.md or a self-"
+"contained <name>.md file; a user skill with the same name overrides the "
+"bundled one."
+msgstr ""
+"As habilidades são conjuntos de instruções reutilizáveis que o modelo "
+"carrega sob demanda por meio da ferramenta de habilidades. O PlasmaLLM "
+"inclui habilidades integradas (origem: incluídas). Adicione as suas a "
+"~/.local/share/plasmallm/skills/ como uma pasta contendo SKILL.md ou um "
+"arquivo independente <nome>.md; uma habilidade do usuário com o mesmo nome "
+"substitui a integrada."
+
+msgid ""
+"No skills discovered yet. Add a SKILL.md folder to the directory above or "
+"enable the extra directories below."
+msgstr ""
+"Nenhuma habilidade descoberta ainda. Adicione uma pasta com SKILL.md ao "
+"diretório acima ou habilite os diretórios adicionais abaixo."
+
+msgid "DISABLED"
+msgstr "DESABILITADO"
+
+msgid "Allow running skill scripts without approval"
+msgstr "Permitir execução de scripts de habilidades sem aprovação"
+
+msgid "Refreshing…"
+msgstr "Atualizando…"
+
+msgid "Refresh"
+msgstr "Atualizar"
+
+msgid "Open the skills directory in the file manager"
+msgstr "Abrir o diretório de habilidades no gerenciador de arquivos"
+
+msgid "Also scan ~/.claude/skills"
+msgstr "Escanear também ~/.claude/skills"
+
+msgid "Also scan ~/.agents/skills"
+msgstr "Escanear também ~/.agents/skills"
+
+msgid "/absolute/path/to/skills"
+msgstr "/caminho/absoluto/para/habilidades"
+
+msgid "Save directory"
+msgstr "Salvar diretório"
+
+msgid "Add directory"
+msgstr "Adicionar diretório"
+
+msgid ""
+"Enabled skills are advertised to the model by name and description; the "
+"model loads full instructions on demand with the skill tool. Loaded skill "
+"content is re-sent in full every turn and is never affected by context "
+"compaction. Toggles here are global (not per-profile)."
+msgstr ""
+"As habilidades habilitadas são anunciadas ao modelo por nome e descrição; o "
+"modelo carrega as instruções completas sob demanda com a ferramenta skill. O "
+"conteúdo da habilidade carregada é reenviado por completo a cada turno e "
+"nunca é afetado pela compactação de contexto. As opções aqui são globais "
+"(não por perfil)."
+
 msgid "Speech to Text"
 msgstr "Voz para texto"
 
@@ -1360,6 +1620,12 @@ msgstr "O teste da CLI do Whisper falhou (saída %1): %2"
 msgid "Whisper CLI test failed (exit %1). Check the command."
 msgstr "O teste da CLI do Whisper falhou (saída %1). Verifique o comando."
 
+msgid "API key saved to KWallet."
+msgstr "Chave API salva no KWallet."
+
+msgid "API key saved to local fallback."
+msgstr "Chave API salva no fallback local."
+
 msgid "Checking whether “%1” is downloaded…"
 msgstr "Verificando se “%1” está baixado…"
 
@@ -1371,6 +1637,9 @@ msgstr "Testando a CLI do Whisper…"
 
 msgid "Loaded %1 STT model(s)."
 msgstr "%1 modelo(s) STT carregado(s)."
+
+msgid "Set an API endpoint first."
+msgstr "Defina um endpoint de API primeiro."
 
 msgid "Fetching STT models…"
 msgstr "Buscando modelos STT…"
@@ -1390,12 +1659,6 @@ msgstr ""
 
 msgid "Mic button:"
 msgstr "Botão do microfone:"
-
-msgid "Auto"
-msgstr "Automático"
-
-msgid "Hold to talk"
-msgstr "Segure para falar"
 
 msgid "Toggle"
 msgstr "Alternar"
@@ -1427,9 +1690,6 @@ msgstr "Transcritor"
 msgid "STT backend:"
 msgstr "Backend STT:"
 
-msgid "Provider:"
-msgstr "Provedor:"
-
 msgid "Endpoint:"
 msgstr "Endpoint:"
 
@@ -1443,6 +1703,15 @@ msgstr ""
 "O OpenRouter lista modelos STT apenas por modalidades de transcrição (esta "
 "página faz isso)."
 
+msgid "API key:"
+msgstr "Chave API:"
+
+msgid "Provider API key"
+msgstr "Chave API do provedor"
+
+msgid "Save API key"
+msgstr "Salvar chave API"
+
 msgid "Command:"
 msgstr "Comando:"
 
@@ -1452,6 +1721,9 @@ msgid ""
 msgstr ""
 "Prefixo de comando, inserido como está. Exemplos: whisper, python3 -m "
 "whisper, toolbox run whisper."
+
+msgid "Test:"
+msgstr "Teste:"
 
 msgid "Test CLI"
 msgstr "Testar CLI"
@@ -1477,26 +1749,6 @@ msgstr "Usar --fp16 True (GPU)"
 msgid "OpenRouter:"
 msgstr "OpenRouter:"
 
-msgid "Enable OpenRouter attribution"
-msgstr "Ativar atribuição do OpenRouter"
-
-msgid ""
-"OpenRouter usage is credited to PlasmaLLM in its public app rankings while "
-"requests include only the app name and URL. Uncheck to stop sending these "
-"headers."
-msgstr ""
-"O uso do OpenRouter é creditado ao PlasmaLLM nos rankings públicos de apps, "
-"e as requisições incluem apenas o nome e a URL do app. Desmarque para parar "
-"de enviar esses cabeçalhos."
-
-msgid ""
-"OpenRouter attribution lets OpenRouter see that you used PlasmaLLM to access "
-"their API. Nothing about your conversations is shared."
-msgstr ""
-"A atribuição do OpenRouter permite que o OpenRouter saiba que você usou o "
-"PlasmaLLM para acessar a API dele. Nenhuma das suas conversas é "
-"compartilhada."
-
 msgid "Threads:"
 msgstr "Threads:"
 
@@ -1519,11 +1771,177 @@ msgstr "Opcional, anexado como está"
 msgid "Options"
 msgstr "Opções"
 
+msgid "Language hint:"
+msgstr "Dica de idioma:"
+
 msgid "Optional, e.g. en or ja (empty = auto)"
 msgstr "Opcional, ex.: pt ou en (vazio = automático)"
 
 msgid "Max recording (seconds):"
 msgstr "Gravação máxima (segundos):"
+
+msgid "System Info:"
+msgstr "Info do sistema:"
+
+msgid "OS"
+msgstr "SO"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Hostname"
+msgstr "Nome do host"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Desktop"
+msgstr "Área de trabalho"
+
+msgid "User"
+msgstr "Usuário"
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "Memory"
+msgstr "Memória"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "Block Devices"
+msgstr "Dispositivos de bloco"
+
+msgid "Network"
+msgstr "Rede"
+
+msgid "Locale"
+msgstr "Localidade"
+
+msgid "Date/Time"
+msgstr "Data/Hora"
+
+msgid "Template:"
+msgstr "Modelo:"
+
+msgid ""
+"This is the full system prompt sent to the model. Use {{placeholders}} to "
+"pull in dynamic content like system details, enabled tools, or desktop "
+"automation instructions. Anything else you write is used verbatim. Critical "
+"runtime instructions (driving, skip-approvals mode) are appended "
+"automatically when active, even if you remove their placeholder."
+msgstr ""
+"Este é o prompt de sistema completo enviado ao modelo. Use {{placeholders}} "
+"para incluir conteúdo dinâmico como detalhes do sistema, ferramentas "
+"habilitadas ou instruções de automação da área de trabalho. Tudo o que você "
+"escrever é usado literalmente. Instruções críticas de tempo de execução "
+"(condução, modo sem aprovações) são anexadas automaticamente quando ativas, "
+"mesmo se você remover o espaço reservado."
+
+msgid "System Prompt:"
+msgstr "Prompt do sistema:"
+
+msgid "Write your system prompt here…"
+msgstr "Escreva seu prompt de sistema aqui…"
+
+msgid "Placeholders:"
+msgstr "Espaços reservados:"
+
+msgid "Enabled system info selected in the checklist above"
+msgstr "Informações do sistema selecionadas na lista de verificação acima"
+
+msgid "Enabled tool descriptions and guidelines from the Tools menu"
+msgstr "Descrições e diretrizes de ferramentas habilitadas no menu Ferramentas"
+
+msgid ""
+"Available skills index and instructions for skills loaded this session (from "
+"the Skills settings page)"
+msgstr ""
+"Índice de habilidades disponíveis e instruções para habilidades carregadas "
+"nesta sessão (da página de configurações Habilidades)"
+
+msgid ""
+"Persistent tmux or screen session multiplexer instructions (when active)"
+msgstr ""
+"Instruções do multiplexador de sessão persistente tmux ou screen (quando "
+"ativo)"
+
+msgid "Notice indicating skip-approvals mode (/auto) is active"
+msgstr "Aviso indicando que o modo sem aprovações (/auto) está ativo"
+
+msgid "Desktop automation coordinates and guidelines (when driving)"
+msgstr ""
+"Coordenadas e diretrizes de automação da área de trabalho (ao conduzir)"
+
+msgid "Localization:"
+msgstr "Localização:"
+
+msgid "Localize System Prompt"
+msgstr "Localizar prompt do sistema"
+
+msgid ""
+"Translate default prompt templates and dynamic system sections into your "
+"desktop language."
+msgstr ""
+"Traduza modelos de prompt padrão e seções dinâmicas do sistema para o idioma "
+"da sua área de trabalho."
+
+msgid ""
+"Note: Localizing system instructions and tools into non-English languages "
+"may reduce tool-calling reliability and instruction-following accuracy on "
+"some models."
+msgstr ""
+"Nota: A localização de instruções do sistema e ferramentas para idiomas "
+"diferentes do inglês pode reduzir a confiabilidade das chamadas de "
+"ferramentas e a precisão do seguimento de instruções em alguns modelos."
+
+msgid "Actions:"
+msgstr "Ações:"
+
+msgid "Reset to Default Template"
+msgstr "Redefinir para o modelo padrão"
+
+msgid "Preview:"
+msgstr "Pré-visualização:"
+
+msgid "No tasks configured. Add a task to create reusable prompt shortcuts."
+msgstr ""
+"Nenhuma tarefa configurada. Adicione uma tarefa para criar atalhos de prompt "
+"reutilizáveis."
+
+msgid "Add Task"
+msgstr "Adicionar tarefa"
+
+msgid "Task name"
+msgstr "Nome da tarefa"
+
+msgid "Prompt to send"
+msgstr "Prompt a enviar"
+
+msgid "Skip approvals"
+msgstr "Pular aprovações"
+
+msgid "Auto-submit task prompt to chat"
+msgstr "Enviar automaticamente o prompt de tarefa para o chat"
+
+msgid "Update Task"
+msgstr "Atualizar tarefa"
+
+msgid "Save Task"
+msgstr "Salvar tarefa"
+
+msgid "A task named \"%1\" already exists."
+msgstr "Já existe uma tarefa chamada \"%1\"."
+
+msgid ""
+"Tasks are reusable prompt shortcuts. Use /task <name> in chat or the toolbar "
+"button to run them. Tasks with skip approvals enabled will run tools "
+"automatically."
+msgstr ""
+"As tarefas são atalhos de prompt reutilizáveis. Use /task <nome> no chat ou "
+"o botão da barra de ferramentas para executá-las. Tarefas com pular "
+"aprovações habilitado executarão ferramentas automaticamente."
 
 msgid "Testing command validation with '%1'…"
 msgstr "Testando a validação de comandos com '%1'…"
@@ -1552,9 +1970,6 @@ msgstr "Habilitar ferramentas"
 msgid "Master switch for all tool-calling functionality."
 msgstr ""
 "Interruptor principal para toda a funcionalidade de chamada de ferramentas."
-
-msgid "Exa does not support tool use"
-msgstr "O Exa não suporta o uso de ferramentas"
 
 msgid "Desktop Automation:"
 msgstr "Automação de área de trabalho:"
@@ -1585,8 +2000,8 @@ msgid ""
 "'plm_run_command' is not restricted by this list."
 msgstr ""
 "A lista de permissões aplica-se a ferramentas do sistema de arquivos (ler, "
-"escrever, listar, pesquisar). Nota: 'plm_run_command' não é restringido por esta "
-"lista."
+"escrever, listar, pesquisar). Nota: 'plm_run_command' não é restringido por "
+"esta lista."
 
 msgid "Max read size:"
 msgstr "Tamanho máximo de leitura:"
@@ -1652,640 +2067,260 @@ msgstr "Instruções do prompt:"
 msgid "Reset"
 msgstr "Redefinir"
 
-msgid "Speech-to-text is not configured"
-msgstr "Voz para texto não está configurado"
+msgid "Text to Speech"
+msgstr "Texto para fala"
 
-msgid "Unknown STT backend: %1"
-msgstr "Backend STT desconhecido: %1"
+msgid "Text-to-speech test completed successfully."
+msgstr "Teste de texto para fala concluído com sucesso."
 
-msgid "Whisper CLI runner is not available"
-msgstr "O executor da CLI do Whisper não está disponível"
+msgid "TTS test failed (exit %1): %2"
+msgstr "Falha no teste de TTS (saída %1): %2"
 
-msgid "Could not build Whisper command"
-msgstr "Não foi possível construir o comando Whisper"
+msgid "TTS test failed (exit %1)."
+msgstr "Falha no teste de TTS (saída %1)."
 
-msgid "STT backend does not support model listing"
-msgstr "O backend STT não suporta listagem de modelos"
+msgid "Reused API key from Speech to Text."
+msgstr "Chave de API reutilizada de Fala para texto."
 
-msgid "Profile Header:"
-msgstr "Cabeçalho de perfil:"
+msgid "Reused API key from General settings."
+msgstr "Chave de API reutilizada das configurações gerais."
 
-msgid "Show provider and model in profile header"
-msgstr "Mostrar provedor e modelo no cabeçalho de perfil"
+msgid "Reused API key from Chat profile (%1)."
+msgstr "Chave de API reutilizada do perfil de chat (%1)."
 
-msgid "Chat Spacing: %1px"
-msgstr "Espaçamento do chat: %1px"
+msgid "Fetching TTS models…"
+msgstr "Buscando modelos de TTS…"
 
-msgid "Compact"
-msgstr "Compacto"
+msgid "Loaded %1 TTS model(s)."
+msgstr "%1 modelo(s) de TTS carregado(s)."
 
-msgid "Spacious"
-msgstr "Espaçoso"
+msgid "Hello! Text to speech is working in PlasmaLLM."
+msgstr "Olá! O texto para fala está funcionando no PlasmaLLM."
 
-msgid "Chat Labels:"
-msgstr "Rótulos do chat:"
+msgid "Text to Speech:"
+msgstr "Texto para fala:"
 
-msgid "User label:"
-msgstr "Rótulo do usuário:"
-
-msgid "Assistant label:"
-msgstr "Rótulo do assistente:"
-
-msgid "Use model name as assistant label"
-msgstr "Usar o nome do modelo como rótulo do assistente"
-
-msgid "Chat Colors:"
-msgstr "Cores do chat:"
-
-msgid "Use custom user color"
-msgstr "Usar cor de usuário personalizada"
-
-msgid "Use custom assistant color"
-msgstr "Usar cor de assistente personalizada"
-
-msgid "UI Font:"
-msgstr "Fonte da interface:"
-
-msgid "Use custom UI font"
-msgstr "Usar fonte de interface personalizada"
-
-msgid "Code Font:"
-msgstr "Fonte de código:"
-
-msgid "Use custom code font"
-msgstr "Usar fonte de código personalizada"
-
-msgid "Thoughts Font:"
-msgstr "Fonte de pensamentos:"
-
-msgid "Use custom thoughts font"
-msgstr "Usar fonte de pensamentos personalizada"
-
-msgid "LaTeX Rendering:"
-msgstr "Renderização do LaTeX:"
-
-msgid "Leave as TeX"
-msgstr "Deixar como TeX"
-
-msgid "Replace with Unicode (Default)"
-msgstr "Substituir por Unicode (padrão)"
-
-msgid "Mathtext"
-msgstr "Mathtext"
-
-msgid "Mathtext (python3-matplotlib missing)"
-msgstr "Mathtext (python3-matplotlib ausente)"
-
-msgid "Header Icons:"
-msgstr "Ícones do cabeçalho:"
-
-msgid "Profile Header"
-msgstr "Cabeçalho de perfil"
-
-msgid "Always show Tasks"
-msgstr "Sempre mostrar Tarefas"
-
-msgid "Always show Auto Toggle"
-msgstr "Sempre mostrar o botão Auto"
-
-msgid "Show History"
-msgstr "Mostrar histórico"
-
-msgid "History placement:"
-msgstr "Posição do histórico:"
-
-msgid "Header button"
-msgstr "Botão no cabeçalho"
-
-msgid "Sidebar"
-msgstr "Barra lateral"
+msgid "Enable text-to-speech output"
+msgstr "Ativar saída de texto para fala"
 
 msgid ""
-"Auto shows the sidebar when it fits beside the chat. Sidebar always shows it "
-"and widens the minimum size to fit both."
+"Enables speech synthesis. Messages can be read aloud using the speaker "
+"button on chat responses."
 msgstr ""
-"Automático mostra a barra lateral quando ela cabe ao lado do chat. Barra "
-"lateral sempre a mostra e aumenta o tamanho mínimo para caber ambos."
+"Ativa a síntese de voz. As mensagens podem ser lidas em voz alta com o botão "
+"de alto-falante nas respostas do chat."
 
-msgid "Show Copy conversation"
-msgstr "Mostrar Copiar conversa"
+msgid "Auto-read:"
+msgstr "Leitura automática:"
 
-msgid "Show Context compaction summary"
-msgstr "Mostrar resumo da compactação de contexto"
+msgid "Automatically read new assistant responses aloud"
+msgstr "Ler automaticamente em voz alta as novas respostas do assistente"
 
-msgid "Show New chat"
-msgstr "Mostrar Novo chat"
-
-msgid "Show Settings"
-msgstr "Mostrar Configurações"
-
-msgid "Show Pin"
-msgstr "Mostrar fixar"
-
-msgid "New chat"
-msgstr "Novo chat"
-
-msgid "Today"
-msgstr "Hoje"
-
-msgid "Yesterday"
-msgstr "Ontem"
-
-msgid "Previous 7 days"
-msgstr "Últimos 7 dias"
-
-msgid "Older"
-msgstr "Mais antigos"
-
-msgid "No recent chats"
-msgstr "Sem chats recentes"
-
-msgid "Open history folder..."
-msgstr "Abrir pasta de histórico..."
-
-msgid "Clear all history..."
-msgstr "Limpar todo o histórico..."
-
-msgid "Approve the pending tool request"
-msgstr "Aprovar a solicitação de ferramenta pendente"
-
-msgid "Toggle skip approvals for this session"
-msgstr "Alternar pular aprovações para esta sessão"
-
-msgid "Clear the chat"
-msgstr "Limpar o chat"
-
-msgid "Close the panel"
-msgstr "Fechar o painel"
-
-msgid "Copy conversation to clipboard"
-msgstr "Copiar conversa para a área de transferência"
-
-msgid "Deny the pending tool request"
-msgstr "Negar a solicitação de ferramenta pendente"
-
-msgid "Open chat history folder"
-msgstr "Abrir pasta de histórico de chat"
-
-msgid "Show or switch model (/model <name>)"
-msgstr "Mostrar ou trocar modelo (/model <name>)"
-
-msgid "Start a new chat"
-msgstr "Iniciar um novo chat"
-
-msgid "Switch profile (/profile <name>)"
-msgstr "Mudar perfil (/profile <nome>)"
-
-msgid "Save chat to file"
-msgstr "Salvar chat em arquivo"
-
-msgid "Open settings"
-msgstr "Abrir configurações"
-
-msgid "List discovered skills and their status"
-msgstr "Listar habilidades descobertas e seu status"
-
-msgid "Run a saved task (/task <name>)"
-msgstr "Executar uma tarefa salva (/task <name>)"
-
-msgid "Toggle Drive Desktop mode (starts handshake and auto mode)"
-msgstr "Alternar o modo Drive Desktop (inicia o handshake e o modo automático)"
-
-msgid "Show sidebar"
-msgstr "Mostrar barra lateral"
-
-msgid "Hide sidebar"
-msgstr "Ocultar barra lateral"
-
-msgid "Toggle Full Auto Mode"
-msgstr "Alternar modo totalmente automático"
+msgid "Only auto-read when prompted with voice (STT)"
+msgstr "Ler automaticamente apenas quando solicitado por voz (STT)"
 
 msgid ""
-"Toggle Full Auto Mode: When enabled, all tools run automatically for this "
-"session."
+"When 'Only when prompted with voice' is checked, typed prompts won't trigger "
+"audio playback, but voice-dictated questions will speak the answer back."
 msgstr ""
-"Alternar modo totalmente automático: Quando habilitado, todas as ferramentas "
-"são executadas automaticamente para esta sessão."
+"Quando 'Somente quando solicitado por voz' está marcado, os prompts "
+"digitados não acionam a reprodução de áudio, mas as perguntas ditadas por "
+"voz terão a resposta falada."
 
-msgid "Drive Desktop"
-msgstr "Drive Desktop"
-
-msgid "Stop Driving Desktop (disconnect)"
-msgstr "Parar de controlar a área de trabalho (desconectar)"
-
-msgid "Drive Desktop (starts handshake and enables auto mode)"
-msgstr "Drive Desktop (inicia o handshake e habilita o modo automático)"
-
-msgid "Run a task"
-msgstr "Executar uma tarefa"
-
-msgid "Chat History"
-msgstr "Histórico de Chat"
-
-msgid "Loading..."
-msgstr "Carregando..."
-
-msgid "Clear All History"
-msgstr "Limpar Todo o Histórico"
+msgid "Don't output text until TTS is ready"
+msgstr "Não exibir texto até que o TTS esteja pronto"
 
 msgid ""
-"Are you sure you want to delete all chat history files? This action cannot "
-"be undone."
+"Hides response text while generating and preparing audio, displaying the "
+"response only when speech is ready to play."
 msgstr ""
-"Tem certeza de que deseja excluir todos os arquivos de histórico de chat? "
-"Esta ação não pode ser desfeita."
+"Oculta o texto da resposta enquanto ela é gerada e o áudio é preparado, "
+"exibindo-o somente quando a fala estiver pronta para reprodução."
 
-msgid "Clear All"
-msgstr "Limpar Tudo"
+msgid "Style / tone hint:"
+msgstr "Dica de estilo / tom:"
 
-msgid "Retry from this message?"
-msgstr "Tentar novamente a partir desta mensagem?"
+msgid "e.g. <sarcastic>, [whispering], <excited>"
+msgstr "ex.: <sarcastic>, [whispering], <excited>"
 
 msgid ""
-"This will remove %1 message(s) after this point and generate a new response."
+"Speech hint or tone directive (supported by Gemini and modern TTS "
+"endpoints). You can use tags like <sarcastic> or placeholders like [tone: "
+"sarcastic] {text}."
 msgstr ""
-"Isso removerá %1 mensagem(ns) após este ponto e gerará uma nova resposta."
+"Dica ou diretiva de tom para a fala (compatível com Gemini e endpoints "
+"modernos de TTS). Você pode usar tags como <sarcastic> ou marcadores como "
+"[tone: sarcastic] {text}."
 
-msgid "Retry"
-msgstr "Tentar novamente"
-
-msgid "Compacted Context Summary"
-msgstr "Resumo do contexto compactado"
-
-#, javascript-format
-msgid "Compacted up to %1%2 • Citations active"
-msgstr "Compactado até %1%2 • Citações ativas"
-
-msgid "Close"
-msgstr "Fechar"
-
-msgid "No compaction summary available."
-msgstr "Nenhum resumo de compactação disponível."
-
-msgid "Copy"
-msgstr "Copiar"
-
-msgid "Compacting…"
-msgstr "Compactando…"
-
-msgid "Re-compact"
-msgstr "Recompactar"
-
-msgid "Incrementally compact new uncompacted conversation turns."
-msgstr "Compactar incrementalmente novos turnos de conversa não compactados."
-
-msgid "Recompact All"
-msgstr "Recompactar tudo"
+msgid "Allow agent to set their own tone/style"
+msgstr "Permitir que o agente defina seu próprio tom/estilo"
 
 msgid ""
-"Re-summarize the entire conversation from turn 1 from scratch, creating a "
-"fresh, unified compaction."
+"Exposes a tool allowing the assistant to dynamically adjust its speech style "
+"or emotion based on conversation context or user requests."
 msgstr ""
-"Resumir novamente toda a conversa a partir do turno 1 do zero, criando uma "
-"compactação nova e unificada."
+"Expõe uma ferramenta que permite ao assistente ajustar dinamicamente seu "
+"estilo de fala ou emoção com base no contexto da conversa ou em pedidos do "
+"usuário."
 
-msgid "Copy conversation"
-msgstr "Copiar conversa"
+msgid "Synthesizer"
+msgstr "Sintetizador"
 
-msgid "Command"
-msgstr "Comando"
+msgid "TTS backend:"
+msgstr "Backend de TTS:"
 
-msgid "View compacted context summary"
-msgstr "Exibir resumo do contexto compactado"
+msgid "Speech rate:"
+msgstr "Velocidade da fala:"
 
-msgid "Compacting context in background…"
-msgstr "Compactando contexto em segundo plano…"
+msgid "Speech pitch:"
+msgstr "Tom da fala:"
 
-msgid "Settings"
-msgstr "Configurações"
+msgid "Voice name:"
+msgstr "Nome da voz:"
 
-msgid "Don't keep open"
-msgstr "Não manter aberto"
+msgid "Default or specific voice (spd-say -L)"
+msgstr "Voz padrão ou específica (spd-say -L)"
 
-msgid "Keep open"
-msgstr "Manter aberto"
+msgid "Optional ISO code, e.g. en, de, fr"
+msgstr "Código ISO opcional, ex.: en, de, fr"
 
-msgid "Dismiss"
-msgstr "Dispensar"
+msgid "Provider preset:"
+msgstr "Predefinição do provedor:"
 
-msgid "The user denied this tool call."
-msgstr "O usuário negou esta chamada de ferramenta."
+msgid "Show/hide key"
+msgstr "Mostrar/ocultar chave"
 
-msgid "Send a message to start chatting"
-msgstr "Envie uma mensagem para começar a conversar"
+msgid "Fetch TTS models"
+msgstr "Buscar modelos de TTS"
 
-msgid "Attach File"
-msgstr "Anexar arquivo"
+msgid "Voice:"
+msgstr "Voz:"
 
-msgid "Images (*.png *.jpg *.jpeg *.gif *.webp *.bmp *.svg)"
-msgstr "Imagens (*.png *.jpg *.jpeg *.gif *.webp *.bmp *.svg)"
+msgid "Audio format:"
+msgstr "Formato de áudio:"
 
 msgid ""
-"Text files (*.txt *.md *.json *.csv *.log *.xml *.yaml *.yml *.ini *.conf "
-"*.sh *.py *.js *.ts *.qml)"
+"Note: Gemini TTS requires 'pcm'. PlasmaLLM automatically converts the raw "
+"24kHz stream into playable WAV audio."
 msgstr ""
-"Arquivos de texto (*.txt *.md *.json *.csv *.log *.xml *.yaml *.yml *.ini "
-"*.conf *.sh *.py *.js *.ts *.qml)"
+"Observação: o Gemini TTS requer 'pcm'. O PlasmaLLM converte automaticamente "
+"o fluxo bruto de 24 kHz em áudio WAV reproduzível."
 
-msgid "All files (*)"
-msgstr "Todos os arquivos (*)"
+msgid "Command / binary:"
+msgstr "Comando / binário:"
 
-msgid "Message input"
-msgstr "Entrada de mensagem"
+msgid "e.g. espeak-ng, piper"
+msgstr "ex.: espeak-ng, piper"
 
-msgid "Type a message…"
-msgstr "Digite uma mensagem…"
+msgid "Command template:"
+msgstr "Modelo de comando:"
 
-msgid "Initializing…"
-msgstr "Inicializando…"
-
-msgid "Attach file or image"
-msgstr "Anexar arquivo ou imagem"
-
-msgid "Transcribing…"
-msgstr "Transcrevendo…"
-
-msgid "Preparing…"
-msgstr "Preparando…"
-
-msgid "Wait for the current reply"
-msgstr "Aguarde a resposta atual"
-
-msgid "Click to stop and send"
-msgstr "Clique para parar e enviar"
-
-msgid "Release to send"
-msgstr "Solte para enviar"
-
-msgid "Click to start"
-msgstr "Clique para iniciar"
-
-msgid "Click to toggle, hold to talk"
-msgstr "Clique para alternar, segure para falar"
-
-msgid "Send"
-msgstr "Enviar"
-
-msgid "Stop"
-msgstr "Parar"
-
-msgid "Cancel LLM request"
-msgstr "Cancelar solicitação ao LLM"
-
-msgid "Stop reading aloud"
-msgstr "Parar leitura em voz alta"
-
-msgid "Drop files here to attach"
-msgstr "Solte os arquivos aqui para anexar"
-
-msgid "Failed to fetch gcloud token (exit %1): %2"
-msgstr "Falha ao obter o token do gcloud (saída %1): %2"
-
-msgid "New Profile"
-msgstr "Novo perfil"
-
-msgid "%1 (Copy)"
-msgstr "%1 (Cópia)"
-
-msgid "Profile:"
-msgstr "Perfil:"
-
-msgid "Rename Profile"
-msgstr "Renomear perfil"
-
-msgid "Duplicate Profile"
-msgstr "Duplicar perfil"
-
-msgid "Delete Profile"
-msgstr "Excluir perfil"
-
-msgid "Profile Name"
-msgstr "Nome do perfil"
-
-msgid "Rename"
-msgstr "Renomear"
-
-msgid "Adapter:"
-msgstr "Adaptador:"
+msgid "e.g. echo {text} | piper --model en.onnx --output_raw | pw-play -"
+msgstr "ex.: echo {text} | piper --model en.onnx --output_raw | pw-play -"
 
 msgid ""
-"Decisions profiles evaluate each message once and reply with a verdict and "
-"confidence. They have no conversation memory, system prompt, or tools. They "
-"can also be selected as the Command Validator in Tools settings."
+"Placeholders: {text} (quoted text), {voice} (voice identifier), {rate} "
+"(speech rate). If omitted, text is appended."
 msgstr ""
-"Perfis Decisions avaliam cada mensagem uma vez e respondem com um veredito e "
-"confiança. Eles não têm memória de conversa, prompt de sistema ou "
-"ferramentas. Também podem ser selecionados como validador de comandos nas "
-"configurações de Ferramentas."
+"Marcadores: {text} (texto entre aspas), {voice} (identificador da voz), "
+"{rate} (velocidade da fala). Se omitido, o texto é anexado ao final."
 
-msgid "Platform:"
-msgstr "Plataforma:"
+msgid "Test Voice"
+msgstr "Testar voz"
 
-msgid "Google AI Studio"
-msgstr "Google AI Studio"
+msgid "Loaded %1 skill"
+msgstr "Habilidade %1 carregada"
 
-msgid "Google Cloud Agent Platform (Vertex AI)"
-msgstr "Google Cloud Agent Platform (Vertex AI)"
+msgid "Yes"
+msgstr "Sim"
 
-msgid "Authentication:"
-msgstr "Autenticação:"
+msgid "No"
+msgstr "Não"
 
-msgid "API Key (Express Mode)"
-msgstr "Chave de API (Modo Express)"
+msgid "Uncertain"
+msgstr "Incerto"
 
-msgid "Google Cloud CLI (gcloud)"
-msgstr "Google Cloud CLI (gcloud)"
+msgid "Voice message"
+msgstr "Mensagem de voz"
+
+msgid "Web Search"
+msgstr "Busca na Web"
+
+msgid "compacted"
+msgstr "compactado"
 
 msgid ""
-"gcloud CLI not found. Please install it to use this authentication method."
-msgstr ""
-"gcloud CLI não encontrado. Por favor, instale-o para usar este método de "
-"autenticação."
-
-msgid "API Variant:"
-msgstr "Variante de API:"
-
-msgid "Legacy (generateContent)"
-msgstr "Legado (generateContent)"
-
-msgid "Interactions API (Stateful)"
-msgstr "API de Interactions (Stateful)"
-
-msgid "Project ID:"
-msgstr "ID do projeto:"
-
-msgid "Location:"
-msgstr "Local:"
-
-msgid "API Key:"
-msgstr "Chave de API:"
-
-msgid "Paste short-lived access token"
-msgstr "Colar token de acesso de curta duração"
-
-msgid "Paste OpenCode API key"
-msgstr "Colar chave de API do OpenCode"
-
-msgid "Optional - for OpenAI, etc."
-msgstr "Opcional – para OpenAI, etc."
-
-msgid "Stored in KDE Wallet"
-msgstr "Armazenado no KDE Wallet"
-
-msgid "KDE Wallet unavailable — key stored in config file"
-msgstr "KDE Wallet indisponível — chave armazenada no arquivo de configuração"
-
-#, javascript-format
-msgid "Temperature: %1%"
-msgstr "Temperatura: %1%"
-
-msgid "Precise"
-msgstr "Preciso"
-
-msgid "Creative"
-msgstr "Criativo"
-
-msgid "Max Tokens:"
-msgstr "Tokens máximos:"
-
-msgid "Thinking:"
-msgstr "Raciocínio:"
-
-msgid "Off"
-msgstr "Desligado"
-
-msgid "Low"
-msgstr "Baixo"
-
-msgid "Medium"
-msgstr "Médio"
-
-msgid "High"
-msgstr "Alto"
-
-msgid "Thinking budget:"
-msgstr "Orçamento de raciocínio:"
-
-msgid "Show thoughts in chat (collapsible)"
-msgstr "Mostrar raciocínio no chat (recolhível)"
+"This message has been summarized into the compacted context. Citations "
+"active."
+msgstr "Esta mensagem foi resumida no contexto compactado. Citações ativas."
 
 msgid ""
-"When enabled, the model's reasoning is shown above each reply with a "
-"collapsible header. Round-trip of signed thoughts to the API still happens "
-"regardless of this setting."
+"Mathtext rendering fell back to Unicode replacement (matplotlib not "
+"installed or error occurred)"
 msgstr ""
-"Quando ativado, o raciocínio do modelo é exibido acima de cada resposta com "
-"um cabeçalho recolhível. A troca de pensamentos assinados com a API acontece "
-"independentemente desta configuração."
+"A renderização do Mathtext reverteu para substituição por Unicode "
+"(matplotlib não instalado ou ocorreu um erro)"
 
-msgid "Use Responses API"
-msgstr "Usar API Responses"
+msgid "Thinking"
+msgstr "Pensando…"
 
-msgid ""
-"Required to surface reasoning content on OpenAI / Poe / OpenRouter / Azure "
-"(POSTs to /v1/responses instead of /v1/chat/completions). Auto-set when "
-"picking a preset."
+msgid "Searched for: %1"
+msgstr "Pesquisado: %1"
+
+msgid "Show %1 results"
+msgstr "Mostrar %1 resultados"
+
+msgid "Save & Retry"
+msgstr "Salvar e tentar novamente"
+
+msgid "Copy to clipboard"
+msgstr "Copiar para a área de transferência"
+
+msgid "Edit message"
+msgstr "Editar mensagem"
+
+msgid "Edit response"
+msgstr "Editar resposta"
+
+msgid "Retry from here"
+msgstr "Tentar novamente a partir daqui"
+
+msgid "Regenerate response"
+msgstr "Regenerar resposta"
+
+msgid "Share output with assistant"
+msgstr "Compartilhar saída com o assistente"
+
+msgid "Stop reading"
+msgstr "Parar leitura"
+
+msgid "Read aloud"
+msgstr "Ler em voz alta"
+
+msgid "The model loaded this skill's instructions into context before acting."
 msgstr ""
-"Necessário para exibir conteúdo de raciocínio no OpenAI / Poe / OpenRouter / "
-"Azure (POST para /v1/responses em vez de /v1/chat/completions). Definido "
-"automaticamente ao escolher um preset."
+"O modelo carregou as instruções desta habilidade no contexto antes de agir."
 
-msgid "Attachments:"
-msgstr "Anexos:"
+msgid "Code"
+msgstr "Código"
 
-msgid "Resize image attachments"
-msgstr "Redimensionar imagens anexadas"
+msgid "Copied"
+msgstr "Copiado"
 
-msgid ""
-"Resizes large image attachments to fit within 800x600 before sending, "
-"reducing upload size and context tokens."
-msgstr ""
-"Redimensiona imagens anexadas grandes para caberem em 800x600 antes do "
-"envio, reduzindo o tamanho do upload e os tokens de contexto."
+msgid "Copy code"
+msgstr "Copiar código"
 
-msgid "Chat History:"
-msgstr "Histórico de chat:"
+msgid "Stop command"
+msgstr "Parar comando"
 
-msgid "Auto-save chat history"
-msgstr "Salvar histórico de chat automaticamente"
+msgid "Open terminal attached to this session"
+msgstr "Abrir terminal vinculado a esta sessão"
 
-msgid "Saves to ~/.local/share/plasmallm/chats/"
-msgstr "Salva em ~/.local/share/plasmallm/chats/"
+msgid "Collapse result"
+msgstr "Recolher resultado"
 
-msgid "Notifications:"
-msgstr "Notificações:"
-
-msgid "Show notifications when minimized"
-msgstr "Mostrar notificações quando minimizado"
-
-msgid ""
-"Show system notifications for incoming messages and tool calls when the chat "
-"window is minimized or closed."
-msgstr ""
-"Mostrar notificações do sistema para mensagens recebidas e chamadas de "
-"ferramentas quando a janela de chat estiver minimizada ou fechada."
-
-msgid "Save format:"
-msgstr "Formato de salvamento:"
-
-msgid "Plain text (.txt)"
-msgstr "Texto simples (.txt)"
-
-msgid "Structured (.jsonl)"
-msgstr "Estruturado (.jsonl)"
-
-msgid "Open the folder where chat histories are saved"
-msgstr "Abrir a pasta onde os históricos de chat são salvos"
-
-msgid "Summarize chats:"
-msgstr "Resumir chats:"
-
-msgid "First message only"
-msgstr "Somente a primeira mensagem"
-
-msgid "Re-summarize as the chat grows"
-msgstr "Resumir novamente conforme o chat cresce"
-
-msgid "Re-summarize every:"
-msgstr "Resumir novamente a cada:"
-
-msgid "user message (every message)"
-msgstr "mensagem do usuário (toda mensagem)"
-
-msgid "user messages"
-msgstr "mensagens do usuário"
-
-msgid "Summary profile:"
-msgstr "Perfil de resumo:"
-
-msgid ""
-"Sends the first message and the start of recent ones to the chosen profile "
-"to title chats in history."
-msgstr ""
-"Envia a primeira mensagem e o início das recentes ao perfil escolhido para "
-"dar título aos chats no histórico."
-
-msgid "Needs auto-saved history in the Structured (.jsonl) format."
-msgstr ""
-"Requer histórico salvo automaticamente no formato estruturado (.jsonl)."
-
-msgid "Auto-clear:"
-msgstr "Limpeza automática:"
-
-msgid "Disabled"
-msgstr "Desativado"
-
-msgid "Instant (always clear when panel opens)"
-msgstr "Instantâneo (sempre limpar ao abrir o painel)"
-
-msgid "After"
-msgstr "Após"
-
-msgid "seconds"
-msgstr "segundos"
-
-msgid "minutes"
-msgstr "minutos"
+msgid "Copy output"
+msgstr "Copiar saída"
 
 msgid ""
 "Internal scheme for API keys has been migrated. If your key is now missing "
@@ -2554,6 +2589,179 @@ msgstr "Ferramentas"
 
 msgid "Custom Tools"
 msgstr "Ferramentas personalizadas"
+
+#~ msgid "Chat"
+#~ msgstr "Chat"
+
+#~ msgid "Attachments"
+#~ msgstr "Anexos"
+
+#~ msgid "Images:"
+#~ msgstr "Imagens:"
+
+#~ msgid "History & Titles"
+#~ msgstr "Histórico e títulos"
+
+#~ msgid "Chat history:"
+#~ msgstr "Histórico de chat:"
+
+#~ msgid "History titles:"
+#~ msgstr "Títulos do histórico:"
+
+#~ msgid "Run with:"
+#~ msgstr "Executar com:"
+
+#~ msgid ""
+#~ "Generates titles for saved history. For in-chat context summarization, "
+#~ "see Compaction."
+#~ msgstr ""
+#~ "Gera títulos para o histórico salvo. Para resumo de contexto no chat, "
+#~ "veja Compactação."
+
+#~ msgid "Requires auto-saved history in Structured (.jsonl) format."
+#~ msgstr ""
+#~ "Requer histórico salvo automaticamente no formato Estruturado (.jsonl)."
+
+#~ msgid "Notifications"
+#~ msgstr "Notificações"
+
+#~ msgid "Desktop alerts:"
+#~ msgstr "Alertas da área de trabalho:"
+
+#~ msgid "Auto-Clear"
+#~ msgstr "Limpeza automática"
+
+#~ msgid "Clear chat:"
+#~ msgstr "Limpar chat:"
+
+#~ msgid "Every time panel opens"
+#~ msgstr "Toda vez que o painel abrir"
+
+#~ msgid "Toolbar"
+#~ msgstr "Barra de ferramentas"
+
+#~ msgid "Header buttons:"
+#~ msgstr "Botões do cabeçalho:"
+
+#~ msgid "Show Profile switcher"
+#~ msgstr "Mostrar seletor de perfil"
+
+#~ msgid "Always show Tasks (even when none configured)"
+#~ msgstr "Sempre mostrar Tarefas (mesmo quando nenhuma estiver configurada)"
+
+#~ msgid "Always show Auto-Run toggle (even when off)"
+#~ msgstr ""
+#~ "Sempre mostrar alternância de execução automática (mesmo quando "
+#~ "desativada)"
+
+#~ msgid ""
+#~ "Auto shows the sidebar when it fits; Sidebar always shows it and widens "
+#~ "the minimum size."
+#~ msgstr ""
+#~ "Auto mostra a barra lateral quando couber; Barra lateral sempre a mostra "
+#~ "e amplia o tamanho mínimo."
+
+#~ msgid "Show Compaction summary"
+#~ msgstr "Mostrar resumo da compactação"
+
+#~ msgid ""
+#~ "Drive Desktop appears automatically when Desktop Automation is enabled "
+#~ "and the driver is running."
+#~ msgstr ""
+#~ "O Drive Desktop aparece automaticamente quando a Automação de área de "
+#~ "trabalho está ativada e o driver está em execução."
+
+#~ msgid "Model"
+#~ msgstr "Modelo"
+
+#~ msgid "Profile"
+#~ msgstr "Perfil"
+
+#~ msgid "Connection"
+#~ msgstr "Conexão"
+
+#~ msgid "Generation & Thinking"
+#~ msgstr "Geração e raciocínio"
+
+#~ msgid "Enable OpenRouter attribution (all profiles)"
+#~ msgstr "Ativar atribuição do OpenRouter (todos os perfis)"
+
+#~ msgid "Voice"
+#~ msgstr "Voz"
+
+#~ msgid "Speech Input"
+#~ msgstr "Entrada de voz"
+
+#~ msgid ""
+#~ "Configures the speech-to-text engine only. Transcripts use your active "
+#~ "chat profile (Model)."
+#~ msgstr ""
+#~ "Configura apenas o mecanismo de fala para texto. As transcrições usam seu "
+#~ "perfil de chat ativo (Modelo)."
+
+#~ msgid "Playback"
+#~ msgstr "Reprodução"
+
+#~ msgid "Test"
+#~ msgstr "Testar"
+
+#~ msgid "Capabilities"
+#~ msgstr "Capacidades"
+
+#~ msgid ""
+#~ "Tools and Custom Tools apply to this profile; Global Defaults and Skills "
+#~ "apply to all profiles."
+#~ msgstr ""
+#~ "Ferramentas e Ferramentas personalizadas se aplicam a este perfil; "
+#~ "Padrões globais e Habilidades se aplicam a todos os perfis."
+
+#~ msgid "Custom Tools (This Profile)"
+#~ msgstr "Ferramentas personalizadas (Este perfil)"
+
+#~ msgid "Skills settings are global and apply to all profiles."
+#~ msgstr ""
+#~ "As configurações de Habilidades são globais e se aplicam a todos os "
+#~ "perfis."
+
+#~ msgid "Skills (All Profiles)"
+#~ msgstr "Habilidades (Todos os perfis)"
+
+#~ msgid ""
+#~ "Enabled skills are advertised to the model by name and description; the "
+#~ "model loads full instructions on demand with the skill tool. Loaded skill "
+#~ "content is re-sent in full every turn and is never affected by context "
+#~ "compaction."
+#~ msgstr ""
+#~ "As habilidades ativadas são anunciadas ao modelo por nome e descrição; o "
+#~ "modelo carrega as instruções completas sob demanda com a ferramenta "
+#~ "skill. O conteúdo das habilidades carregadas é reenviado integralmente a "
+#~ "cada turno e nunca é afetado pela compactação de contexto."
+
+#~ msgid "General Tool Settings (This Profile)"
+#~ msgstr "Configurações gerais de ferramentas (Este perfil)"
+
+#~ msgid "Global Tool Defaults (All Profiles)"
+#~ msgstr "Padrões globais de ferramentas (Todos os perfis)"
+
+#~ msgid "Individual Tools (This Profile)"
+#~ msgstr "Ferramentas individuais (Este perfil)"
+
+#~ msgid "Collapse results (all profiles)"
+#~ msgstr "Recolher resultados (todos os perfis)"
+
+#~ msgid "Prompt Instructions (Customized)"
+#~ msgstr "Instruções do prompt (Personalizadas)"
+
+#~ msgid "Prompt Instructions"
+#~ msgstr "Instruções do prompt"
+
+#~ msgid "Skill tools require Skills to be enabled globally."
+#~ msgstr ""
+#~ "As ferramentas de habilidades exigem que Habilidades esteja ativado "
+#~ "globalmente."
+
+#~ msgid "Open Skills Tab"
+#~ msgstr "Abrir aba Habilidades"
 
 #~ msgid "Clear chat"
 #~ msgstr "Limpar chat"
