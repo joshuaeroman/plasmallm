@@ -382,6 +382,8 @@ SimpleKCM {
     property bool cfg_pinDefault
     property string cfg_tasks
     property string cfg_tasksDefault
+    property bool cfg_runCommandUsePty
+    property bool cfg_runCommandUsePtyDefault
     property bool cfg_useSessionMultiplexer
     property bool cfg_useSessionMultiplexerDefault
     property string cfg_sessionMultiplexer

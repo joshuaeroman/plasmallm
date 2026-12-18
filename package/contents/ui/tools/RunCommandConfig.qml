@@ -46,6 +46,21 @@ ColumnLayout {
         font: Kirigami.Theme.smallFont
     }
 
+    QQC2.CheckBox {
+        id: runCommandUsePtyCheckBox
+        readonly property bool screenBackendActive: useSessionMultiplexerCheckBox.checked && cfg_sessionMultiplexer === "screen"
+        text: i18n("Run commands in a PTY")
+        checked: cfg_runCommandUsePty
+        enabled: !screenBackendActive
+        onCheckedChanged: if (_initialized) cfg_runCommandUsePty = checked
+
+        QQC2.ToolTip.text: screenBackendActive
+            ? i18n("Not supported with the screen backend (uses standard stdout pipes).")
+            : i18n("Execute commands inside a pseudo-terminal (with pagers disabled via PAGER=cat). Uncheck to use standard stdout pipes.")
+        QQC2.ToolTip.delay: 500
+        QQC2.ToolTip.visible: hovered
+    }
+
     Kirigami.Separator {
         Layout.fillWidth: true
     }

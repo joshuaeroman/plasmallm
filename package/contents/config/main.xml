@@ -656,6 +656,10 @@ General-purpose assistant. Keep responses short (~1 paragraph) unless more detai
       <label>Internal: bump to request a skill directory rescan</label>
       <default>0</default>
     </entry>
+    <entry name="runCommandUsePty" type="Bool">
+      <label>Run commands in a PTY</label>
+      <default>true</default>
+    </entry>
     <entry name="useSessionMultiplexer" type="Bool">
       <label>Run commands inside a persistent session</label>
       <default>false</default>
