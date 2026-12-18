@@ -106,6 +106,18 @@ ok(U.historyDayGroup(at(new Date(2026, 9, 9, 23, 59)), noon) === "older", "seven
 ok(U.historyDayGroup(at(new Date(2026, 9, 1, 12, 0)), new Date(2026, 9, 2, 0, 30)) === "yesterday", "across a month boundary");
 ok(U.historyDayGroup(0, noon) === "older", "unknown mtime is older");
 
+// Command Code host/provider matching.
+ok(U.isCommandCodeHost("commandcode.ai"), "commandcode bare domain");
+ok(U.isCommandCodeHost("api.commandcode.ai"), "commandcode api subdomain");
+ok(!U.isCommandCodeHost("notcommandcode.ai"), "commandcode requires dot boundary");
+ok(!U.isCommandCodeHost("commandcode.ai.evil.com"), "commandcode rejects trailing domain");
+ok(U.isCommandCodeEndpoint("https://api.commandcode.ai/provider/v1"), "commandcode endpoint");
+ok(!U.isCommandCodeEndpoint("https://api.openai.com/v1"), "non-commandcode endpoint");
+ok(U.isCommandCodeProvider("Command Code", "https://proxy.example/v1"), "commandcode provider name with space");
+ok(U.isCommandCodeProvider("command-code", ""), "commandcode provider name with hyphen");
+ok(U.isCommandCodeProvider("", "https://api.commandcode.ai/provider/v1"), "commandcode provider by endpoint");
+ok(!U.isCommandCodeProvider("OpenAI", "https://api.openai.com/v1"), "non-commandcode provider");
+
 if (failed > 0) {
     console.error(failed + " test(s) failed");
     process.exit(1);

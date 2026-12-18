@@ -63,7 +63,10 @@ function loadStrategy(file) {
         isOpenRouterHost: sandbox.isOpenRouterHost,
         isOpenRouterEndpoint: sandbox.isOpenRouterEndpoint,
         isOpenRouterProvider: sandbox.isOpenRouterProvider,
-    applyOpenRouterAttribution: sandbox.applyOpenRouterAttribution
+        isCommandCodeHost: sandbox.isCommandCodeHost,
+        isCommandCodeEndpoint: sandbox.isCommandCodeEndpoint,
+        isCommandCodeProvider: sandbox.isCommandCodeProvider,
+        applyOpenRouterAttribution: sandbox.applyOpenRouterAttribution
     };
     vm.runInContext(src, sandbox);
     return sandbox;
@@ -481,7 +484,10 @@ function postJsonOnce(url, opts) {
         isOpenRouterHost: sandbox.isOpenRouterHost,
         isOpenRouterEndpoint: sandbox.isOpenRouterEndpoint,
         isOpenRouterProvider: sandbox.isOpenRouterProvider,
-    applyOpenRouterAttribution: sandbox.applyOpenRouterAttribution
+        isCommandCodeHost: sandbox.isCommandCodeHost,
+        isCommandCodeEndpoint: sandbox.isCommandCodeEndpoint,
+        isCommandCodeProvider: sandbox.isCommandCodeProvider,
+        applyOpenRouterAttribution: sandbox.applyOpenRouterAttribution
     };
     vm.runInContext(raw.replace(/^\.import .*$/gm, ""), sandbox);
     const STT = sandbox;

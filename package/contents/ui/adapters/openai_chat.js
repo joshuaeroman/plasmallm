@@ -49,7 +49,8 @@ function setHeaders(xhr, apiKey, endpoint, opts) {
         }
     }
     // Session-affinity headers for gateways that use them for prompt-cache
-    // routing / observability (Fireworks, OpenRouter).
+    // routing / observability (Fireworks, OpenRouter) or require them
+    // (Command Code Provider API).
     if (opts && opts.sessionId) {
         var pn = String(opts.providerName || "").toLowerCase();
         var ep = String(endpoint || "").toLowerCase();
@@ -58,6 +59,8 @@ function setHeaders(xhr, apiKey, endpoint, opts) {
             aff = "x-session-affinity";
         else if (Utils.isOpenRouterProvider(opts.providerName, endpoint))
             aff = "x-session-id";
+        else if (Utils.isCommandCodeProvider(opts.providerName, endpoint))
+            aff = "CommandCode-Session-Id";
         if (aff)
             xhr.setRequestHeader(aff, opts.sessionId);
     }

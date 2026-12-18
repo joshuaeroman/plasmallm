@@ -31,6 +31,7 @@ test:
 	node tests/gemini_adapter.mjs
 	node tests/openai_responses_adapter.mjs
 	node tests/openai_chat_adapter.mjs
+	node tests/anthropic_adapter.mjs
 	node tests/tool_names.mjs
 	node tests/server_agent_capability.mjs
 	node tests/skills.mjs
