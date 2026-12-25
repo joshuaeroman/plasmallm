@@ -19,8 +19,9 @@ function loadModule(relPath, extraScope = {}) {
 }
 
 // Load adapters
+const Utils = loadModule("../package/contents/ui/utils.js");
 const SpdSay = loadModule("../package/contents/ui/ttsAdapters/spd_say.js");
-const OpenaiSpeech = loadModule("../package/contents/ui/ttsAdapters/openai_speech.js");
+const OpenaiSpeech = loadModule("../package/contents/ui/ttsAdapters/openai_speech.js", { Utils });
 const CustomCli = loadModule("../package/contents/ui/ttsAdapters/custom_cli.js");
 const AgentPlatform = loadModule("../package/contents/ui/adapters/agentPlatform.js");
 const GeminiTts = loadModule("../package/contents/ui/ttsAdapters/gemini_tts.js", { AgentPlatform });
@@ -162,6 +163,86 @@ ok(endpointCmd.includes("google/gemini-3.8-flash-lite-tts"), "model in payload")
 ok(endpointCmd.includes("python3 -c"), "pcm to wav converter present");
 ok(endpointCmd.includes("pw-play"), "pw-play audio player included");
 ok(endpointCmd.includes("echo TTS_READY"), "endpoint emits ready signal");
+ok(!endpointCmd.includes("HTTP-Referer"), "tts omits attribution when attribution key missing");
+
+const attrOpenRouterCmd = OpenaiSpeech.buildCommand({
+    endpoint: "https://openrouter.ai/api/v1",
+    apiKey: "test-key-123",
+    model: "google/gemini-3.8-flash-lite-tts",
+    voice: "Zephyr",
+    responseFormat: "pcm",
+    text: "Testing attribution",
+    attribution: true
+});
+ok(attrOpenRouterCmd.includes("-H 'HTTP-Referer: https://github.com/joshuaeroman/plasmallm'"), "tts openrouter curl includes HTTP-Referer");
+ok(attrOpenRouterCmd.includes("-H 'X-OpenRouter-Title: PlasmaLLM'"), "tts openrouter curl includes X-OpenRouter-Title");
+
+const attrOptOutCmd = OpenaiSpeech.buildCommand({
+    endpoint: "https://openrouter.ai/api/v1",
+    apiKey: "test-key-123",
+    model: "google/gemini-3.8-flash-lite-tts",
+    voice: "Zephyr",
+    responseFormat: "pcm",
+    text: "Testing opt out",
+    attribution: false
+});
+ok(!attrOptOutCmd.includes("HTTP-Referer"), "tts opt-out omits HTTP-Referer");
+ok(!attrOptOutCmd.includes("X-OpenRouter-Title"), "tts opt-out omits X-OpenRouter-Title");
+
+const attrTrustedCmd = OpenaiSpeech.buildCommand({
+    endpoint: "https://api.trustedrouter.com/v1",
+    apiKey: "test-key-123",
+    model: "openai/tts-1",
+    voice: "alloy",
+    responseFormat: "mp3",
+    text: "Testing trustedrouter",
+    attribution: true
+});
+ok(attrTrustedCmd.includes("-H 'HTTP-Referer: https://github.com/joshuaeroman/plasmallm'"), "tts trustedrouter curl includes HTTP-Referer");
+ok(attrTrustedCmd.includes("-H 'X-Title: PlasmaLLM'"), "tts trustedrouter curl includes X-Title");
+ok(!attrTrustedCmd.includes("X-OpenRouter-Title"), "tts trustedrouter curl omits X-OpenRouter-Title");
+
+for (const badVal of ["false", "true", 1, {}]) {
+    const badCmd = OpenaiSpeech.buildCommand({
+        endpoint: "https://openrouter.ai/api/v1",
+        apiKey: "test-key-123",
+        model: "google/gemini-3.8-flash-lite-tts",
+        voice: "Zephyr",
+        responseFormat: "pcm",
+        text: "Strict boolean check",
+        attribution: badVal
+    });
+    ok(!badCmd.includes("HTTP-Referer"), "tts rejects non-boolean attribution: " + JSON.stringify(badVal));
+    ok(!badCmd.includes("X-OpenRouter-Title"), "tts rejects non-boolean title: " + JSON.stringify(badVal));
+}
+
+const conflictTtsCmd = OpenaiSpeech.buildCommand({
+    endpoint: "https://api.trustedrouter.com/v1",
+    providerName: "OpenRouter",
+    apiKey: "test-key-123",
+    model: "openai/tts-1",
+    voice: "alloy",
+    responseFormat: "mp3",
+    text: "Host wins over stale providerName",
+    attribution: true
+});
+ok(conflictTtsCmd.includes("-H 'X-Title: PlasmaLLM'"), "tts host wins over stale providerName (X-Title)");
+ok(!conflictTtsCmd.includes("X-OpenRouter-Title"), "tts host wins over stale providerName (no X-OpenRouter-Title)");
+
+for (const spoofUrl of ["https://evil.com@.openrouter.ai/v1", "https://evil.com\\.openrouter.ai/v1"]) {
+    const spoofCmd = OpenaiSpeech.buildCommand({
+        endpoint: spoofUrl,
+        providerName: "OpenRouter",
+        apiKey: "test-key-123",
+        model: "openai/tts-1",
+        voice: "alloy",
+        responseFormat: "mp3",
+        text: "Spoof URL check",
+        attribution: true
+    });
+    ok(!spoofCmd.includes("HTTP-Referer"), "tts rejects spoofed authority: " + spoofUrl);
+    ok(!spoofCmd.includes("X-OpenRouter-Title"), "tts rejects spoofed authority title: " + spoofUrl);
+}
 
 // custom_cli
 const customCmd = CustomCli.buildCommand({
@@ -323,7 +404,8 @@ const MockXhrSuccess = createMockXhr(200, {
 });
 
 const OpenaiSpeechWithXhr = loadModule("../package/contents/ui/ttsAdapters/openai_speech.js", {
-    XMLHttpRequest: MockXhrSuccess
+    XMLHttpRequest: MockXhrSuccess,
+    Utils
 });
 OpenaiSpeechWithXhr.fetchModels("https://openrouter.ai/api/v1", "key", function(err, models) {
     ok(!err, "fetchModels succeeded");
@@ -336,7 +418,8 @@ OpenaiSpeechWithXhr.fetchModels("https://openrouter.ai/api/v1", "key", function(
 // Fallback on HTTP error
 const MockXhrFail = createMockXhr(500, "Internal Server Error");
 const OpenaiSpeechFail = loadModule("../package/contents/ui/ttsAdapters/openai_speech.js", {
-    XMLHttpRequest: MockXhrFail
+    XMLHttpRequest: MockXhrFail,
+    Utils
 });
 OpenaiSpeechFail.fetchModels("https://api.openai.com/v1", "", function(err, models) {
     ok(!err, "fetchModels fallback returns default models on error");
@@ -354,6 +437,81 @@ TtsWithXhr.fetchModels("https://openrouter.ai/api/v1", "key", "openai_speech", f
     ok(!err, "Tts.fetchModels dispatched successfully");
     ok(models.indexOf("my-custom-speech-model") >= 0, "custom speech model returned through Tts");
 });
+
+// Tts.fetchModels forwards attribution opts to openai_speech
+let lastTtsXhr = null;
+function CaptureXhr() {
+    lastTtsXhr = this;
+    this.open = function(method, url) { this.url = url; };
+    this.setRequestHeader = function(k, v) { this.headers = this.headers || {}; this.headers[k] = v; };
+    this.send = function() {
+        this.readyState = 4;
+        this.status = 200;
+        this.responseText = JSON.stringify({ data: [{ id: "tts-1" }] });
+        if (typeof this.onreadystatechange === "function") this.onreadystatechange();
+    };
+}
+const OpenaiSpeechCapture = loadModule("../package/contents/ui/ttsAdapters/openai_speech.js", {
+    XMLHttpRequest: CaptureXhr,
+    Utils
+});
+const TtsCapture = loadModule("../package/contents/ui/tts.js", {
+    TtsAdapters: { get: () => OpenaiSpeechCapture }
+});
+TtsCapture.fetchModels("https://openrouter.ai/api/v1", "key", "openai_speech",
+    { providerName: "OpenRouter", attribution: true }, function(err) {
+        ok(!err, "Tts.fetchModels with opts succeeded");
+    });
+eq(lastTtsXhr.headers["HTTP-Referer"], "https://github.com/joshuaeroman/plasmallm", "tts fetchModels: referer sent");
+eq(lastTtsXhr.headers["X-OpenRouter-Title"], "PlasmaLLM", "tts fetchModels: title sent");
+
+TtsCapture.fetchModels("https://openrouter.ai/api/v1", "key", "openai_speech",
+    { providerName: "OpenRouter", attribution: false }, function(err) {
+        ok(!err, "Tts.fetchModels opt-out succeeded");
+    });
+ok(!("HTTP-Referer" in lastTtsXhr.headers), "tts fetchModels: opt-out skips referer");
+ok(!("X-OpenRouter-Title" in lastTtsXhr.headers), "tts fetchModels: opt-out skips title");
+
+TtsCapture.fetchModels("https://api.trustedrouter.com/v1", "key", "openai_speech",
+    { providerName: "OpenRouter", attribution: true }, function(err) {
+        ok(!err, "Tts.fetchModels host-over-providerName succeeded");
+    });
+eq(lastTtsXhr.headers["HTTP-Referer"], "https://github.com/joshuaeroman/plasmallm", "tts fetchModels: host wins referer");
+eq(lastTtsXhr.headers["X-Title"], "PlasmaLLM", "tts fetchModels: host wins X-Title");
+ok(!("X-OpenRouter-Title" in lastTtsXhr.headers), "tts fetchModels: host wins over stale OpenRouter providerName");
+
+for (const badVal of ["true", "false", 1, {}, null]) {
+    TtsCapture.fetchModels("https://openrouter.ai/api/v1", "key", "openai_speech",
+        { providerName: "OpenRouter", attribution: badVal }, function(err) {
+            ok(!err, "Tts.fetchModels non-boolean attribution succeeded");
+        });
+    ok(!("HTTP-Referer" in lastTtsXhr.headers), "tts fetchModels rejects non-boolean attribution: " + JSON.stringify(badVal));
+    ok(!("X-OpenRouter-Title" in lastTtsXhr.headers), "tts fetchModels rejects non-boolean title: " + JSON.stringify(badVal));
+}
+
+// Tts.speak forwards attribution from opts into curl headers
+let ttsSpeakCmd = "";
+Tts.speak({
+    config: {
+        ttsEnabled: true,
+        ttsBackend: "openai_speech",
+        ttsProviderName: "OpenRouter",
+        ttsApiEndpoint: "https://gw.example/v1",
+        ttsModelName: "google/gemini-3.8-flash-lite-tts",
+        ttsVoice: "Zephyr",
+        ttsResponseFormat: "pcm"
+    },
+    text: "Testing proxy attribution",
+    apiKey: "test-key",
+    attribution: true,
+    runCommand: function(cmd, cb) {
+        if (!ttsSpeakCmd) ttsSpeakCmd = String(cmd);
+        cb(null, { exitCode: 0, stdout: "TTS_READY\n", stderr: "" });
+    },
+    callback: function() {}
+});
+ok(ttsSpeakCmd.includes("-H 'HTTP-Referer: https://github.com/joshuaeroman/plasmallm'"), "Tts.speak forwards providerName + attribution referer");
+ok(ttsSpeakCmd.includes("-H 'X-OpenRouter-Title: PlasmaLLM'"), "Tts.speak forwards providerName + attribution title");
 
 // 6. System Prompt & buildTtsSection Tests
 const mockToolManager = { buildSystemPromptSection: () => "" };

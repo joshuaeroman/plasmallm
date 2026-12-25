@@ -146,6 +146,11 @@ const ttsCustomSlot = C.ttsKeySlot("", "https://example.com/v1");
 eq(ttsCustomSlot, "v2|tts|%5Bhttps%3A%2F%2Fexample.com%2Fv1%5D", "v2 TTS custom endpoint slot");
 eq(C.ttsLegacyKeySlots("OpenRouter", "https://openrouter.ai/api/v1"), ["v1/tts/OpenRouter"], "TTS legacy key slots");
 
+// Endpoint preset matching normalization
+eq(C.normalizeEndpointForMatch("  HTTPS://OPENROUTER.AI/api/v1/  "), "https://openrouter.ai/api/v1", "normalizeEndpointForMatch trims, strips slash, lowercases scheme+host");
+eq(C.normalizeEndpointForMatch("https://Api.Example.Com/V1/CasePath///"), "https://api.example.com/V1/CasePath", "normalizeEndpointForMatch preserves path casing");
+eq(C.normalizeEndpointForMatch(""), "", "normalizeEndpointForMatch empty string");
+
 if (failed) {
     console.error(failed + " failure(s)");
     process.exit(1);

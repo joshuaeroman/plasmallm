@@ -35,19 +35,18 @@ function i18n() {
 // Pure validator helpers first, so the adapter can delegate to them.
 // commandValidator imports utils.js; strip the `.import` line and wire the
 // real utils.js helpers into the sandbox (same pattern as the adapter load).
-const validatorSandbox = { console };
+function loadUtils() {
+    const u = { console };
+    vm.createContext(u);
+    vm.runInContext(
+        fs.readFileSync(path.join(__dirname, "../package/contents/ui/utils.js"), "utf8"),
+        u
+    );
+    return u;
+}
+
+const validatorSandbox = { console, Utils: loadUtils() };
 vm.createContext(validatorSandbox);
-vm.runInContext(
-    fs.readFileSync(path.join(__dirname, "../package/contents/ui/utils.js"), "utf8"),
-    validatorSandbox
-);
-validatorSandbox.Utils = {
-    hostOf: validatorSandbox.hostOf,
-    isOpenRouterHost: validatorSandbox.isOpenRouterHost,
-    isOpenRouterEndpoint: validatorSandbox.isOpenRouterEndpoint,
-    isOpenRouterProvider: validatorSandbox.isOpenRouterProvider,
-    applyOpenRouterAttribution: validatorSandbox.applyOpenRouterAttribution
-};
 vm.runInContext(
     fs.readFileSync(path.join(__dirname, "../package/contents/ui/commandValidator.js"), "utf8")
         .replace(/^\.import .*$/gm, ""),
@@ -74,18 +73,8 @@ const sandbox = {
     }
 };
 // decisions.js also imports utils.js (stripped above); wire the real helpers.
+sandbox.Utils = loadUtils();
 vm.createContext(sandbox);
-vm.runInContext(
-    fs.readFileSync(path.join(__dirname, "../package/contents/ui/utils.js"), "utf8"),
-    sandbox
-);
-sandbox.Utils = {
-    hostOf: sandbox.hostOf,
-    isOpenRouterHost: sandbox.isOpenRouterHost,
-    isOpenRouterEndpoint: sandbox.isOpenRouterEndpoint,
-    isOpenRouterProvider: sandbox.isOpenRouterProvider,
-    applyOpenRouterAttribution: sandbox.applyOpenRouterAttribution
-};
 
 let responder = null;
 sandbox.XMLHttpRequest = function () {

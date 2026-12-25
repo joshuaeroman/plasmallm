@@ -17,10 +17,24 @@ function uuidv4() {
     });
 }
 
-// Host of an http(s) URL, lowercase ("" when unparseable).
+// Host of an http(s) URL, lowercase ("" when unparseable or carrying
+// userinfo, backslashes, percent-escapes, whitespace/control chars, or
+// malformed port/IPv6).
 function hostOf(endpoint) {
-    var m = String(endpoint || "").match(/^https?:\/\/([^\/:?#]+)/i);
-    return m ? m[1].toLowerCase() : "";
+    var m = String(endpoint || "").match(/^https?:\/\/([^\/?#]+)/i);
+    if (!m) return "";
+    var auth = m[1];
+    if (/[@\\\s%\x00-\x1f\x7f]/.test(auth)) return "";
+    if (auth.charAt(0) === "[") {
+        var v6 = auth.match(/^(\[[0-9a-fA-F:.]+\])(?::(\d{1,5}))?$/);
+        if (!v6) return "";
+        if (v6[2] !== undefined && Number(v6[2]) > 65535) return "";
+        return v6[1].toLowerCase();
+    }
+    var h = auth.match(/^([a-zA-Z0-9._-]+)(?::(\d{1,5}))?$/);
+    if (!h) return "";
+    if (h[2] !== undefined && Number(h[2]) > 65535) return "";
+    return h[1].toLowerCase();
 }
 
 // OpenRouter app host: openrouter.ai, www.openrouter.ai, or *.openrouter.ai.
@@ -36,7 +50,7 @@ function isOpenRouterEndpoint(endpoint) {
 
 // OpenRouter by provider preset name (e.g. "OpenRouter", "openrouter") or by
 // endpoint host. Used by the OpenAI-compatible strategies (where a custom
-// gateway URL may carry the provider name) and by the settings UI.
+// gateway URL may carry the provider name) and by attribution fallback.
 function isOpenRouterProvider(providerName, endpoint) {
     return String(providerName || "").toLowerCase().indexOf("openrouter") !== -1 ||
            isOpenRouterEndpoint(endpoint);
@@ -58,26 +72,150 @@ function isCommandCodeProvider(providerName, endpoint) {
     return pn.indexOf("commandcode") !== -1 || isCommandCodeEndpoint(endpoint);
 }
 
-function isTrustedRouterEndpoint(endpoint) {
-    return hostOf(endpoint) === "api.trustedrouter.com";
+var APP_ATTRIBUTION_URL = "https://github.com/joshuaeroman/plasmallm";
+var APP_ATTRIBUTION_TITLE = "PlasmaLLM";
+var APP_ATTRIBUTION_SLUG = "plasmallm";
+
+// Registry of providers that support app-attribution headers (app identity
+// only, never conversation content). Each entry's pure `attribution(ctx)`
+// callback inspects `ctx` ({ host, providerName, endpoint, opts,
+// allowNameFallback }) and returns a { "Header-Name": "value" } map or null,
+// so both XMLHttpRequest and shell curl transports (e.g. TTS) consume it
+// uniformly without separate top-level host helpers.
+var ATTRIBUTION_PROVIDERS = [
+    {
+        id: "openrouter",
+        name: "OpenRouter",
+        attribution: function(ctx) {
+            if (!isOpenRouterHost(ctx.host) &&
+                !(ctx.allowNameFallback && isOpenRouterProvider(ctx.providerName, "")))
+                return null;
+            return {
+                "HTTP-Referer": APP_ATTRIBUTION_URL,
+                "X-OpenRouter-Title": APP_ATTRIBUTION_TITLE
+            };
+        }
+    },
+    {
+        id: "trustedrouter",
+        name: "TrustedRouter",
+        attribution: function(ctx) {
+            if (ctx.host !== "api.trustedrouter.com")
+                return null;
+            return {
+                "HTTP-Referer": APP_ATTRIBUTION_URL,
+                "X-Title": APP_ATTRIBUTION_TITLE
+            };
+        }
+    },
+    {
+        id: "poe",
+        name: "Poe",
+        attribution: function(ctx) {
+            if (ctx.host !== "api.poe.com")
+                return null;
+            return {
+                "HTTP-Referer": APP_ATTRIBUTION_URL,
+                "X-Title": APP_ATTRIBUTION_TITLE
+            };
+        }
+    },
+    {
+        id: "aitunnel",
+        name: "AITunnel",
+        attribution: function(ctx) {
+            if (ctx.host !== "api.aitunnel.ru")
+                return null;
+            return {
+                "HTTP-Referer": APP_ATTRIBUTION_URL,
+                "X-Title": APP_ATTRIBUTION_TITLE
+            };
+        }
+    },
+    {
+        id: "cerebras",
+        name: "Cerebras",
+        attribution: function(ctx) {
+            if (ctx.host !== "api.cerebras.ai")
+                return null;
+            return {
+                "X-Cerebras-3rd-Party-Integration": APP_ATTRIBUTION_SLUG
+            };
+        }
+    },
+    {
+        id: "cohere",
+        name: "Cohere",
+        attribution: function(ctx) {
+            if (ctx.host !== "api.cohere.ai" && ctx.host !== "api.cohere.com")
+                return null;
+            return {
+                "X-Client-Name": APP_ATTRIBUTION_TITLE
+            };
+        }
+    },
+    {
+        id: "exa",
+        name: "Exa",
+        attribution: function(ctx) {
+            if (ctx.host !== "api.exa.ai" && ctx.host !== "exa.ai" &&
+                !(ctx.host.length > 7 && ctx.host.slice(-7) === ".exa.ai"))
+                return null;
+            return {
+                "x-exa-integration": APP_ATTRIBUTION_SLUG
+            };
+        }
+    }
+];
+
+// App-attribution headers for supported providers: the app URL and/or display
+// name only, never message content. Applied only when opts.attribution === true
+// (so a call site that forgets to wire the setting stays header-free). Host
+// matches across all providers run before provider-name fallback so an endpoint
+// targeting a known host is never mis-attributed by a stale providerName.
+function attributionHeadersFor(opts, endpoint) {
+    if (!opts || opts.attribution !== true)
+        return null;
+    var host = hostOf(endpoint);
+    var pn = String(opts.providerName || "");
+    var hasEndpoint = String(endpoint || "").replace(/^\s+|\s+$/g, "").length > 0;
+
+    function findMatch(allowNameFallback) {
+        var ctx = {
+            opts: opts,
+            endpoint: endpoint,
+            host: host,
+            providerName: pn,
+            allowNameFallback: allowNameFallback
+        };
+        for (var i = 0; i < ATTRIBUTION_PROVIDERS.length; i++) {
+            var p = ATTRIBUTION_PROVIDERS[i];
+            if (typeof p.attribution !== "function") continue;
+            var headers = p.attribution(ctx);
+            if (headers && typeof headers === "object")
+                return headers;
+        }
+        return null;
+    }
+
+    if (host) {
+        var byHost = findMatch(false);
+        if (byHost) return byHost;
+    }
+    // Only fall back to providerName when endpoint is empty or parsed cleanly;
+    // never emit headers when a non-empty URL was rejected by hostOf.
+    if (pn && (!hasEndpoint || host))
+        return findMatch(true);
+    return null;
 }
 
-// App-attribution headers for OpenRouter (public rankings/analytics): the
-// app URL and display name only, never message content. Applied only when
-// opts.attribution === true (so a call site that forgets to wire the setting
-// stays header-free) and the request targets OpenRouter by provider name
-// (opts.providerName) or endpoint host. Single source of the header literals.
-// TrustedRouter follows the same setting and reads the name from X-Title.
-function applyOpenRouterAttribution(xhr, opts, endpoint) {
-    if (opts && opts.attribution === true && isTrustedRouterEndpoint(endpoint)) {
-        xhr.setRequestHeader("HTTP-Referer", "https://github.com/joshuaeroman/plasmallm");
-        xhr.setRequestHeader("X-Title", "PlasmaLLM");
+function applyAppAttribution(xhr, opts, endpoint) {
+    var headers = attributionHeadersFor(opts, endpoint);
+    if (!headers)
         return;
-    }
-    if (opts && opts.attribution === true &&
-        isOpenRouterProvider(opts.providerName, endpoint)) {
-        xhr.setRequestHeader("HTTP-Referer", "https://github.com/joshuaeroman/plasmallm");
-        xhr.setRequestHeader("X-OpenRouter-Title", "PlasmaLLM");
+    for (var k in headers) {
+        if (Object.prototype.hasOwnProperty.call(headers, k) && headers[k] !== undefined && headers[k] !== null)
+            xhr.setRequestHeader(k, String(headers[k]));
     }
 }
 

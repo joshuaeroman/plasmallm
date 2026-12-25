@@ -533,6 +533,7 @@ PlasmoidItem {
                 config: effectiveConfig,
                 text: content,
                 apiKey: apiKey,
+                attribution: Plasmoid.configuration.appAttribution,
                 onReady: readyCb,
                 isCancelled: function() {
                     return myGen !== root._ttsGen;
@@ -601,7 +602,8 @@ PlasmoidItem {
                 geminiLocation: Plasmoid.configuration.geminiLocation,
                 geminiVertexAuthType: Plasmoid.configuration.geminiVertexAuthType,
                 usesResponsesAPI: Plasmoid.configuration.usesResponsesAPI,
-                providerName: Plasmoid.configuration.providerName
+                providerName: Plasmoid.configuration.providerName,
+                attribution: Plasmoid.configuration.appAttribution === true
             };
         }
 
@@ -651,7 +653,8 @@ PlasmoidItem {
                 geminiLocation: targetProf.geminiLocation,
                 geminiVertexAuthType: targetProf.geminiVertexAuthType,
                 usesResponsesAPI: targetProf.usesResponsesAPI,
-                providerName: targetProf.providerName
+                providerName: targetProf.providerName,
+                attribution: Profiles.resolveAttribution(targetProf, Plasmoid.configuration.appAttribution)
             });
         }
 
@@ -849,7 +852,7 @@ PlasmoidItem {
                 geminiVertexAuthType: compConfig.geminiVertexAuthType,
                 usesResponsesAPI: compConfig.usesResponsesAPI,
                 providerName: compConfig.providerName,
-                attribution: Plasmoid.configuration.openrouterAttribution,
+                attribution: compConfig.attribution,
                 transcript: transcript,
                 previousSummary: prevSummary,
                 instructions: Plasmoid.configuration.compactionInstructions
@@ -958,7 +961,7 @@ PlasmoidItem {
                     geminiVertexAuthType: conn.geminiVertexAuthType,
                     usesResponsesAPI: conn.usesResponsesAPI,
                     providerName: conn.providerName,
-                    attribution: Plasmoid.configuration.openrouterAttribution,
+                    attribution: conn.attribution,
                     onChunk: function(chunk) {},
                     onThinkingChunk: function(chunk) {},
                     onComplete: function(fullText, error) {
@@ -1134,7 +1137,7 @@ PlasmoidItem {
                 audioBase64: audioBase64,
                 format: format || "wav",
                 filePath: filePath,
-                attribution: Plasmoid.configuration.openrouterAttribution,
+                attribution: Plasmoid.configuration.appAttribution,
                 callback: function(sttErr, result) {
                     if (gen !== root._sttGen) {
                         enqueueVoiceCleanup(filePath);
@@ -1171,7 +1174,7 @@ PlasmoidItem {
             config: Plasmoid.configuration,
             filePath: filePath,
             format: format || "wav",
-            attribution: Plasmoid.configuration.openrouterAttribution,
+            attribution: Plasmoid.configuration.appAttribution,
             runCommand: function(cmd, cb) {
                 if (gen !== root._sttGen) {
                     cb(i18n("Transcription canceled"), null);
@@ -3398,7 +3401,7 @@ PlasmoidItem {
             apiKey: root.apiKey || "",
             model: Plasmoid.configuration.modelName,
             state: state,
-            attribution: Plasmoid.configuration.openrouterAttribution
+            attribution: Plasmoid.configuration.appAttribution
         }, function(err, verdict) {
             if (handleRef.aborted) return;
             root.activeRequest = null;
@@ -3721,7 +3724,7 @@ PlasmoidItem {
                 geminiProjectId: Plasmoid.configuration.geminiProjectId,
                 geminiLocation: Plasmoid.configuration.geminiLocation,
                 providerName: Plasmoid.configuration.providerName,
-                attribution: Plasmoid.configuration.openrouterAttribution,
+                attribution: Plasmoid.configuration.appAttribution,
                 tools: tools,
                 onChunk: function(delta, accumulated) {
                     var suppressText = root.ttsAvailable && Plasmoid.configuration.ttsAutoRead && Plasmoid.configuration.ttsWaitUntilReady;
@@ -4075,7 +4078,7 @@ PlasmoidItem {
                 command: call.args.command,
                 justification: call.args.justification || "",
                 threshold: Number(Plasmoid.configuration.commandValidatorThreshold),
-                attribution: Plasmoid.configuration.openrouterAttribution,
+                attribution: conn.attribution,
                 transport: {
                     chat: function(messages, cb) {
                         root.sendValidationChat(conn, messages, seq, cb);
@@ -4104,7 +4107,7 @@ PlasmoidItem {
                 geminiVertexAuthType: conn.geminiVertexAuthType,
                 usesResponsesAPI: conn.usesResponsesAPI,
                 providerName: conn.providerName,
-                attribution: Plasmoid.configuration.openrouterAttribution,
+                attribution: conn.attribution,
                 onChunk: function() {},
                 onThinkingChunk: function() {},
                 onComplete: function(fullText, error) {
@@ -4960,6 +4963,10 @@ PlasmoidItem {
         // Migration: v1 -> v2 (add tool settings to profiles)
         if (Plasmoid.configuration.profilesSchemaVersion === 1) {
             var profiles = Profiles.loadProfiles(Plasmoid.configuration);
+            // Seed appAttribution from legacy openrouterAttribution before copying
+            // PROFILE_FIELDS so v1 opt-outs are not overwritten by appAttribution's default.
+            Profiles.seedMissingField(profiles, "appAttribution",
+                Plasmoid.configuration.openrouterAttribution === true);
             profiles.forEach(p => {
                 Profiles.PROFILE_FIELDS.forEach(f => {
                     if (p[f] === undefined && Plasmoid.configuration[f] !== undefined) {
@@ -5038,6 +5045,10 @@ fi
         // Migration: v3 -> v4 (complete profile fields so apply never leaves sticky params)
         if (Plasmoid.configuration.profilesSchemaVersion === 3) {
             var profilesV4 = Profiles.loadProfiles(Plasmoid.configuration);
+            // Seed legacy global attribution before backfilling defaults so v2/v3
+            // users who opted out do not get reset to true before v6 -> v7 runs.
+            Profiles.seedMissingField(profilesV4, "appAttribution",
+                Plasmoid.configuration.openrouterAttribution === true);
             Profiles.backfillProfiles(profilesV4);
             Profiles.saveProfiles(Plasmoid.configuration, profilesV4);
             Plasmoid.configuration.profilesSchemaVersion = 4;
@@ -5094,6 +5105,19 @@ fi
                 Profiles.saveProfiles(Plasmoid.configuration, profilesV6);
             }
             Plasmoid.configuration.profilesSchemaVersion = 6;
+        }
+
+        // Migration: v6 -> v7 (per-profile app attribution, renamed from
+        // deprecated openrouterAttribution). Seed each existing profile and
+        // top-level appAttribution from the legacy setting so opt-outs persist.
+        if (Plasmoid.configuration.profilesSchemaVersion === 6) {
+            var legacyAttr = Plasmoid.configuration.openrouterAttribution === true;
+            var profilesV7 = Profiles.loadProfiles(Plasmoid.configuration);
+            Profiles.seedMissingField(profilesV7, "appAttribution", legacyAttr);
+            Profiles.saveProfiles(Plasmoid.configuration, profilesV7);
+            var activeV7 = Profiles.getActive(profilesV7, Plasmoid.configuration.activeProfileId);
+            Plasmoid.configuration.appAttribution = Profiles.resolveAttribution(activeV7, legacyAttr);
+            Plasmoid.configuration.profilesSchemaVersion = 7;
         }
 
         // Seed sysInfo from previous run if available

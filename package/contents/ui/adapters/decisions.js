@@ -65,9 +65,9 @@ function _getModels(url, apiKey, attribution, callback) {
         xhr.open("GET", url);
         xhr.timeout = 30000;
         xhr.setRequestHeader("Authorization", "Bearer " + (apiKey || ""));
-        // OpenRouter app attribution (see applyOpenRouterAttribution in
-        // utils.js for the explicit-true opt-out rule).
-        Utils.applyOpenRouterAttribution(xhr, { attribution: attribution }, url);
+        // App attribution (see applyAppAttribution in utils.js for the
+        // explicit-true opt-out rule).
+        Utils.applyAppAttribution(xhr, { attribution: attribution }, url);
         xhr.ontimeout = function() {
             callback("Request timed out after 30 seconds", null);
         };

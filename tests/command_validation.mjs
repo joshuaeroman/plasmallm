@@ -15,16 +15,11 @@ const src = fs.readFileSync(
     path.join(__dirname, "../package/contents/ui/commandValidator.js"),
     "utf8"
 ).replace(/^\.import .*$/gm, "");
-const sandbox = { console };
+const utilsSandbox = { console };
+vm.createContext(utilsSandbox);
+vm.runInContext(utilsSrc, utilsSandbox);
+const sandbox = { console, Utils: utilsSandbox };
 vm.createContext(sandbox);
-vm.runInContext(utilsSrc, sandbox);
-sandbox.Utils = {
-    hostOf: sandbox.hostOf,
-    isOpenRouterHost: sandbox.isOpenRouterHost,
-    isOpenRouterEndpoint: sandbox.isOpenRouterEndpoint,
-    isOpenRouterProvider: sandbox.isOpenRouterProvider,
-    applyOpenRouterAttribution: sandbox.applyOpenRouterAttribution
-};
 vm.runInContext(src, sandbox);
 
 const V = sandbox;

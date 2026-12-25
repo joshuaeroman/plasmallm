@@ -196,7 +196,7 @@ BaseConfigPage {
                 geminiVertexAuthType: prof.geminiVertexAuthType,
                 usesResponsesAPI: prof.usesResponsesAPI,
                 providerName: prof.providerName,
-                attribution: cfg_openrouterAttribution,
+                attribution: Profiles.resolveAttribution(prof, rootItem.effectiveFallbackAttribution()),
                 transcript: transcriptToSend,
                 instructions: cfg_compactionInstructions || defaultInstructions
             }, function(err, summary) {

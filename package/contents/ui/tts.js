@@ -122,13 +122,20 @@ function defaultKnownModels(backendId) {
     ];
 }
 
-function fetchModels(endpoint, apiKey, backendId, callback) {
+function fetchModels(endpoint, apiKey, backendId, opts, callback) {
+    if (typeof opts === "function") {
+        callback = opts;
+        opts = null;
+    }
     var adapter = TtsAdapters.get(backendId || "openai_speech");
     if (!adapter || typeof adapter.fetchModels !== "function") {
-        callback(_i18n("TTS backend does not support model listing"), null);
+        if (callback) callback(_i18n("TTS backend does not support model listing"), null);
         return;
     }
-    adapter.fetchModels(endpoint, apiKey, callback);
+    if (adapter.fetchModels.length >= 4)
+        adapter.fetchModels(endpoint, apiKey, opts, callback);
+    else
+        adapter.fetchModels(endpoint, apiKey, callback);
 }
 
 /**
@@ -342,7 +349,9 @@ function speak(opts) {
         cmd = adapter.buildCommand({
             text: preparedText,
             endpoint: conn.endpoint,
+            providerName: conn.providerName,
             apiKey: opts.apiKey || "",
+            attribution: opts.attribution,
             model: conn.model,
             voice: conn.voice,
             styleDirection: naturalStyleDirection(conn.styleHint),

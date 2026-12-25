@@ -118,6 +118,47 @@ ok(U.isCommandCodeProvider("command-code", ""), "commandcode provider name with 
 ok(U.isCommandCodeProvider("", "https://api.commandcode.ai/provider/v1"), "commandcode provider by endpoint");
 ok(!U.isCommandCodeProvider("OpenAI", "https://api.openai.com/v1"), "non-commandcode provider");
 
+// Attribution registry shape, strict host boundaries, and host-over-providerName precedence.
+ok(Array.isArray(U.ATTRIBUTION_PROVIDERS) && U.ATTRIBUTION_PROVIDERS.length === 7, "7 attribution providers registered");
+ok(U.ATTRIBUTION_PROVIDERS.every(p => typeof p.attribution === "function"), "every provider has attribution callback");
+
+const headersFor = (url, name = "") => U.attributionHeadersFor({ attribution: true, providerName: name }, url);
+
+ok(headersFor("https://api.trustedrouter.com/v1")["X-Title"] === "PlasmaLLM", "trustedrouter exact host");
+ok(headersFor("https://API.TRUSTEDROUTER.COM/v1")["X-Title"] === "PlasmaLLM", "trustedrouter case-insensitive");
+ok(headersFor("https://trustedrouter.com/v1") === null, "trustedrouter rejects bare domain");
+ok(headersFor("https://api.trustedrouter.com.evil.com/v1") === null, "trustedrouter rejects trailing domain");
+ok(headersFor("https://notapi.trustedrouter.com/v1") === null, "trustedrouter rejects arbitrary subdomain");
+
+ok(headersFor("https://api.poe.com/v1")["X-Title"] === "PlasmaLLM", "poe exact host");
+ok(headersFor("https://API.POE.COM/v1")["X-Title"] === "PlasmaLLM", "poe case-insensitive");
+ok(headersFor("https://poe.com/v1") === null, "poe rejects bare domain");
+ok(headersFor("https://api.poe.com.evil.com/v1") === null, "poe rejects trailing domain");
+
+ok(headersFor("https://api.aitunnel.ru/v1")["X-Title"] === "PlasmaLLM", "aitunnel exact host");
+ok(headersFor("https://aitunnel.ru/v1") === null, "aitunnel rejects bare domain");
+ok(headersFor("https://api.aitunnel.ru.evil.com/v1") === null, "aitunnel rejects trailing domain");
+
+ok(headersFor("https://api.cerebras.ai/v1")["X-Cerebras-3rd-Party-Integration"] === "plasmallm", "cerebras exact host");
+ok(headersFor("https://cerebras.ai/v1") === null, "cerebras rejects bare domain");
+ok(headersFor("https://api.cerebras.ai.evil.com/v1") === null, "cerebras rejects trailing domain");
+
+ok(headersFor("https://api.cohere.ai/compatibility/v1")["X-Client-Name"] === "PlasmaLLM", "cohere .ai host");
+ok(headersFor("https://api.cohere.com/compatibility/v1")["X-Client-Name"] === "PlasmaLLM", "cohere .com host");
+ok(headersFor("https://cohere.ai/v1") === null, "cohere rejects bare domain");
+ok(headersFor("https://api.cohere.com.evil.com/v1") === null, "cohere rejects trailing domain");
+
+ok(headersFor("https://api.exa.ai/search")["x-exa-integration"] === "plasmallm", "exa api host");
+ok(headersFor("https://exa.ai")["x-exa-integration"] === "plasmallm", "exa bare domain");
+ok(headersFor("https://sub.exa.ai/v1")["x-exa-integration"] === "plasmallm", "exa subdomain");
+ok(headersFor("https://notexa.ai/v1") === null, "exa requires dot boundary");
+ok(headersFor("https://exa.ai.evil.com/v1") === null, "exa rejects trailing domain");
+
+ok(headersFor("https://api.trustedrouter.com/v1", "OpenRouter")["X-Title"] === "PlasmaLLM" && !("X-OpenRouter-Title" in headersFor("https://api.trustedrouter.com/v1", "OpenRouter")), "host wins over conflicting providerName (trustedrouter)");
+ok(headersFor("https://api.poe.com/v1", "OpenRouter")["X-Title"] === "PlasmaLLM" && !("X-OpenRouter-Title" in headersFor("https://api.poe.com/v1", "OpenRouter")), "host wins over conflicting providerName (poe)");
+ok(headersFor("https://gw.example/v1", "OpenRouter")["X-OpenRouter-Title"] === "PlasmaLLM", "providerName fallback for custom proxy");
+ok(headersFor("https://api.groq.com/openai/v1", "Groq") === null, "unattributed provider returns null");
+
 if (failed > 0) {
     console.error(failed + " test(s) failed");
     process.exit(1);
