@@ -123,6 +123,23 @@ function makeXhr() {
     ok(!("HTTP-Referer" in xhr4.requestHeaders), "helper: non-OpenRouter stays off");
 }
 
+// --- TrustedRouter: same setting, X-Title --------------------------------------
+for (const [name, S] of [["chat", Chat], ["responses", Responses]]) {
+    const on = makeXhr();
+    S.setHeaders(on, "k", "https://api.trustedrouter.com/v1", { attribution: true });
+    eq(on.requestHeaders["X-Title"], APP_TITLE, name + ": title on trustedrouter");
+    eq(on.requestHeaders["HTTP-Referer"], REFERRER, name + ": referer on trustedrouter");
+    ok(!("X-OpenRouter-Title" in on.requestHeaders), name + ": no OpenRouter title on trustedrouter");
+
+    const off = makeXhr();
+    S.setHeaders(off, "k", "https://api.trustedrouter.com/v1", { attribution: false });
+    ok(!("X-Title" in off.requestHeaders), name + ": opt-out on trustedrouter");
+
+    const other = makeXhr();
+    S.setHeaders(other, "k", "https://openrouter.ai/api/v1", { attribution: true });
+    ok(!("X-Title" in other.requestHeaders), name + ": OpenRouter headers unchanged");
+}
+
 // --- chat strategy: setHeaders ------------------------------------------------
 {
     const xhr = makeXhr();

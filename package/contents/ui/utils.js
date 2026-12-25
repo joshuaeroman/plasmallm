@@ -58,12 +58,22 @@ function isCommandCodeProvider(providerName, endpoint) {
     return pn.indexOf("commandcode") !== -1 || isCommandCodeEndpoint(endpoint);
 }
 
+function isTrustedRouterEndpoint(endpoint) {
+    return hostOf(endpoint) === "api.trustedrouter.com";
+}
+
 // App-attribution headers for OpenRouter (public rankings/analytics): the
 // app URL and display name only, never message content. Applied only when
 // opts.attribution === true (so a call site that forgets to wire the setting
 // stays header-free) and the request targets OpenRouter by provider name
 // (opts.providerName) or endpoint host. Single source of the header literals.
+// TrustedRouter follows the same setting and reads the name from X-Title.
 function applyOpenRouterAttribution(xhr, opts, endpoint) {
+    if (opts && opts.attribution === true && isTrustedRouterEndpoint(endpoint)) {
+        xhr.setRequestHeader("HTTP-Referer", "https://github.com/joshuaeroman/plasmallm");
+        xhr.setRequestHeader("X-Title", "PlasmaLLM");
+        return;
+    }
     if (opts && opts.attribution === true &&
         isOpenRouterProvider(opts.providerName, endpoint)) {
         xhr.setRequestHeader("HTTP-Referer", "https://github.com/joshuaeroman/plasmallm");
