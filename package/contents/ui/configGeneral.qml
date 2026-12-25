@@ -478,6 +478,8 @@ BaseConfigPage {
     // hidden there even if an endpoint matches.
     readonly property bool isOpenRouterSelected: (cfg_apiType === "openai" || cfg_apiType === "decisions") &&
         Utils.isOpenRouterProvider(cfg_providerName, cfg_apiEndpoint)
+    readonly property bool isTrustedRouterSelected: cfg_apiType === "openai" &&
+        Utils.isTrustedRouterEndpoint(cfg_apiEndpoint)
 
     // Out-of-band cfg changes (KCM reload, other pages): coalesce into one reconcile.
     // Intentional multi-field paths use begin/endConfigTxn and skip these.
@@ -1402,15 +1404,17 @@ BaseConfigPage {
 
         QQC2.CheckBox {
             id: openrouterAttributionCheckBox
-            text: i18n("Enable OpenRouter attribution")
-            visible: isOpenRouterSelected
+            text: isTrustedRouterSelected ? i18n("Enable TrustedRouter attribution") : i18n("Enable OpenRouter attribution")
+            visible: isOpenRouterSelected || isTrustedRouterSelected
             checked: cfg_openrouterAttribution
             onCheckedChanged: {
                 if (!_initialized) return;
                 cfg_openrouterAttribution = checked;
             }
 
-            QQC2.ToolTip.text: i18n("OpenRouter usage is credited to PlasmaLLM in its public app rankings while requests include only the app name and URL. Uncheck to stop sending these headers.")
+            QQC2.ToolTip.text: isTrustedRouterSelected
+                ? i18n("Requests to TrustedRouter include the app name and URL. Uncheck to stop sending these headers.")
+                : i18n("OpenRouter usage is credited to PlasmaLLM in its public app rankings while requests include only the app name and URL. Uncheck to stop sending these headers.")
             QQC2.ToolTip.delay: 500
             QQC2.ToolTip.visible: hovered
         }
