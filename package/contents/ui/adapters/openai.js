@@ -70,6 +70,7 @@ var presets = [
     { name: "Exa",                           url: "https://api.exa.ai" },
     { name: "Hopscotch",                     url: "https://api.hopscotchlabs.ai/v1" },
     { name: "TrustedRouter",                 url: "https://api.trustedrouter.com/v1" },
+    { name: "MartLLM",                       url: "https://api.martllm.com/v1" },
     // Russian providers
     { name: "RouterAI (RU)",                 url: "https://routerai.ru/api/v1" },
     { name: "AITunnel (RU)",                 url: "https://api.aitunnel.ru/v1" },
