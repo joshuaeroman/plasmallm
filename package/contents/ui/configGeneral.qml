@@ -374,7 +374,7 @@ BaseConfigPage {
             geminiProjectId: cfg_geminiProjectId,
             geminiLocation: cfg_geminiLocation,
             providerName: cfg_providerName,
-            attribution: cfg_openrouterAttribution
+            attribution: rootItem.effectiveActiveAttribution()
         };
         var endpointForFetch = endpointText;
 
@@ -478,11 +478,13 @@ BaseConfigPage {
     onCfg_geminiAuthMethodChanged: { if (!inConfigTxn && _initialized) scheduleFallbackReconcile(); }
     onCfg_geminiVertexAuthTypeChanged: { if (!inConfigTxn && _initialized) scheduleFallbackReconcile(); }
     onCfg_providerNameChanged: { if (!inConfigTxn && _initialized) scheduleFallbackReconcile(); }
-    onCfg_openrouterAttributionChanged: {
-        if (appAttributionCheckBox && appAttributionCheckBox.checked !== cfg_openrouterAttribution)
-            appAttributionCheckBox.checked = cfg_openrouterAttribution;
-        if (!inConfigTxn && !_switchingProfile && _initialized)
+    onCfg_appAttributionChanged: {
+        if (appAttributionCheckBox && appAttributionCheckBox.checked !== cfg_appAttribution)
+            appAttributionCheckBox.checked = cfg_appAttribution;
+        if (!inConfigTxn && !_switchingProfile && _initialized) {
+            rootItem._appAttributionTouched = true;
             rootItem.triggerCapture();
+        }
     }
 
     // Single post-txn pipeline: UI sync → wallet → models → capture.
@@ -569,7 +571,7 @@ BaseConfigPage {
                 reasoningEffortCombo.currentIndex = Math.max(0, efforts.indexOf(cfg_reasoningEffort));
             }
             if (usesResponsesAPICheckBox) usesResponsesAPICheckBox.checked = cfg_usesResponsesAPI;
-            if (appAttributionCheckBox) appAttributionCheckBox.checked = cfg_openrouterAttribution;
+            if (appAttributionCheckBox) appAttributionCheckBox.checked = rootItem.effectiveActiveAttribution();
             if (reasoningModelOptionsCheckBox) reasoningModelOptionsCheckBox.checked = cfg_reasoningModelOptions;
             if (showThoughtsCheckBox) showThoughtsCheckBox.checked = cfg_showThoughts;
             if (apiEndpointField) apiEndpointField.text = cfg_apiEndpoint;
@@ -776,6 +778,7 @@ BaseConfigPage {
     function createNewProfile() {
         var name = i18n("New Profile");
         var p = Profiles.createProfile(name, configPage);
+        p.appAttribution = rootItem.effectiveActiveAttribution();
         var list = Profiles.loadProfilesRaw(cfg_profiles);
         seedPreMigrationAttribution(list);
         list.push(p);
@@ -1403,10 +1406,11 @@ BaseConfigPage {
         QQC2.CheckBox {
             id: appAttributionCheckBox
             text: i18n("Attribute requests to PlasmaLLM for supported providers")
-            checked: cfg_openrouterAttribution
+            checked: rootItem.effectiveActiveAttribution()
             onToggled: {
                 if (!_initialized) return;
-                cfg_openrouterAttribution = checked;
+                rootItem._appAttributionTouched = true;
+                cfg_appAttribution = checked;
                 rootItem.captureNow();
             }
 

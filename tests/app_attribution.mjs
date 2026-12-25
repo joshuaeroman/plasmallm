@@ -734,7 +734,7 @@ function postJsonOnce(url, opts) {
     assertNoAttributionHeaders(lastXhr.requestHeaders, "exa search: missing key stays off");
 }
 
-// --- WebSearch tool forwards context.config.openrouterAttribution --------------
+// --- WebSearch tool forwards context.config.appAttribution ---------------------
 {
     const raw = fs.readFileSync(
         path.join(__dirname, "../package/contents/ui/tools/WebSearch.js"),
@@ -757,14 +757,14 @@ function postJsonOnce(url, opts) {
 
     for (const attrVal of [true, false]) {
         sandbox.execute({ query: "kde", max_results: 2 }, {
-            config: { webSearchProvider: "exa", exaSearchType: "auto", openrouterAttribution: attrVal },
+            config: { webSearchProvider: "exa", exaSearchType: "auto", appAttribution: attrVal },
             i18n,
             getSecret: () => "exa-key",
             onDone: () => {}
         });
     }
-    eq(seenOpts[0].attribution, true, "WebSearch.execute forwards openrouterAttribution=true");
-    eq(seenOpts[1].attribution, false, "WebSearch.execute forwards openrouterAttribution=false");
+    eq(seenOpts[0].attribution, true, "WebSearch.execute forwards appAttribution=true");
+    eq(seenOpts[1].attribution, false, "WebSearch.execute forwards appAttribution=false");
 }
 
 // --- Per-profile storage in profiles.js ----------------------------------------
@@ -782,77 +782,77 @@ function postJsonOnce(url, opts) {
     );
     const P = sandbox;
 
-    ok(P.PROFILE_FIELDS.indexOf("openrouterAttribution") !== -1, "profiles: openrouterAttribution in PROFILE_FIELDS");
-    eq(P.PROFILE_DEFAULTS.openrouterAttribution, true, "profiles: defaults to true");
+    ok(P.PROFILE_FIELDS.indexOf("appAttribution") !== -1, "profiles: appAttribution in PROFILE_FIELDS");
+    eq(P.PROFILE_DEFAULTS.appAttribution, true, "profiles: defaults to true");
 
-    const pOff = P.createProfile("Private", { openrouterAttribution: false });
-    eq(pOff.openrouterAttribution, false, "profiles: createProfile preserves false");
+    const pOff = P.createProfile("Private", { appAttribution: false });
+    eq(pOff.appAttribution, false, "profiles: createProfile preserves false");
 
-    const page = { cfg_openrouterAttribution: true };
+    const page = { cfg_appAttribution: true };
     P.applyToKCM(pOff, page);
-    eq(page.cfg_openrouterAttribution, false, "profiles: applyToKCM writes profile toggle");
+    eq(page.cfg_appAttribution, false, "profiles: applyToKCM writes profile toggle");
 
-    page.cfg_openrouterAttribution = true;
+    page.cfg_appAttribution = true;
     const captured = P.captureFromKCM(pOff, page);
-    eq(captured.openrouterAttribution, true, "profiles: captureFromKCM reads updated toggle");
+    eq(captured.appAttribution, true, "profiles: captureFromKCM reads updated toggle");
 
     const backfilled = P.backfillProfiles([{ id: "p1", name: "Old" }]);
-    eq(backfilled[0].openrouterAttribution, true, "profiles: backfill sets default");
+    eq(backfilled[0].appAttribution, true, "profiles: backfill sets default");
 
     // Migration v3 -> v4 -> v7: seeding legacy global opt-out before backfill
-    // must keep openrouterAttribution === false across all existing profiles.
-    const legacyProfiles = [{ id: "p1", name: "LegacyA" }, { id: "p2", name: "LegacyB", openrouterAttribution: true }];
-    P.seedMissingField(legacyProfiles, "openrouterAttribution", false);
+    // must keep appAttribution === false across all existing profiles.
+    const legacyProfiles = [{ id: "p1", name: "LegacyA" }, { id: "p2", name: "LegacyB", appAttribution: true }];
+    P.seedMissingField(legacyProfiles, "appAttribution", false);
     P.backfillProfiles(legacyProfiles);
-    eq(legacyProfiles[0].openrouterAttribution, false, "migration v3->v4->v7: preserves legacy opt-out");
-    eq(legacyProfiles[1].openrouterAttribution, true, "migration v3->v4->v7: preserves explicit true");
+    eq(legacyProfiles[0].appAttribution, false, "migration v3->v4->v7: preserves legacy opt-out");
+    eq(legacyProfiles[1].appAttribution, true, "migration v3->v4->v7: preserves explicit true");
 
     // Unmigrated profile switched in Settings before v6 -> v7 runs must not
     // overwrite an existing global opt-out (false) with default true, even if
     // the user first edited another profile A to true before switching to B.
-    const unmigratedPage = { cfg_openrouterAttribution: false, _preMigrationAttribution: false };
+    const unmigratedPage = { cfg_appAttribution: false, _preMigrationAttribution: false };
     P.applyToKCM({ id: "p_old", name: "Old" }, unmigratedPage);
-    eq(unmigratedPage.cfg_openrouterAttribution, false, "profiles: applyToKCM preserves pre-v7 opt-out");
+    eq(unmigratedPage.cfg_appAttribution, false, "profiles: applyToKCM preserves pre-v7 opt-out");
 
     // Simulate editing profile A to true, then switching to unmigrated sibling B.
-    unmigratedPage.cfg_openrouterAttribution = true;
+    unmigratedPage.cfg_appAttribution = true;
     P.applyToKCM({ id: "p_b", name: "SiblingB" }, unmigratedPage);
-    eq(unmigratedPage.cfg_openrouterAttribution, false, "profiles: applyToKCM restores _preMigrationAttribution on unmigrated sibling");
+    eq(unmigratedPage.cfg_appAttribution, false, "profiles: applyToKCM restores _preMigrationAttribution on unmigrated sibling");
 
-    const unmigratedCfg = { openrouterAttribution: false };
+    const unmigratedCfg = { appAttribution: false };
     P.applyToConfig({ id: "p_old", name: "Old" }, unmigratedCfg);
-    eq(unmigratedCfg.openrouterAttribution, false, "profiles: applyToConfig preserves pre-v7 opt-out");
+    eq(unmigratedCfg.appAttribution, false, "profiles: applyToConfig preserves pre-v7 opt-out");
 
     // Strict boolean resolution: corrupt non-boolean values must fail closed even
     // when fallback is true (consistent with applyToKCM/applyToConfig).
-    eq(P.resolveAttribution({ openrouterAttribution: true }, false), true, "resolveAttribution: explicit true");
-    eq(P.resolveAttribution({ openrouterAttribution: false }, true), false, "resolveAttribution: explicit false");
+    eq(P.resolveAttribution({ appAttribution: true }, false), true, "resolveAttribution: explicit true");
+    eq(P.resolveAttribution({ appAttribution: false }, true), false, "resolveAttribution: explicit false");
     for (const corruptVal of ["false", "true", 1, {}, null]) {
-        eq(P.resolveAttribution({ openrouterAttribution: corruptVal }, false), false,
+        eq(P.resolveAttribution({ appAttribution: corruptVal }, false), false,
             "resolveAttribution (fallback=false) fails closed on " + JSON.stringify(corruptVal));
-        eq(P.resolveAttribution({ openrouterAttribution: corruptVal }, true), false,
+        eq(P.resolveAttribution({ appAttribution: corruptVal }, true), false,
             "resolveAttribution (fallback=true) fails closed on " + JSON.stringify(corruptVal));
     }
     eq(P.resolveAttribution({}, true), true, "resolveAttribution: missing falls back to explicit true");
     eq(P.resolveAttribution({}, undefined), false, "resolveAttribution: missing + undefined fallback stays false");
 
     // Pre-v7 duplicateActiveProfile flow: seedMissingField runs before duplicateProfile.
-    const preV7List = [{ id: "p_old", name: "Old" }, { id: "p_on", name: "On", openrouterAttribution: true }];
-    P.seedMissingField(preV7List, "openrouterAttribution", false);
+    const preV7List = [{ id: "p_old", name: "Old" }, { id: "p_on", name: "On", appAttribution: true }];
+    P.seedMissingField(preV7List, "appAttribution", false);
     const dupOptOut = P.duplicateProfile(preV7List[0], "Old (Copy)");
-    eq(dupOptOut.openrouterAttribution, false, "profiles: seeded pre-v7 duplicateProfile preserves opt-out");
+    eq(dupOptOut.appAttribution, false, "profiles: seeded pre-v7 duplicateProfile preserves opt-out");
     const dupExplicit = P.duplicateProfile(preV7List[1], "On (Copy)");
-    eq(dupExplicit.openrouterAttribution, true, "profiles: duplicateProfile preserves explicit true");
+    eq(dupExplicit.appAttribution, true, "profiles: duplicateProfile preserves explicit true");
 
-    // Corrupt non-boolean openrouterAttribution in profile JSON fails closed on apply.
+    // Corrupt non-boolean appAttribution in profile JSON fails closed on apply.
     for (const corruptVal of ["false", "true", 1, {}, null]) {
-        const kcmPage = { cfg_openrouterAttribution: true, _preMigrationAttribution: true };
-        P.applyToKCM({ id: "p_bad", name: "Bad", openrouterAttribution: corruptVal }, kcmPage);
-        eq(kcmPage.cfg_openrouterAttribution, false, "profiles: applyToKCM fails closed on corrupt " + JSON.stringify(corruptVal));
+        const kcmPage = { cfg_appAttribution: true, _preMigrationAttribution: true };
+        P.applyToKCM({ id: "p_bad", name: "Bad", appAttribution: corruptVal }, kcmPage);
+        eq(kcmPage.cfg_appAttribution, false, "profiles: applyToKCM fails closed on corrupt " + JSON.stringify(corruptVal));
 
-        const runtimeCfg = { openrouterAttribution: true };
-        P.applyToConfig({ id: "p_bad", name: "Bad", openrouterAttribution: corruptVal }, runtimeCfg);
-        eq(runtimeCfg.openrouterAttribution, false, "profiles: applyToConfig fails closed on corrupt " + JSON.stringify(corruptVal));
+        const runtimeCfg = { appAttribution: true };
+        P.applyToConfig({ id: "p_bad", name: "Bad", appAttribution: corruptVal }, runtimeCfg);
+        eq(runtimeCfg.appAttribution, false, "profiles: applyToConfig fails closed on corrupt " + JSON.stringify(corruptVal));
     }
 }
 

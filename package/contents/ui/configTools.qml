@@ -139,7 +139,7 @@ BaseConfigPage {
                 command: "rm -rf ~/.cache/plasmallm",
                 justification: "Remove the PlasmaLLM cache directory to reclaim disk space.",
                 threshold: Number(cfg_commandValidatorThreshold),
-                attribution: Profiles.resolveAttribution(prof, cfg_openrouterAttribution),
+                attribution: Profiles.resolveAttribution(prof, rootItem.effectiveFallbackAttribution()),
                 transport: {
                     chat: function(messages, cb) {
                         try {
@@ -157,7 +157,7 @@ BaseConfigPage {
                                 geminiVertexAuthType: prof.geminiVertexAuthType,
                                 usesResponsesAPI: prof.usesResponsesAPI,
                                 providerName: prof.providerName,
-                                attribution: Profiles.resolveAttribution(prof, cfg_openrouterAttribution),
+                                attribution: Profiles.resolveAttribution(prof, rootItem.effectiveFallbackAttribution()),
                                 onChunk: function() {},
                                 onThinkingChunk: function() {},
                                 onComplete: function(fullText, error) {

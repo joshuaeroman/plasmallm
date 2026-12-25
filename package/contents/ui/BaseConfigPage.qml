@@ -21,6 +21,7 @@ SimpleKCM {
     // profiles in Settings before main.qml runs v6 -> v7 never leaks one
     // profile's edit onto unmigrated sibling profiles.
     property var _preMigrationAttribution: undefined
+    property bool _appAttributionTouched: false
 
     // Config transaction: multi-field writes set _configTxnDepth > 0 so
     // onCfg_* handlers skip side effects (wallet/models/capture). endConfigTxn
@@ -48,7 +49,22 @@ SimpleKCM {
 
     function seedPreMigrationAttribution(profiles) {
         if (cfg_profilesSchemaVersion < 7 && typeof _preMigrationAttribution === "boolean")
-            Profiles.seedMissingField(profiles, "openrouterAttribution", _preMigrationAttribution);
+            Profiles.seedMissingField(profiles, "appAttribution", _preMigrationAttribution);
+    }
+
+    function effectiveFallbackAttribution() {
+        return (cfg_profilesSchemaVersion < 7 && typeof _preMigrationAttribution === "boolean")
+            ? _preMigrationAttribution
+            : (cfg_appAttribution === true);
+    }
+
+    function effectiveActiveAttribution() {
+        if (cfg_profilesSchemaVersion < 7 && typeof _preMigrationAttribution === "boolean") {
+            var list = Profiles.loadProfilesRaw(cfg_profiles);
+            var active = Profiles.getActive(list, cfg_activeProfileId);
+            return Profiles.resolveAttribution(active, _preMigrationAttribution);
+        }
+        return cfg_appAttribution === true;
     }
 
     function captureNow() {
@@ -59,6 +75,13 @@ SimpleKCM {
         var active = Profiles.getActive(profiles, cfg_activeProfileId);
         if (!active) return;
         var updated = Profiles.captureFromKCM(active, basePage);
+        // On a pre-v7 config where cfg_appAttribution still holds its KConfig
+        // default (true) while the user edited an unrelated setting, keep the
+        // seeded/existing profile value rather than overwriting an opt-out.
+        if (cfg_profilesSchemaVersion < 7 && !_appAttributionTouched &&
+                typeof active.appAttribution === "boolean") {
+            updated.appAttribution = active.appAttribution;
+        }
         for (var i = 0; i < profiles.length; i++) {
             if (profiles[i].id === updated.id) {
                 profiles[i] = updated;
@@ -148,6 +171,8 @@ SimpleKCM {
     property bool cfg_showNotificationsMinimizedDefault
     property bool cfg_usesResponsesAPI
     property bool cfg_usesResponsesAPIDefault
+    property bool cfg_appAttribution
+    property bool cfg_appAttributionDefault
     property bool cfg_openrouterAttribution
     property bool cfg_openrouterAttributionDefault
     property string cfg_geminiApiVariant

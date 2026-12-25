@@ -319,7 +319,7 @@ BaseConfigPage {
         var creds = effectiveTtsRequestCredentials();
         Tts.fetchModels(endpoint, creds.apiKey, cfg_ttsBackend || "openai_speech", {
             providerName: creds.providerName,
-            attribution: cfg_openrouterAttribution
+            attribution: rootItem.effectiveActiveAttribution()
         }, function(err, models) {
             fetchInProgress = false;
             if (err) {
@@ -438,7 +438,7 @@ BaseConfigPage {
             config: configObj,
             text: sample,
             apiKey: creds.apiKey,
-            attribution: cfg_openrouterAttribution,
+            attribution: rootItem.effectiveActiveAttribution(),
             runCommand: function(cmd, cb) {
                 ttsTestRunner.connectSource(cmd);
             },

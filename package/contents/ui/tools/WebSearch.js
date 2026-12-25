@@ -69,7 +69,7 @@ function execute(args, context) {
         ollamaSearchApiKey: context.getSecret("ollamaSearchApiKey"),
         exaApiKey: context.getSecret("exaApiKey"),
         exaSearchType: context.config.exaSearchType,
-        attribution: context.config.openrouterAttribution
+        attribution: context.config.appAttribution
     };
 
     if (context.addDisplayMessage) {

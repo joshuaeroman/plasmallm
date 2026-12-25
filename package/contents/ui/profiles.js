@@ -10,7 +10,7 @@
  *   providerName: string,
  *   modelName: string,
  *   usesResponsesAPI: bool,
- *   openrouterAttribution: bool,
+ *   appAttribution: bool,
  *   temperature: int,
  *   maxTokens: int,
  *   reasoningEffort: string,
@@ -58,7 +58,7 @@ function systemPromptTemplateDefault() {
 
 const PROFILE_FIELDS = [
     "apiType", "apiEndpoint", "providerName", "modelName", "usesResponsesAPI",
-    "openrouterAttribution",
+    "appAttribution",
     "temperature", "maxTokens", "reasoningEffort", "reasoningModelOptions",
     "thinkingBudget", "showThoughts",
     "geminiApiVariant", "geminiAuthMethod", "geminiVertexAuthType", "geminiProjectId",
@@ -97,7 +97,7 @@ const PROFILE_DEFAULTS = {
     providerName: "",
     modelName: "",
     usesResponsesAPI: false,
-    openrouterAttribution: true,
+    appAttribution: true,
     temperature: 70,
     maxTokens: 2048,
     reasoningEffort: "off",
@@ -297,10 +297,10 @@ function duplicateProfile(profile, newName) {
 function applyToConfig(profile, config) {
     if (!profile) return;
     PROFILE_FIELDS.forEach(f => {
-        if (f === "openrouterAttribution") {
+        if (f === "appAttribution") {
             var fallback = typeof config[f] === "boolean"
                 ? config[f]
-                : PROFILE_DEFAULTS.openrouterAttribution;
+                : PROFILE_DEFAULTS.appAttribution;
             config[f] = resolveAttribution(profile, fallback);
             return;
         }
@@ -313,12 +313,12 @@ function applyToConfig(profile, config) {
 function applyToKCM(profile, page) {
     if (!profile) return;
     PROFILE_FIELDS.forEach(f => {
-        if (f === "openrouterAttribution") {
+        if (f === "appAttribution") {
             var fallback = typeof page._preMigrationAttribution === "boolean"
                 ? page._preMigrationAttribution
                 : (typeof page["cfg_" + f] === "boolean"
                     ? page["cfg_" + f]
-                    : PROFILE_DEFAULTS.openrouterAttribution);
+                    : PROFILE_DEFAULTS.appAttribution);
             page["cfg_" + f] = resolveAttribution(profile, fallback);
             return;
         }
@@ -392,8 +392,8 @@ function seedMissingField(profiles, field, value) {
  * non-boolean value (e.g. "false", "true", 1, {}, null) fails closed to false.
  */
 function resolveAttribution(profile, fallback) {
-    if (profile && profile.openrouterAttribution !== undefined)
-        return profile.openrouterAttribution === true;
+    if (profile && profile.appAttribution !== undefined)
+        return profile.appAttribution === true;
     return fallback === true;
 }
 
