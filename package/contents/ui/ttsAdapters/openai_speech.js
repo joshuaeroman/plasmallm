@@ -7,6 +7,8 @@
 // Supports OpenRouter (google/gemini-3.8-flash-lite-tts with raw PCM)
 // and OpenAI (tts-1, tts-1-hd with MP3), as well as custom endpoints.
 
+.import "../utils.js" as Utils
+
 var id = "openai_speech";
 var displayName = "OpenRouter / OpenAI speech endpoint";
 var transport = "endpoint";
@@ -91,12 +93,26 @@ function buildCommand(opts) {
 
     var payloadStr = JSON.stringify(payload);
 
+    var attrFlags = "";
+    var attrHeaders = Utils.attributionHeadersFor(
+        { attribution: opts.attribution, providerName: opts.providerName },
+        endpoint
+    );
+    if (attrHeaders) {
+        for (var hk in attrHeaders) {
+            if (Object.prototype.hasOwnProperty.call(attrHeaders, hk) && attrHeaders[hk] !== undefined && attrHeaders[hk] !== null) {
+                attrFlags += " -H " + shellQuote(hk + ": " + String(attrHeaders[hk]));
+            }
+        }
+    }
+
     var scriptParts = [
         "mkdir -p " + shellQuote(tempDir),
         "printf '%s' " + shellQuote(payloadStr) + " > " + shellQuote(jsonFile),
         "CODE=$(curl -s -X POST " + shellQuote(url)
             + " -H 'Content-Type: application/json'"
             + (apiKey.length ? (" -H 'Authorization: Bearer " + apiKey.replace(/'/g, "'\\''") + "'") : "")
+            + attrFlags
             + " -d @" + shellQuote(jsonFile)
             + " -o " + shellQuote(audioFile)
             + " -w '%{http_code}')",
@@ -182,11 +198,18 @@ function defaultKnownModels() {
 /**
  * Fetch available TTS models from the endpoint, seeded with known TTS models.
  *
+ * Accepts either (endpoint, apiKey, callback) or (endpoint, apiKey, opts, callback).
+ *
  * @param {string} endpoint
  * @param {string} apiKey
- * @param {function} callback function(err, models)
+ * @param {object|function} [opts]
+ * @param {function} [callback] function(err, models)
  */
-function fetchModels(endpoint, apiKey, callback) {
+function fetchModels(endpoint, apiKey, opts, callback) {
+    if (typeof opts === "function") {
+        callback = opts;
+        opts = null;
+    }
     callback = callback || function() {};
     var base = trimStr(endpoint).replace(/\/+$/, "");
     if (!base.length) {
@@ -202,6 +225,7 @@ function fetchModels(endpoint, apiKey, callback) {
         if (k.length > 0) {
             xhr.setRequestHeader("Authorization", "Bearer " + k);
         }
+        Utils.applyAppAttribution(xhr, opts, base);
     }
 
     var xhr = new XMLHttpRequest();

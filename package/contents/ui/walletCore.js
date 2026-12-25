@@ -30,6 +30,15 @@ function normalizeEndpoint(endpoint) {
     return String(endpoint).replace(/\/+$/, "");
 }
 
+// Endpoint normalization for preset URL comparison: trims whitespace, drops
+// trailing slashes, and case-folds scheme + host while preserving path case.
+function normalizeEndpointForMatch(endpoint) {
+    return String(endpoint || "")
+        .replace(/^\s+|\s+$/g, "")
+        .replace(/\/+$/, "")
+        .replace(/^https?:\/\/[^\/?#]+/i, function(m) { return m.toLowerCase(); });
+}
+
 function enc(s) {
     return encodeURIComponent(String(s == null ? "" : s));
 }

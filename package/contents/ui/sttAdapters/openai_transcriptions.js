@@ -23,15 +23,15 @@ function isConfigured(conn) {
     return true;
 }
 
-// OpenRouter app attribution (see applyOpenRouterAttribution in utils.js for
-// the explicit-true opt-out rule). Model listing calls setHeaders without
+// App attribution (see applyAppAttribution in utils.js for the
+// explicit-true opt-out rule). Model listing calls setHeaders without
 // opts and stays unattributed.
 function setHeaders(xhr, apiKey, endpoint, opts) {
     xhr.setRequestHeader("Content-Type", "application/json");
     if (apiKey && apiKey.length > 0) {
         xhr.setRequestHeader("Authorization", "Bearer " + apiKey);
     }
-    Utils.applyOpenRouterAttribution(xhr, opts, endpoint);
+    Utils.applyAppAttribution(xhr, opts, endpoint);
 }
 
 function hostOf(endpoint) {

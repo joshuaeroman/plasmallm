@@ -68,7 +68,8 @@ function execute(args, context) {
         searxngApiKey: context.getSecret("searxngApiKey"),
         ollamaSearchApiKey: context.getSecret("ollamaSearchApiKey"),
         exaApiKey: context.getSecret("exaApiKey"),
-        exaSearchType: context.config.exaSearchType
+        exaSearchType: context.config.exaSearchType,
+        attribution: context.config.openrouterAttribution
     };
 
     if (context.addDisplayMessage) {

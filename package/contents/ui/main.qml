@@ -533,6 +533,7 @@ PlasmoidItem {
                 config: effectiveConfig,
                 text: content,
                 apiKey: apiKey,
+                attribution: Plasmoid.configuration.openrouterAttribution,
                 onReady: readyCb,
                 isCancelled: function() {
                     return myGen !== root._ttsGen;
@@ -601,7 +602,8 @@ PlasmoidItem {
                 geminiLocation: Plasmoid.configuration.geminiLocation,
                 geminiVertexAuthType: Plasmoid.configuration.geminiVertexAuthType,
                 usesResponsesAPI: Plasmoid.configuration.usesResponsesAPI,
-                providerName: Plasmoid.configuration.providerName
+                providerName: Plasmoid.configuration.providerName,
+                attribution: Plasmoid.configuration.openrouterAttribution === true
             };
         }
 
@@ -651,7 +653,8 @@ PlasmoidItem {
                 geminiLocation: targetProf.geminiLocation,
                 geminiVertexAuthType: targetProf.geminiVertexAuthType,
                 usesResponsesAPI: targetProf.usesResponsesAPI,
-                providerName: targetProf.providerName
+                providerName: targetProf.providerName,
+                attribution: Profiles.resolveAttribution(targetProf, Plasmoid.configuration.openrouterAttribution)
             });
         }
 
@@ -849,7 +852,7 @@ PlasmoidItem {
                 geminiVertexAuthType: compConfig.geminiVertexAuthType,
                 usesResponsesAPI: compConfig.usesResponsesAPI,
                 providerName: compConfig.providerName,
-                attribution: Plasmoid.configuration.openrouterAttribution,
+                attribution: compConfig.attribution,
                 transcript: transcript,
                 previousSummary: prevSummary,
                 instructions: Plasmoid.configuration.compactionInstructions
@@ -958,7 +961,7 @@ PlasmoidItem {
                     geminiVertexAuthType: conn.geminiVertexAuthType,
                     usesResponsesAPI: conn.usesResponsesAPI,
                     providerName: conn.providerName,
-                    attribution: Plasmoid.configuration.openrouterAttribution,
+                    attribution: conn.attribution,
                     onChunk: function(chunk) {},
                     onThinkingChunk: function(chunk) {},
                     onComplete: function(fullText, error) {
@@ -4075,7 +4078,7 @@ PlasmoidItem {
                 command: call.args.command,
                 justification: call.args.justification || "",
                 threshold: Number(Plasmoid.configuration.commandValidatorThreshold),
-                attribution: Plasmoid.configuration.openrouterAttribution,
+                attribution: conn.attribution,
                 transport: {
                     chat: function(messages, cb) {
                         root.sendValidationChat(conn, messages, seq, cb);
@@ -4104,7 +4107,7 @@ PlasmoidItem {
                 geminiVertexAuthType: conn.geminiVertexAuthType,
                 usesResponsesAPI: conn.usesResponsesAPI,
                 providerName: conn.providerName,
-                attribution: Plasmoid.configuration.openrouterAttribution,
+                attribution: conn.attribution,
                 onChunk: function() {},
                 onThinkingChunk: function() {},
                 onComplete: function(fullText, error) {
@@ -5038,6 +5041,10 @@ fi
         // Migration: v3 -> v4 (complete profile fields so apply never leaves sticky params)
         if (Plasmoid.configuration.profilesSchemaVersion === 3) {
             var profilesV4 = Profiles.loadProfiles(Plasmoid.configuration);
+            // Seed legacy global attribution before backfilling defaults so v2/v3
+            // users who opted out do not get reset to true before v6 -> v7 runs.
+            Profiles.seedMissingField(profilesV4, "openrouterAttribution",
+                Plasmoid.configuration.openrouterAttribution === true);
             Profiles.backfillProfiles(profilesV4);
             Profiles.saveProfiles(Plasmoid.configuration, profilesV4);
             Plasmoid.configuration.profilesSchemaVersion = 4;
@@ -5094,6 +5101,17 @@ fi
                 Profiles.saveProfiles(Plasmoid.configuration, profilesV6);
             }
             Plasmoid.configuration.profilesSchemaVersion = 6;
+        }
+
+        // Migration: v6 -> v7 (per-profile app attribution).
+        // Seed each existing profile from the current global preference so
+        // existing opt-outs are preserved across every profile.
+        if (Plasmoid.configuration.profilesSchemaVersion === 6) {
+            var profilesV7 = Profiles.loadProfiles(Plasmoid.configuration);
+            Profiles.seedMissingField(profilesV7, "openrouterAttribution",
+                Plasmoid.configuration.openrouterAttribution === true);
+            Profiles.saveProfiles(Plasmoid.configuration, profilesV7);
+            Plasmoid.configuration.profilesSchemaVersion = 7;
         }
 
         // Seed sysInfo from previous run if available

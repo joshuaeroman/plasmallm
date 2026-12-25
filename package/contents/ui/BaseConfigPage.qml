@@ -17,6 +17,10 @@ SimpleKCM {
 
     property bool _switchingProfile: false
     property bool _initialized: false
+    // Snapshot of the pre-v7 global attribution setting so switching or editing
+    // profiles in Settings before main.qml runs v6 -> v7 never leaks one
+    // profile's edit onto unmigrated sibling profiles.
+    property var _preMigrationAttribution: undefined
 
     // Config transaction: multi-field writes set _configTxnDepth > 0 so
     // onCfg_* handlers skip side effects (wallet/models/capture). endConfigTxn
@@ -30,6 +34,8 @@ SimpleKCM {
         // and any initial bindings have settled.
         Qt.callLater(() => {
             Profiles.ensureDefault(basePage, i18n("Default"));
+            if (cfg_profilesSchemaVersion < 7)
+                _preMigrationAttribution = (cfg_openrouterAttribution === true);
             _initialized = true;
             // Re-sync model/provider combos after init so opening settings does
             // not leave ComboBox stuck on index 0 after model assignment.
@@ -40,27 +46,36 @@ SimpleKCM {
         });
     }
 
+    function seedPreMigrationAttribution(profiles) {
+        if (cfg_profilesSchemaVersion < 7 && typeof _preMigrationAttribution === "boolean")
+            Profiles.seedMissingField(profiles, "openrouterAttribution", _preMigrationAttribution);
+    }
+
+    function captureNow() {
+        captureDebounce.stop();
+        if (!_initialized || _switchingProfile || inConfigTxn) return;
+        var profiles = Profiles.loadProfilesRaw(cfg_profiles);
+        seedPreMigrationAttribution(profiles);
+        var active = Profiles.getActive(profiles, cfg_activeProfileId);
+        if (!active) return;
+        var updated = Profiles.captureFromKCM(active, basePage);
+        for (var i = 0; i < profiles.length; i++) {
+            if (profiles[i].id === updated.id) {
+                profiles[i] = updated;
+                break;
+            }
+        }
+        var newBlob = JSON.stringify(profiles);
+        if (cfg_profiles !== newBlob) {
+            cfg_profiles = newBlob;
+        }
+    }
+
     Timer {
         id: captureDebounce
         interval: 250
         repeat: false
-        onTriggered: {
-            if (!_initialized || _switchingProfile || inConfigTxn) return;
-            var profiles = Profiles.loadProfilesRaw(cfg_profiles);
-            var active = Profiles.getActive(profiles, cfg_activeProfileId);
-            if (!active) return;
-            var updated = Profiles.captureFromKCM(active, basePage);
-            for (var i = 0; i < profiles.length; i++) {
-                if (profiles[i].id === updated.id) {
-                    profiles[i] = updated;
-                    break;
-                }
-            }
-            var newBlob = JSON.stringify(profiles);
-            if (cfg_profiles !== newBlob) {
-                cfg_profiles = newBlob;
-            }
-        }
+        onTriggered: captureNow()
     }
 
     // Debounced fallback when cfg changes arrive outside an explicit entry

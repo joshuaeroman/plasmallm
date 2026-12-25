@@ -15,7 +15,6 @@ import "api.js" as Api
 import "wallet.js" as Wallet
 import "walletCore.js" as WalletCore
 import "profiles.js" as Profiles
-import "utils.js" as Utils
 
 BaseConfigPage {
     id: configPage
@@ -472,15 +471,6 @@ BaseConfigPage {
         return host === "api.exa.ai" || host === "exa.ai" || (host.length > 7 && host.slice(-7) === ".exa.ai");
     }
 
-    // Provider/endpoint pointed at OpenRouter for an adapter that actually
-    // sends attribution (openai chat/responses, decisions postJson). The
-    // gemini/anthropic/exa adapters never attribute, so the checkbox stays
-    // hidden there even if an endpoint matches.
-    readonly property bool isOpenRouterSelected: (cfg_apiType === "openai" || cfg_apiType === "decisions") &&
-        Utils.isOpenRouterProvider(cfg_providerName, cfg_apiEndpoint)
-    readonly property bool isTrustedRouterSelected: cfg_apiType === "openai" &&
-        Utils.isTrustedRouterEndpoint(cfg_apiEndpoint)
-
     // Out-of-band cfg changes (KCM reload, other pages): coalesce into one reconcile.
     // Intentional multi-field paths use begin/endConfigTxn and skip these.
     onCfg_apiTypeChanged: { if (!inConfigTxn && _initialized) scheduleFallbackReconcile(); }
@@ -488,6 +478,12 @@ BaseConfigPage {
     onCfg_geminiAuthMethodChanged: { if (!inConfigTxn && _initialized) scheduleFallbackReconcile(); }
     onCfg_geminiVertexAuthTypeChanged: { if (!inConfigTxn && _initialized) scheduleFallbackReconcile(); }
     onCfg_providerNameChanged: { if (!inConfigTxn && _initialized) scheduleFallbackReconcile(); }
+    onCfg_openrouterAttributionChanged: {
+        if (appAttributionCheckBox && appAttributionCheckBox.checked !== cfg_openrouterAttribution)
+            appAttributionCheckBox.checked = cfg_openrouterAttribution;
+        if (!inConfigTxn && !_switchingProfile && _initialized)
+            rootItem.triggerCapture();
+    }
 
     // Single post-txn pipeline: UI sync → wallet → models → capture.
     function reconcileConfig(opts, gen) {
@@ -573,7 +569,7 @@ BaseConfigPage {
                 reasoningEffortCombo.currentIndex = Math.max(0, efforts.indexOf(cfg_reasoningEffort));
             }
             if (usesResponsesAPICheckBox) usesResponsesAPICheckBox.checked = cfg_usesResponsesAPI;
-            if (openrouterAttributionCheckBox) openrouterAttributionCheckBox.checked = cfg_openrouterAttribution;
+            if (appAttributionCheckBox) appAttributionCheckBox.checked = cfg_openrouterAttribution;
             if (reasoningModelOptionsCheckBox) reasoningModelOptionsCheckBox.checked = cfg_reasoningModelOptions;
             if (showThoughtsCheckBox) showThoughtsCheckBox.checked = cfg_showThoughts;
             if (apiEndpointField) apiEndpointField.text = cfg_apiEndpoint;
@@ -781,6 +777,7 @@ BaseConfigPage {
         var name = i18n("New Profile");
         var p = Profiles.createProfile(name, configPage);
         var list = Profiles.loadProfilesRaw(cfg_profiles);
+        seedPreMigrationAttribution(list);
         list.push(p);
         cfg_profiles = JSON.stringify(list);
         profilesList = list;
@@ -789,6 +786,7 @@ BaseConfigPage {
 
     function duplicateActiveProfile() {
         var profiles = Profiles.loadProfilesRaw(cfg_profiles);
+        seedPreMigrationAttribution(profiles);
         var active = Profiles.getActive(profiles, cfg_activeProfileId);
         if (!active) return;
 
@@ -1403,18 +1401,16 @@ BaseConfigPage {
         }
 
         QQC2.CheckBox {
-            id: openrouterAttributionCheckBox
-            text: isTrustedRouterSelected ? i18n("Enable TrustedRouter attribution") : i18n("Enable OpenRouter attribution")
-            visible: isOpenRouterSelected || isTrustedRouterSelected
+            id: appAttributionCheckBox
+            text: i18n("Attribute requests to PlasmaLLM for supported providers")
             checked: cfg_openrouterAttribution
-            onCheckedChanged: {
+            onToggled: {
                 if (!_initialized) return;
                 cfg_openrouterAttribution = checked;
+                rootItem.captureNow();
             }
 
-            QQC2.ToolTip.text: isTrustedRouterSelected
-                ? i18n("Requests to TrustedRouter include the app name and URL. Uncheck to stop sending these headers.")
-                : i18n("OpenRouter usage is credited to PlasmaLLM in its public app rankings while requests include only the app name and URL. Uncheck to stop sending these headers.")
+            QQC2.ToolTip.text: i18n("Applies to this profile (web search, STT, and TTS follow the active profile). Sends only the PlasmaLLM app name and URL to supported providers (OpenRouter, TrustedRouter, Poe, AITunnel, Cerebras, Cohere, Exa). Uncheck to stop sending these headers.")
             QQC2.ToolTip.delay: 500
             QQC2.ToolTip.visible: hovered
         }
@@ -1423,8 +1419,7 @@ BaseConfigPage {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             Layout.maximumWidth: Kirigami.Units.gridUnit * 24
-            text: i18n("OpenRouter attribution lets OpenRouter see that you used PlasmaLLM to access their API. Nothing about your conversations is shared.")
-            visible: isOpenRouterSelected
+            text: i18n("Lets supported providers (OpenRouter, TrustedRouter, Poe, AITunnel, Cerebras, Cohere, Exa) see that requests came from PlasmaLLM. Applies to this profile; web search, STT, and TTS follow the active profile. Nothing about your conversations is shared.")
             wrapMode: Text.WordWrap
             opacity: 0.7
             font: Kirigami.Theme.smallFont

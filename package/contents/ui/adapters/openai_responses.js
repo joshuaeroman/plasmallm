@@ -65,9 +65,9 @@ function setHeaders(xhr, apiKey, endpoint, opts) {
         if (aff)
             xhr.setRequestHeader(aff, opts.sessionId);
     }
-    // OpenRouter app attribution (single helper in utils.js; see there for
-    // the explicit-true opt-out rule).
-    Utils.applyOpenRouterAttribution(xhr, opts, endpoint);
+    // App attribution (single helper in utils.js; see there for the
+    // explicit-true opt-out rule).
+    Utils.applyAppAttribution(xhr, opts, endpoint);
     // Generic extra-headers path: callers (e.g. the OpenCode gateway) add
     // request headers via opts.extraHeaders = { "Name": value }.
     if (opts && opts.extraHeaders) {

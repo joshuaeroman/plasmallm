@@ -10,6 +10,7 @@
  *   providerName: string,
  *   modelName: string,
  *   usesResponsesAPI: bool,
+ *   openrouterAttribution: bool,
  *   temperature: int,
  *   maxTokens: int,
  *   reasoningEffort: string,
@@ -57,6 +58,7 @@ function systemPromptTemplateDefault() {
 
 const PROFILE_FIELDS = [
     "apiType", "apiEndpoint", "providerName", "modelName", "usesResponsesAPI",
+    "openrouterAttribution",
     "temperature", "maxTokens", "reasoningEffort", "reasoningModelOptions",
     "thinkingBudget", "showThoughts",
     "geminiApiVariant", "geminiAuthMethod", "geminiVertexAuthType", "geminiProjectId",
@@ -95,6 +97,7 @@ const PROFILE_DEFAULTS = {
     providerName: "",
     modelName: "",
     usesResponsesAPI: false,
+    openrouterAttribution: true,
     temperature: 70,
     maxTokens: 2048,
     reasoningEffort: "off",
@@ -294,6 +297,13 @@ function duplicateProfile(profile, newName) {
 function applyToConfig(profile, config) {
     if (!profile) return;
     PROFILE_FIELDS.forEach(f => {
+        if (f === "openrouterAttribution") {
+            var fallback = typeof config[f] === "boolean"
+                ? config[f]
+                : PROFILE_DEFAULTS.openrouterAttribution;
+            config[f] = resolveAttribution(profile, fallback);
+            return;
+        }
         var v = fieldValue(profile, f);
         if (v !== undefined)
             config[f] = v;
@@ -303,6 +313,15 @@ function applyToConfig(profile, config) {
 function applyToKCM(profile, page) {
     if (!profile) return;
     PROFILE_FIELDS.forEach(f => {
+        if (f === "openrouterAttribution") {
+            var fallback = typeof page._preMigrationAttribution === "boolean"
+                ? page._preMigrationAttribution
+                : (typeof page["cfg_" + f] === "boolean"
+                    ? page["cfg_" + f]
+                    : PROFILE_DEFAULTS.openrouterAttribution);
+            page["cfg_" + f] = resolveAttribution(profile, fallback);
+            return;
+        }
         var v = fieldValue(profile, f);
         if (v !== undefined)
             page["cfg_" + f] = v;
@@ -355,6 +374,27 @@ function renameProfile(profiles, id, newName) {
 
 function deleteProfile(profiles, id) {
     return profiles.filter(p => p.id !== id);
+}
+
+/** Seed a single missing field across all profiles (used by schema migrations). */
+function seedMissingField(profiles, field, value) {
+    if (!profiles || !Array.isArray(profiles)) return profiles || [];
+    profiles.forEach(p => {
+        if (p && p[field] === undefined)
+            p[field] = value;
+    });
+    return profiles;
+}
+
+/**
+ * Strict boolean attribution resolver for a profile with a fallback value.
+ * Missing (undefined) keys fall back to `fallback === true`; any defined
+ * non-boolean value (e.g. "false", "true", 1, {}, null) fails closed to false.
+ */
+function resolveAttribution(profile, fallback) {
+    if (profile && profile.openrouterAttribution !== undefined)
+        return profile.openrouterAttribution === true;
+    return fallback === true;
 }
 
 /** Backfill missing PROFILE_FIELDS on every profile with defaults. */

@@ -3,6 +3,8 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+.import "../utils.js" as Utils
+
 function performWebSearch(options, query, maxResults, callback) {
     if (!options.exaApiKey || options.exaApiKey.trim() === "") {
         callback("Exa API key is not configured", null);
@@ -20,11 +22,13 @@ function performWebSearch(options, query, maxResults, callback) {
         timeoutMs = 60000;
     }
 
+    var searchUrl = "https://api.exa.ai/search";
     var xhr = new XMLHttpRequest();
-    xhr.open("POST", "https://api.exa.ai/search");
+    xhr.open("POST", searchUrl);
     xhr.timeout = timeoutMs;
     xhr.setRequestHeader("Content-Type", "application/json");
     xhr.setRequestHeader("x-api-key", options.exaApiKey.trim());
+    Utils.applyAppAttribution(xhr, { attribution: options.attribution }, searchUrl);
 
     xhr.ontimeout = function() {
         callback("Exa web search timed out", null);

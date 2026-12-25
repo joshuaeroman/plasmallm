@@ -251,9 +251,9 @@ function postJson(url, apiKey, payload, callbackOrOpts, callback) {
         xhr.open("POST", url);
         xhr.setRequestHeader("Content-Type", "application/json");
         xhr.setRequestHeader("Authorization", "Bearer " + (apiKey || ""));
-        // OpenRouter app attribution (see applyOpenRouterAttribution in
-        // utils.js for the explicit-true opt-out rule).
-        Utils.applyOpenRouterAttribution(xhr, opts, url);
+        // App attribution (see applyAppAttribution in utils.js for the
+        // explicit-true opt-out rule).
+        Utils.applyAppAttribution(xhr, opts, url);
         xhr.timeout = 20000;
         xhr.ontimeout = function() {
             callback("validator request timed out", null);
