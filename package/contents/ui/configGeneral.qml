@@ -1334,7 +1334,7 @@ BaseConfigPage {
                 rootItem.triggerCapture();
             }
 
-            QQC2.ToolTip.text: i18n("Some gateways (for example Hermes Agent) read reasoning from model_options instead of the top-level reasoning_effort field. Enable only for endpoints that expect it; other APIs may reject the unknown field.")
+            QQC2.ToolTip.text: i18n("Send reasoning_effort inside model_options instead of at the top level. Only enable for gateways that require it.")
             QQC2.ToolTip.delay: 500
             QQC2.ToolTip.visible: hovered
         }
@@ -1398,14 +1398,14 @@ BaseConfigPage {
                 rootItem.triggerCapture();
             }
 
-            QQC2.ToolTip.text: i18n("Required to surface reasoning content on OpenAI / Poe / OpenRouter / Azure (POSTs to /v1/responses instead of /v1/chat/completions). Auto-set when picking a preset.")
+            QQC2.ToolTip.text: i18n("Use /v1/responses instead of /v1/chat/completions. Auto-set for presets that use it.")
             QQC2.ToolTip.delay: 500
             QQC2.ToolTip.visible: hovered
         }
 
         QQC2.CheckBox {
             id: appAttributionCheckBox
-            text: i18n("Attribute requests to PlasmaLLM for supported providers")
+            text: i18n("Attribute requests to PlasmaLLM")
             checked: rootItem.effectiveActiveAttribution()
             onToggled: {
                 if (!_initialized) return;
@@ -1414,7 +1414,7 @@ BaseConfigPage {
                 rootItem.captureNow();
             }
 
-            QQC2.ToolTip.text: i18n("Applies to this profile (web search, STT, and TTS follow the active profile). Sends only the PlasmaLLM app name and URL to supported providers (OpenRouter, TrustedRouter, RouterPlus, Poe, AITunnel, Cerebras, Cohere, Exa). Uncheck to stop sending these headers.")
+            QQC2.ToolTip.text: i18n("Sends only the PlasmaLLM app name and URL to supported providers. No conversation data is shared.")
             QQC2.ToolTip.delay: 500
             QQC2.ToolTip.visible: hovered
         }
@@ -1423,7 +1423,7 @@ BaseConfigPage {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             Layout.maximumWidth: Kirigami.Units.gridUnit * 24
-            text: i18n("Lets supported providers (OpenRouter, TrustedRouter, RouterPlus, Poe, AITunnel, Cerebras, Cohere, Exa) see that requests came from PlasmaLLM. Applies to this profile; web search, STT, and TTS follow the active profile. Nothing about your conversations is shared.")
+            text: i18n("Sends only the app name and URL to supported providers. Nothing about your conversations is shared.")
             wrapMode: Text.WordWrap
             opacity: 0.7
             font: Kirigami.Theme.smallFont

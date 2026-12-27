@@ -53,7 +53,6 @@ Only wire the items below if the provider's official documentation confirms supp
 - **App attribution headers** (`HTTP-Referer`, `X-Title`, or a provider-specific integration header):
   - Only add attribution if the provider officially documents content-free app identification headers.
   - Register an entry in `ATTRIBUTION_PROVIDERS` in `package/contents/ui/utils.js`. Match the exact API host via `ctx.host` (avoid bare substring checks; reject bare/unrelated subdomains and trailing domains). Send only app identity (`APP_ATTRIBUTION_URL`, `APP_ATTRIBUTION_TITLE`, or `APP_ATTRIBUTION_SLUG`), never message content. `attributionHeadersFor()` / `applyAppAttribution()` enforce strict `opts.attribution === true` opt-in gating automatically.
-  - Add the provider name to the supported-providers list in `package/contents/config/main.xml` (`appAttribution` label) and `package/contents/ui/configGeneral.qml` (checkbox tooltip and helper label).
   - Add host-boundary tests and update the provider count in `tests/utils.mjs`, and add the provider to `PROVIDER_CASES` (plus any non-OpenAI transports) in `tests/app_attribution.mjs`.
 
 - **Session-affinity headers** (prompt-cache routing or required per-conversation IDs):
