@@ -1414,7 +1414,7 @@ BaseConfigPage {
                 rootItem.captureNow();
             }
 
-            QQC2.ToolTip.text: i18n("Applies to this profile (web search, STT, and TTS follow the active profile). Sends only the PlasmaLLM app name and URL to supported providers (OpenRouter, TrustedRouter, Poe, AITunnel, Cerebras, Cohere, Exa). Uncheck to stop sending these headers.")
+            QQC2.ToolTip.text: i18n("Applies to this profile (web search, STT, and TTS follow the active profile). Sends only the PlasmaLLM app name and URL to supported providers (OpenRouter, TrustedRouter, RouterPlus, Poe, AITunnel, Cerebras, Cohere, Exa). Uncheck to stop sending these headers.")
             QQC2.ToolTip.delay: 500
             QQC2.ToolTip.visible: hovered
         }
@@ -1423,7 +1423,7 @@ BaseConfigPage {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             Layout.maximumWidth: Kirigami.Units.gridUnit * 24
-            text: i18n("Lets supported providers (OpenRouter, TrustedRouter, Poe, AITunnel, Cerebras, Cohere, Exa) see that requests came from PlasmaLLM. Applies to this profile; web search, STT, and TTS follow the active profile. Nothing about your conversations is shared.")
+            text: i18n("Lets supported providers (OpenRouter, TrustedRouter, RouterPlus, Poe, AITunnel, Cerebras, Cohere, Exa) see that requests came from PlasmaLLM. Applies to this profile; web search, STT, and TTS follow the active profile. Nothing about your conversations is shared.")
             wrapMode: Text.WordWrap
             opacity: 0.7
             font: Kirigami.Theme.smallFont

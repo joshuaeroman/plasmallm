@@ -160,6 +160,20 @@ ok(!("CommandCode-Session-Id" in req.headers), "commandcode without sessionId om
 send({ endpoint: "https://api.openai.com/v1", sessionId: "sess-other" });
 req = requests.shift();
 ok(!("CommandCode-Session-Id" in req.headers), "non-commandcode endpoint omits CommandCode-Session-Id");
+ok(!("x-session-id" in req.headers), "non-routerplus endpoint omits x-session-id");
+
+// RouterPlus uses x-session-id for prompt-cache routing.
+send({ endpoint: "https://api.routerplus.com/v1", sessionId: "sess-rp-1" });
+req = requests.shift();
+eq(req.headers["x-session-id"], "sess-rp-1", "routerplus endpoint sends x-session-id");
+
+send({ endpoint: "https://proxy.example/v1", providerName: "RouterPlus", sessionId: "sess-rp-2" });
+req = requests.shift();
+eq(req.headers["x-session-id"], "sess-rp-2", "routerplus provider name sends x-session-id");
+
+send({ endpoint: "https://api.routerplus.com/v1" });
+req = requests.shift();
+ok(!("x-session-id" in req.headers), "routerplus without sessionId omits x-session-id");
 
 if (failed) {
     console.error(failed + " failure(s)");

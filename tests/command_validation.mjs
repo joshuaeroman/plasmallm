@@ -51,6 +51,9 @@ eq(V.backendFor({ endpoint: "https://openrouter.ai/api/v1", modelName: "openai/g
 eq(V.backendFor({ endpoint: "https://api.typesafe.ai/v1", modelName: "jev-latest", backend: "chat" }), "chat", "override chat");
 eq(V.backendFor({ apiType: "decisions", endpoint: "https://openrouter.ai/api/v1", modelName: "~typesafe/jev-latest" }), "decisions", "decisions adapter");
 eq(V.backendFor({ apiType: "decisions", endpoint: "https://proxy.example/v1", modelName: "custom" }), "decisions", "decisions adapter custom endpoint");
+eq(V.backendFor({ endpoint: "https://api.routerplus.com/v1", modelName: "typesafe/jev-1.13" }), "decisions", "routerplus jev");
+eq(V.backendFor({ endpoint: "https://api.routerplus.com/v1", modelName: "claude-sonnet-5-5" }), "chat", "routerplus chat model");
+eq(V.backendFor({ apiType: "decisions", endpoint: "https://api.routerplus.com/v1", modelName: "routerplus/decider-2b" }), "decisions", "routerplus decisions adapter");
 
 // --- http error message extraction ------------------------------------------
 eq(V.httpErrorMessage({ error: { message: "Model not found" } }, 404), "Model not found", "openrouter error shape");
@@ -64,11 +67,15 @@ eq(V.httpErrorMessage({}, 401), "HTTP 401", "empty body fallback");
 eq(V.decisionsUrl("https://api.typesafe.ai/v1"), "https://api.typesafe.ai/v1/systemone", "typesafe url");
 eq(V.decisionsUrl("https://api.typesafe.ai/v1/"), "https://api.typesafe.ai/v1/systemone", "typesafe url trailing slash");
 eq(V.decisionsUrl("https://openrouter.ai/api/v1"), "https://openrouter.ai/api/alpha/decisions", "openrouter decisions url");
+eq(V.decisionsUrl("https://api.routerplus.com/v1"), "https://api.routerplus.com/v1/decisions", "routerplus decisions url");
+eq(V.decisionsUrl("https://api.routerplus.com/v1/"), "https://api.routerplus.com/v1/decisions", "routerplus decisions url trailing slash");
+eq(V.decisionsUrl("https://api.routerplus.com"), "https://api.routerplus.com/v1/decisions", "routerplus decisions url without /v1");
 
 eq(V.decisionsModel({ endpoint: "https://api.typesafe.ai/v1", modelName: "~typesafe/jev-latest" }), "jev-latest", "strip prefix typesafe");
 eq(V.decisionsModel({ endpoint: "https://api.typesafe.ai/v1", modelName: "typesafe/jev-1.13" }), "jev-1.13", "strip typesafe slash");
 eq(V.decisionsModel({ endpoint: "https://api.typesafe.ai/v1", modelName: "jev-latest" }), "jev-latest", "plain jev");
 eq(V.decisionsModel({ endpoint: "https://openrouter.ai/api/v1", modelName: "~typesafe/jev-latest" }), "~typesafe/jev-latest", "openrouter keeps prefix");
+eq(V.decisionsModel({ endpoint: "https://api.routerplus.com/v1", modelName: "typesafe/jev-1.13" }), "typesafe/jev-1.13", "routerplus keeps prefix");
 
 // --- decisions request shape ------------------------------------------------
 {

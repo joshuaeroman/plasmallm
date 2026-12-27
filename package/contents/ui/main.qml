@@ -4068,6 +4068,7 @@ PlasmoidItem {
                 return;
             }
             var profile = {
+                apiType: conn.apiType,
                 endpoint: conn.endpoint,
                 modelName: conn.model,
                 apiKey: conn.apiKey || "",

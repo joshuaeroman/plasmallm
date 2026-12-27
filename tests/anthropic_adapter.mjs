@@ -102,6 +102,32 @@ Anthropic.fetchModels("https://api.anthropic.com", "test-key", {}, () => {});
 req = requests.shift();
 eq(req.url, "https://api.anthropic.com/v1/models", "native anthropic models url");
 
+// RouterPlus preset, /v1/messages + /v1/models URLs, x-session-id, and attribution.
+ok(Anthropic.presets.some(p => p.name === "RouterPlus" && p.url === "https://api.routerplus.com"),
+    "routerplus preset registered on anthropic adapter");
+
+req = send({ endpoint: "https://api.routerplus.com", sessionId: "sess-rp-1", attribution: true });
+eq(req.url, "https://api.routerplus.com/v1/messages", "routerplus anthropic messages url");
+eq(req.headers["x-api-key"], "test-key", "routerplus anthropic sends x-api-key");
+eq(req.headers["anthropic-version"], "2023-06-01", "routerplus anthropic sends anthropic-version");
+eq(req.headers["x-session-id"], "sess-rp-1", "routerplus anthropic sends x-session-id");
+eq(req.headers["HTTP-Referer"], "https://github.com/joshuaeroman/plasmallm", "routerplus anthropic sends HTTP-Referer");
+eq(req.headers["X-Title"], "PlasmaLLM", "routerplus anthropic sends X-Title");
+
+req = send({ endpoint: "https://api.routerplus.com", sessionId: "sess-rp-2", attribution: false });
+ok(!("HTTP-Referer" in req.headers), "routerplus anthropic opt-out omits HTTP-Referer");
+ok(!("X-Title" in req.headers), "routerplus anthropic opt-out omits X-Title");
+
+req = send({ endpoint: "https://proxy.example", providerName: "RouterPlus", sessionId: "sess-rp-3" });
+eq(req.headers["x-session-id"], "sess-rp-3", "routerplus provider name sends x-session-id");
+
+Anthropic.fetchModels("https://api.routerplus.com", "test-key", { attribution: true }, () => {});
+req = requests.shift();
+eq(req.url, "https://api.routerplus.com/v1/models", "routerplus anthropic models url");
+eq(req.headers["anthropic-version"], "2023-06-01", "routerplus anthropic models sends anthropic-version");
+eq(req.headers["HTTP-Referer"], "https://github.com/joshuaeroman/plasmallm", "routerplus anthropic models sends HTTP-Referer");
+eq(req.headers["X-Title"], "PlasmaLLM", "routerplus anthropic models sends X-Title");
+
 if (failed) {
     console.error(failed + " failure(s)");
     process.exit(1);

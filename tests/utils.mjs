@@ -118,8 +118,22 @@ ok(U.isCommandCodeProvider("command-code", ""), "commandcode provider name with 
 ok(U.isCommandCodeProvider("", "https://api.commandcode.ai/provider/v1"), "commandcode provider by endpoint");
 ok(!U.isCommandCodeProvider("OpenAI", "https://api.openai.com/v1"), "non-commandcode provider");
 
+// RouterPlus host/provider matching.
+ok(U.isRouterPlusHost("api.routerplus.com"), "routerplus api host");
+ok(U.isRouterPlusHost("API.ROUTERPLUS.COM"), "routerplus case-insensitive host");
+ok(!U.isRouterPlusHost("routerplus.com"), "routerplus rejects bare domain");
+ok(!U.isRouterPlusHost("app.routerplus.com"), "routerplus rejects app subdomain");
+ok(!U.isRouterPlusHost("api.routerplus.com.evil.com"), "routerplus rejects trailing domain");
+ok(U.isRouterPlusEndpoint("https://api.routerplus.com/v1"), "routerplus openai endpoint");
+ok(U.isRouterPlusEndpoint("https://api.routerplus.com"), "routerplus anthropic endpoint");
+ok(!U.isRouterPlusEndpoint("https://api.openai.com/v1"), "non-routerplus endpoint");
+ok(U.isRouterPlusProvider("RouterPlus", "https://proxy.example/v1"), "routerplus provider name");
+ok(U.isRouterPlusProvider("router-plus", ""), "routerplus provider name with hyphen");
+ok(U.isRouterPlusProvider("", "https://api.routerplus.com/v1"), "routerplus provider by endpoint");
+ok(!U.isRouterPlusProvider("OpenAI", "https://api.openai.com/v1"), "non-routerplus provider");
+
 // Attribution registry shape, strict host boundaries, and host-over-providerName precedence.
-ok(Array.isArray(U.ATTRIBUTION_PROVIDERS) && U.ATTRIBUTION_PROVIDERS.length === 7, "7 attribution providers registered");
+ok(Array.isArray(U.ATTRIBUTION_PROVIDERS) && U.ATTRIBUTION_PROVIDERS.length === 8, "8 attribution providers registered");
 ok(U.ATTRIBUTION_PROVIDERS.every(p => typeof p.attribution === "function"), "every provider has attribution callback");
 
 const headersFor = (url, name = "") => U.attributionHeadersFor({ attribution: true, providerName: name }, url);
@@ -129,6 +143,14 @@ ok(headersFor("https://API.TRUSTEDROUTER.COM/v1")["X-Title"] === "PlasmaLLM", "t
 ok(headersFor("https://trustedrouter.com/v1") === null, "trustedrouter rejects bare domain");
 ok(headersFor("https://api.trustedrouter.com.evil.com/v1") === null, "trustedrouter rejects trailing domain");
 ok(headersFor("https://notapi.trustedrouter.com/v1") === null, "trustedrouter rejects arbitrary subdomain");
+
+ok(headersFor("https://api.routerplus.com/v1")["X-Title"] === "PlasmaLLM", "routerplus exact host");
+ok(headersFor("https://api.routerplus.com")["HTTP-Referer"] === "https://github.com/joshuaeroman/plasmallm", "routerplus root host referer");
+ok(headersFor("https://API.ROUTERPLUS.COM/v1")["X-Title"] === "PlasmaLLM", "routerplus case-insensitive");
+ok(headersFor("https://routerplus.com/v1") === null, "routerplus rejects bare domain");
+ok(headersFor("https://app.routerplus.com/v1") === null, "routerplus rejects app subdomain");
+ok(headersFor("https://api.routerplus.com.evil.com/v1") === null, "routerplus rejects trailing domain");
+ok(headersFor("https://notapi.routerplus.com/v1") === null, "routerplus rejects arbitrary subdomain");
 
 ok(headersFor("https://api.poe.com/v1")["X-Title"] === "PlasmaLLM", "poe exact host");
 ok(headersFor("https://API.POE.COM/v1")["X-Title"] === "PlasmaLLM", "poe case-insensitive");
@@ -155,6 +177,7 @@ ok(headersFor("https://notexa.ai/v1") === null, "exa requires dot boundary");
 ok(headersFor("https://exa.ai.evil.com/v1") === null, "exa rejects trailing domain");
 
 ok(headersFor("https://api.trustedrouter.com/v1", "OpenRouter")["X-Title"] === "PlasmaLLM" && !("X-OpenRouter-Title" in headersFor("https://api.trustedrouter.com/v1", "OpenRouter")), "host wins over conflicting providerName (trustedrouter)");
+ok(headersFor("https://api.routerplus.com/v1", "OpenRouter")["X-Title"] === "PlasmaLLM" && !("X-OpenRouter-Title" in headersFor("https://api.routerplus.com/v1", "OpenRouter")), "host wins over conflicting providerName (routerplus)");
 ok(headersFor("https://api.poe.com/v1", "OpenRouter")["X-Title"] === "PlasmaLLM" && !("X-OpenRouter-Title" in headersFor("https://api.poe.com/v1", "OpenRouter")), "host wins over conflicting providerName (poe)");
 ok(headersFor("https://gw.example/v1", "OpenRouter")["X-OpenRouter-Title"] === "PlasmaLLM", "providerName fallback for custom proxy");
 ok(headersFor("https://api.groq.com/openai/v1", "Groq") === null, "unattributed provider returns null");
