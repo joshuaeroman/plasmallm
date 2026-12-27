@@ -4,10 +4,11 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 // Unit tests for app-attribution headers across all registered providers
-// (OpenRouter, TrustedRouter, Poe, AITunnel, Cerebras, Cohere, Exa) and
-// transports (openai_chat.js, openai_responses.js, exa.js, search_adapters/exa.js,
-// tools/WebSearch.js, commandValidator.js, sttAdapters/openai_transcriptions.js)
-// plus per-profile storage in profiles.js (TTS attribution is covered in tests/tts.mjs).
+// (OpenRouter, TrustedRouter, RouterPlus, Poe, AITunnel, Cerebras, Cohere, Exa)
+// and transports (openai_chat.js, openai_responses.js, anthropic.js, exa.js,
+// search_adapters/exa.js, tools/WebSearch.js, commandValidator.js,
+// sttAdapters/openai_transcriptions.js) plus per-profile storage in profiles.js
+// (TTS attribution is covered in tests/tts.mjs).
 // Strips `.import` lines and injects a stubbed XMLHttpRequest so request headers
 // can be inspected.
 import fs from "fs";
@@ -188,7 +189,7 @@ function makeXhr() {
     eq(xhrProxy.requestHeaders["X-OpenRouter-Title"], APP_TITLE, "helper: providerName fallback applies on unattributed host");
 }
 
-// --- All 7 registered providers across chat & responses strategies -------------
+// --- All 8 registered providers across chat & responses strategies -------------
 const PROVIDER_CASES = [
     {
         id: "openrouter",
@@ -198,6 +199,11 @@ const PROVIDER_CASES = [
     {
         id: "trustedrouter",
         endpoint: "https://api.trustedrouter.com/v1",
+        expected: { "HTTP-Referer": REFERRER, "X-Title": APP_TITLE }
+    },
+    {
+        id: "routerplus",
+        endpoint: "https://api.routerplus.com/v1",
         expected: { "HTTP-Referer": REFERRER, "X-Title": APP_TITLE }
     },
     {
@@ -586,6 +592,43 @@ function postJsonOnce(url, opts) {
     const r = postJsonOnce("https://openrouter.ai/api/alpha/decisions", { attribution: true });
     eq(r.xhr.requestHeaders["HTTP-Referer"], REFERRER, "postJson: attribution on when true");
     eq(r.xhr.requestHeaders["X-OpenRouter-Title"], APP_TITLE, "postJson: title when true");
+}
+
+{
+    const r = postJsonOnce("https://api.routerplus.com/v1/decisions", { attribution: true });
+    eq(r.xhr.requestHeaders["HTTP-Referer"], REFERRER, "postJson: routerplus referer when true");
+    eq(r.xhr.requestHeaders["X-Title"], APP_TITLE, "postJson: routerplus X-Title when true");
+    ok(!("X-OpenRouter-Title" in r.xhr.requestHeaders), "postJson: routerplus omits X-OpenRouter-Title");
+
+    const rOff = postJsonOnce("https://api.routerplus.com/v1/decisions", { attribution: false });
+    assertNoAttributionHeaders(rOff.xhr.requestHeaders, "postJson: routerplus opt-out");
+}
+
+// --- Anthropic adapter: setHeaders attribution ---------------------------------
+{
+    const Anthropic = loadStrategy("anthropic.js");
+
+    const on = makeXhr();
+    Anthropic.setHeaders(on, "k", "https://api.routerplus.com", { attribution: true });
+    eq(on.requestHeaders["HTTP-Referer"], REFERRER, "anthropic: routerplus referer");
+    eq(on.requestHeaders["X-Title"], APP_TITLE, "anthropic: routerplus X-Title");
+    ok(!("X-OpenRouter-Title" in on.requestHeaders), "anthropic: routerplus omits X-OpenRouter-Title");
+
+    const off = makeXhr();
+    Anthropic.setHeaders(off, "k", "https://api.routerplus.com", { attribution: false });
+    assertNoAttributionHeaders(off.requestHeaders, "anthropic: routerplus opt-out");
+
+    const missing = makeXhr();
+    Anthropic.setHeaders(missing, "k", "https://api.routerplus.com", {});
+    assertNoAttributionHeaders(missing.requestHeaders, "anthropic: routerplus missing key stays off");
+
+    const nativeAnthropic = makeXhr();
+    Anthropic.setHeaders(nativeAnthropic, "k", "https://api.anthropic.com", { attribution: true });
+    assertNoAttributionHeaders(nativeAnthropic.requestHeaders, "anthropic: native api.anthropic.com stays unattributed");
+
+    const commandCode = makeXhr();
+    Anthropic.setHeaders(commandCode, "k", "https://api.commandcode.ai/provider/v1", { attribution: true });
+    assertNoAttributionHeaders(commandCode.requestHeaders, "anthropic: commandcode stays unattributed");
 }
 
 // --- STT: sttAdapters/openai_transcriptions.js setHeaders ----------------------

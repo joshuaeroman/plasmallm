@@ -131,6 +131,7 @@ BaseConfigPage {
         loadValidatorProfileKey(prof, function(key) {
             CommandValidator.validate({
                 profile: {
+                    apiType: prof.apiType || "openai",
                     endpoint: ep,
                     modelName: model,
                     apiKey: key || "",

@@ -17,8 +17,9 @@ var id = "decisions";
 var displayName = "Decisions (TypeSafe / Jev)";
 
 var presets = [
-    { name: "TypeSafe",              url: "https://api.typesafe.ai/v1" },
-    { name: "OpenRouter (decisions)", url: "https://openrouter.ai/api/v1" }
+    { name: "TypeSafe",               url: "https://api.typesafe.ai/v1" },
+    { name: "OpenRouter (decisions)", url: "https://openrouter.ai/api/v1" },
+    { name: "RouterPlus (decisions)", url: "https://api.routerplus.com/v1" }
 ];
 
 // chatMode "decisions": no text generation, no tools. main.qml branches to the
@@ -123,6 +124,15 @@ function fetchModels(endpoint, apiKey, opts, callback) {
     if (Utils.isOpenRouterHost(host)) {
         _getModels(ep + "/models?output_modalities=decisions", apiKey, attribution, function(err, models) {
             if (err) fallback();
+            else callback(null, models, 200);
+        });
+        return;
+    }
+    // RouterPlus lists decision models via output_modalities=decisions.
+    if (Utils.isRouterPlusHost(host)) {
+        var rpBase = /\/v1$/.test(ep) ? ep : (ep + "/v1");
+        _getModels(rpBase + "/models?output_modalities=decisions", apiKey, attribution, function(err, models) {
+            if (err) callback(null, ["typesafe/jev-1.13"], 200);
             else callback(null, models, 200);
         });
         return;

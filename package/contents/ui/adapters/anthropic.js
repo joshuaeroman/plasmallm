@@ -24,7 +24,8 @@ var ANTHROPIC_VERSION = "2023-06-01";
 
 var presets = [
     { name: "Anthropic",    url: "https://api.anthropic.com" },
-    { name: "Command Code", url: "https://api.commandcode.ai/provider/v1" }
+    { name: "Command Code", url: "https://api.commandcode.ai/provider/v1" },
+    { name: "RouterPlus",   url: "https://api.routerplus.com" }
 ];
 
 // Anthropic has a single endpoint, so the provider preset dropdown is hidden;
@@ -54,9 +55,15 @@ function setHeaders(xhr, apiKey, endpoint, opts) {
         if ((opts && opts.opencodeAuth) || isCommandCode)
             xhr.setRequestHeader("Authorization", "Bearer " + apiKey);
     }
-    if (opts && opts.sessionId && isCommandCode) {
-        xhr.setRequestHeader("CommandCode-Session-Id", opts.sessionId);
+    if (opts && opts.sessionId) {
+        if (isCommandCode)
+            xhr.setRequestHeader("CommandCode-Session-Id", opts.sessionId);
+        else if (Utils.isRouterPlusProvider(opts.providerName, endpoint))
+            xhr.setRequestHeader("x-session-id", opts.sessionId);
     }
+    // App attribution (single helper in utils.js; see there for the
+    // explicit-true opt-out rule).
+    Utils.applyAppAttribution(xhr, opts, endpoint);
     // Generic extra-headers path: callers (e.g. the OpenCode gateway) add
     // request headers via opts.extraHeaders = { "Name": value }.
     if (opts && opts.extraHeaders) {

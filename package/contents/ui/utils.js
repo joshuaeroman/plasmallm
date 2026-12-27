@@ -72,6 +72,20 @@ function isCommandCodeProvider(providerName, endpoint) {
     return pn.indexOf("commandcode") !== -1 || isCommandCodeEndpoint(endpoint);
 }
 
+// RouterPlus API host: api.routerplus.com.
+function isRouterPlusHost(host) {
+    return String(host || "").toLowerCase() === "api.routerplus.com";
+}
+
+function isRouterPlusEndpoint(endpoint) {
+    return isRouterPlusHost(hostOf(endpoint));
+}
+
+function isRouterPlusProvider(providerName, endpoint) {
+    var pn = String(providerName || "").toLowerCase().replace(/[\s_-]+/g, "");
+    return pn.indexOf("routerplus") !== -1 || isRouterPlusEndpoint(endpoint);
+}
+
 var APP_ATTRIBUTION_URL = "https://github.com/joshuaeroman/plasmallm";
 var APP_ATTRIBUTION_TITLE = "PlasmaLLM";
 var APP_ATTRIBUTION_SLUG = "plasmallm";
@@ -101,6 +115,18 @@ var ATTRIBUTION_PROVIDERS = [
         name: "TrustedRouter",
         attribution: function(ctx) {
             if (ctx.host !== "api.trustedrouter.com")
+                return null;
+            return {
+                "HTTP-Referer": APP_ATTRIBUTION_URL,
+                "X-Title": APP_ATTRIBUTION_TITLE
+            };
+        }
+    },
+    {
+        id: "routerplus",
+        name: "RouterPlus",
+        attribution: function(ctx) {
+            if (!isRouterPlusHost(ctx.host))
                 return null;
             return {
                 "HTTP-Referer": APP_ATTRIBUTION_URL,

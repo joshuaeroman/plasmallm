@@ -58,6 +58,8 @@ function backendFor(profile) {
         return "decisions";
     if (Utils.isOpenRouterHost(host) && isTypeSafeModel(profile.modelName))
         return "decisions";
+    if (Utils.isRouterPlusHost(host) && isTypeSafeModel(profile.modelName))
+        return "decisions";
     return "chat";
 }
 
@@ -84,6 +86,8 @@ function decisionsUrl(endpoint) {
         return base + "/systemone";
     if (Utils.isOpenRouterHost(host))
         return "https://openrouter.ai/api/alpha/decisions";
+    if (Utils.isRouterPlusHost(host))
+        return /\/v1$/.test(base) ? (base + "/decisions") : (base + "/v1/decisions");
     return base + "/systemone";
 }
 
