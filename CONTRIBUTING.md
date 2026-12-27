@@ -72,12 +72,69 @@ Only wire the items below if the provider's official documentation confirms supp
 - **Non-standard wire protocol**:
   - If the provider does not speak OpenAI-compatible or Anthropic-compatible wire formats, open an issue first to discuss adding a new adapter under `package/contents/ui/adapters/` (registered in `adapters/index.js` and `api.js`).
 
-### 3. Provider PR checklist
+### 3. Testing a provider without setting up PlasmaLLM
 
+You do not need KDE Plasma, Qt, or a full widget install to test a provider preset. `scripts/test-provider.mjs` loads PlasmaLLM's real adapter modules in Node.js (v18+) and runs `fetchModels` plus a live streaming request (or Decisions evaluation) directly against the provider:
+
+```bash
+# List all registered presets across every adapter
+node scripts/test-provider.mjs --list
+
+# Dry-run: inspect resolved URLs and headers without sending network traffic (no API key needed)
+node scripts/test-provider.mjs --provider "OpenRouter" --dry-run
+
+# Live smoke test using OpenRouter as an example (reads key from OPENROUTER_API_KEY)
+export OPENROUTER_API_KEY="<your-key>"
+node scripts/test-provider.mjs \
+  --provider "OpenRouter" \
+  --api-key-env OPENROUTER_API_KEY \
+  --model openai/gpt-4o-mini \
+  --show-headers
+```
+
+Example output (API keys are automatically redacted in `--show-headers` output so it is safe to paste into a PR):
+
+```text
+Provider:    OpenRouter
+Adapter:     openai (responses)
+Endpoint:    https://openrouter.ai/api/v1
+Attribution: on
+
+[request] GET https://openrouter.ai/api/v1/models
+  Content-Type: application/json
+  Authorization: Bearer <redacted>
+  x-session-id: <uuid>
+  HTTP-Referer: https://github.com/joshuaeroman/plasmallm
+  X-OpenRouter-Title: PlasmaLLM
+[PASS] fetchModels (312 ms): 300+ model(s)
+  models: ...
+
+Model:       openai/gpt-4o-mini
+[request] POST https://openrouter.ai/api/v1/responses
+  Content-Type: application/json
+  Authorization: Bearer <redacted>
+  x-session-id: <uuid>
+  HTTP-Referer: https://github.com/joshuaeroman/plasmallm
+  X-OpenRouter-Title: PlasmaLLM
+[PASS] sendStreaming (first chunk 420 ms, total 615 ms, 2 text chunk(s))
+  response: OK
+```
+
+Useful flags for optional capabilities (see `node scripts/test-provider.mjs --help` for the full list):
+
+- `--adapter anthropic` / `--adapter decisions` — test non-OpenAI presets on the same provider
+- `--chat` / `--responses` — force `/v1/chat/completions` or `/v1/responses` on the OpenAI-compatible adapter
+- `--thinking low|medium|high` — verify reasoning output (`reasoning_content`, Responses reasoning summaries, or Anthropic thinking blocks)
+- `--tool-test` — advertise a dummy `plm_echo` tool and verify streamed tool-call parsing
+- `--no-attribution` — verify opt-out removes attribution headers
+
+### 4. Provider PR checklist
+
+- **Required for affiliated / vendor PRs:** If you are directly affiliated with the provider being added (founder, employee, contractor, maintainer, or submitting on the provider's behalf), you **must** include proof in your PR description that `scripts/test-provider.mjs` succeeded against your live API — paste the command (with `--show-headers`) and passing output showing both `fetchModels` and `sendStreaming` (or `sendDecisionChat` for Decisions presets). If your PR adds presets across multiple adapters (for example OpenAI + Anthropic), include passing output for each. PRs from affiliated contributors without live test output will not be merged.
 - Link the provider's official API documentation in the PR description (base URL, authentication, and any optional headers or endpoints).
 - Run `make test` and confirm all unit tests pass.
 - Do not modify files under `package/contents/locale/`.
-- Verify manually in Plasma or standalone mode: pick the preset in **Configure PlasmaLLM → General**, confirm the endpoint populates, fetch models, and test a streaming chat reply.
+- Community contributors without an API key should still run `make test` and `node scripts/test-provider.mjs --provider "<Name>" --dry-run` (or verify manually in Plasma / standalone mode).
 
 ## Submitting Changes
 

@@ -46,6 +46,7 @@ test:
 	node tests/utils.mjs
 	node tests/tts.mjs
 	node tests/gemini_tts.mjs
+	node tests/test_provider_script.mjs
 
 # Translations
 translations: check-translations $(MO_FILES)
