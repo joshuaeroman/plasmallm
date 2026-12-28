@@ -22,6 +22,15 @@ import "utils.js" as Utils
 PlasmaExtras.Representation {
     id: fullRep
 
+    Connections {
+        target: root
+        function onIsInlineInPanelChanged() {
+            if (!root.isInlineInPanel && Plasmoid.status === PlasmaCore.Types.AcceptingInputStatus) {
+                Plasmoid.status = PlasmaCore.Types.ActiveStatus;
+            }
+        }
+    }
+
     // Panel-local voice hotkey: same hold / toggle / auto logic as the mic button.
     // Uses Keys (press+release) so hold-to-talk works; Shortcut alone cannot see releases.
     readonly property string voiceKeySeq: (Plasmoid.configuration.sttPanelShortcut || "").trim()
@@ -946,7 +955,7 @@ PlasmaExtras.Representation {
 
             PlasmaComponents.ToolButton {
                 icon.name: "window-pin"
-                visible: Plasmoid.configuration.showIconPin && Plasmoid.formFactor !== PlasmaCore.Types.Planar
+                visible: Plasmoid.configuration.showIconPin && Plasmoid.formFactor !== PlasmaCore.Types.Planar && !root.isInlineInPanel
                 checkable: true
                 checked: Plasmoid.configuration.pin
                 Accessible.name: Plasmoid.configuration.pin ? i18n("Don't keep open") : i18n("Keep open")
@@ -1211,14 +1220,13 @@ PlasmaExtras.Representation {
                         if (!root.expanded && fullRep._voiceKeyPressActive) {
                             fullRep.handleVoiceKeyCanceled();
                         }
-                        if (root.expanded) {
-                            Plasmoid.status = PlasmaCore.Types.AcceptingInputStatus;
+                        if (root.expanded && !root.isInlineInPanel) {
                             if (fullRep.Window.window) {
                                 fullRep.Window.window.requestActivate();
                             }
                             inputField.forceActiveFocus(Qt.ShortcutFocusReason);
                             Qt.callLater(function() {
-                                if (root.expanded && inputField.enabled) {
+                                if (root.expanded && !root.isInlineInPanel && inputField.enabled) {
                                     inputField.forceActiveFocus(Qt.ShortcutFocusReason);
                                 }
                             });
@@ -1398,6 +1406,7 @@ PlasmaExtras.Representation {
                 QQC2.ScrollView {
                     id: inputScrollView
                     anchors.fill: parent
+                    focus: true
 
                     QQC2.TextArea {
                         id: inputField
@@ -1408,18 +1417,36 @@ PlasmaExtras.Representation {
                         wrapMode: Text.Wrap
                         
                         Component.onCompleted: {
-                            if (root.expanded && enabled) {
+                            if (!root.isInlineInPanel && root.expanded && enabled) {
                                 forceActiveFocus(Qt.ShortcutFocusReason);
                             }
                         }
 
+                        onPressed: function(event) {
+                            // Ask PanelView for keyboard focus before TextArea takes focus
+                            // (only when embedded directly in a panel, never in AppletPopup).
+                            if (root.isInlineInPanel && Plasmoid.status !== PlasmaCore.Types.AcceptingInputStatus) {
+                                Plasmoid.status = PlasmaCore.Types.AcceptingInputStatus;
+                            }
+                        }
+
                         onEnabledChanged: {
-                            if (root.expanded && enabled && !activeFocus) {
+                            if (enabled && !activeFocus && (
+                                    (!root.isInlineInPanel && root.expanded)
+                                    || (root.isInlineInPanel && inputScrollView.activeFocus))) {
                                 forceActiveFocus(Qt.ShortcutFocusReason);
                             }
                         }
 
                         onActiveFocusChanged: {
+                            if (root.isInlineInPanel) {
+                                if (activeFocus && fullRep.Window.window
+                                        && (fullRep.Window.window.flags & Qt.WindowDoesNotAcceptFocus)) {
+                                    Plasmoid.status = PlasmaCore.Types.AcceptingInputStatus;
+                                } else if (!activeFocus && Plasmoid.status === PlasmaCore.Types.AcceptingInputStatus) {
+                                    Plasmoid.status = PlasmaCore.Types.ActiveStatus;
+                                }
+                            }
                             if (!activeFocus && fullRep._voiceKeyPressActive) {
                                 fullRep.handleVoiceKeyCanceled();
                             }
