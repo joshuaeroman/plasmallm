@@ -161,6 +161,14 @@ If you run `make package`, `make translations`, or `make check-translations` loc
 
 Dedicated translation PRs — especially native speaker corrections to existing strings — are welcome along with an explanation of why the translation is more accurate.
 
+## Release Process
+
+1. **Contribute without localizations**: Regular feature and fix PRs leave `package/contents/locale/` untouched. Dedicated translation PRs (especially corrections from native speakers) are accepted separately.
+2. **Prepare the release PR (maintainer)**: Run `make translations`, fill in any missing strings across the `.po` files (so `make check-translations` passes with 0 untranslated and 0 fuzzy strings), compile `.mo` files, and bump `"Version"` in `package/metadata.json` in the same PR.
+3. **CI checks on the release PR**: `.github/workflows/release.yml` detects the `"Version"` change in `package/metadata.json` and runs `make test` and `make check-translations`.
+4. **Merge to `master`**: When the version bump lands on `master`, the same workflow re-runs checks, builds the `.plasmoid`, standalone tarball, and Flatpak bundle, and creates a **draft GitHub Release** tagged with the new version (carrying all three artifacts and auto-generated notes). Nothing is triggered by pushing a git tag manually.
+5. **Create the tag & publish the release**: Create and push the version tag pointing to the merged commit on `master` (e.g., `git tag <version> && git push origin <version>`), then review the draft release notes and assets on GitHub and publish the draft release.
+
 ## Reporting Issues
 
 Open an issue on GitHub with steps to reproduce. Include whether you are using the Plasma widget, standalone app, or Flatpak, along with your Plasma version, distribution, and any relevant log output (`journalctl --user -u plasma-plasmashell --follow` for the widget, or terminal output for the standalone app).
