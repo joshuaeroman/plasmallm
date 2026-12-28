@@ -32,8 +32,22 @@ import "ansi.js" as Ansi
 PlasmoidItem {
     id: root
 
+    // True only when fullRepresentation is embedded directly inside a panel
+    // window (not on the desktop, standalone, or inside CompactApplet's AppletPopup).
+    readonly property bool isInlineInPanel: [
+        PlasmaCore.Types.TopEdge,
+        PlasmaCore.Types.RightEdge,
+        PlasmaCore.Types.BottomEdge,
+        PlasmaCore.Types.LeftEdge
+    ].indexOf(Plasmoid.location) !== -1
+        && (Plasmoid.formFactor === PlasmaCore.Types.Horizontal || Plasmoid.formFactor === PlasmaCore.Types.Vertical)
+        && root.fullRepresentationItem !== null
+        && root.fullRepresentationItem.Window.window !== null
+        && root.Window.window !== null
+        && root.fullRepresentationItem.Window.window === root.Window.window
+
     hideOnWindowDeactivate: !Plasmoid.configuration.pin && !preventDeactivationClose
-    activationTogglesExpanded: true
+    activationTogglesExpanded: !isInlineInPanel
 
     property bool preventDeactivationClose: false
 
@@ -1754,6 +1768,7 @@ PlasmoidItem {
 
     fullRepresentation: FullRepresentation {
         id: fullRepItem
+        focus: true
     }
 
         P5Support.DataSource {
@@ -5181,16 +5196,20 @@ fi
                 Plasmoid.status = PlasmaCore.Types.ActiveStatus;
             }
         } else {
-            root.preventDeactivationClose = true;
-            focusSettleTimer.start();
+            if (!root.isInlineInPanel) {
+                root.preventDeactivationClose = true;
+                focusSettleTimer.restart();
+            }
             // Pick up newly dropped SKILL.md folders when the panel opens
             // (throttled; forced rescans happen via settings changes).
             loadSkills();
             var hadUnread = root.hasUnreadResponse;
             if (root.hasUnreadResponse) {
                 root.hasUnreadResponse = false;
+                // Clear unread RequiresAttentionStatus before CompactApplet's
+                // dialog.visible binding snapshots oldStatus.
+                Plasmoid.status = PlasmaCore.Types.ActiveStatus;
             }
-            Plasmoid.status = PlasmaCore.Types.AcceptingInputStatus;
             if (hadUnread) return;
             var mode = Plasmoid.configuration.autoClearMode;
             if (mode === 1) {
