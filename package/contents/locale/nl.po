@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PlasmaLLM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:11-0500\n"
+"POT-Creation-Date: 2026-12-28 18:41-0500\n"
 "PO-Revision-Date: 2026-04-07 21:00-0400\n"
 "Last-Translator: Claude (machine translation)\n"
 "Language-Team: Dutch\n"
@@ -25,15 +25,6 @@ msgstr "Huidige kleur is %1. Deze knop opent een kleurkeuzevenster."
 
 msgid "Current color is %1."
 msgstr "Huidige kleur is %1."
-
-msgid ""
-"Decisions models cannot generate chat text. Use it as your active profile "
-"for single-shot evaluations, or select it as the Command Validator profile "
-"in Tools settings."
-msgstr ""
-"Decisions-modellen kunnen geen chattekst genereren. Gebruik deze als uw "
-"actieve profiel voor eenmalige evaluaties, of selecteer deze als profiel "
-"voor de opdrachtvalidator in de Hulpmiddelen-instellingen."
 
 msgid "Request timed out after 30 seconds"
 msgstr "Verzoek verlopen na 30 seconden"
@@ -93,6 +84,15 @@ msgstr "API-fout %1"
 
 msgid "Request failed (no response) — check your endpoint URL"
 msgstr "Verzoek mislukt (geen antwoord) — controleer uw eindpunt-URL"
+
+msgid ""
+"Decisions models cannot generate chat text. Use it as your active profile "
+"for single-shot evaluations, or select it as the Command Validator profile "
+"in Tools settings."
+msgstr ""
+"Decisions-modellen kunnen geen chattekst genereren. Gebruik deze als uw "
+"actieve profiel voor eenmalige evaluaties, of selecteer deze als profiel "
+"voor de opdrachtvalidator in de Hulpmiddelen-instellingen."
 
 msgid "Ask before running"
 msgstr "Vragen voor uitvoering"
@@ -229,12 +229,6 @@ msgid ""
 msgstr ""
 "Fout: Ongeldige HTTP-methode. Alleen GET, POST, PUT, DELETE, PATCH, HEAD, "
 "OPTIONS zijn toegestaan."
-
-msgid "Search provider %1 not supported"
-msgstr "Zoekaanbieder %1 niet ondersteund"
-
-msgid "Searching the web for: %1…"
-msgstr "Zoeken op het web naar: %1…"
 
 msgid "Error: content exceeds max write size (%1 bytes)"
 msgstr "Fout: inhoud overschrijdt maximale schrijfgrootte (%1 bytes)"
@@ -385,6 +379,12 @@ msgstr "Testen…"
 msgid "Test Validator"
 msgstr "Validator testen"
 
+msgid "Search provider %1 not supported"
+msgstr "Zoekaanbieder %1 niet ondersteund"
+
+msgid "Searching the web for: %1…"
+msgstr "Zoeken op het web naar: %1…"
+
 msgid "Microphone recording failed"
 msgstr "Microfoonopname mislukt"
 
@@ -532,257 +532,6 @@ msgstr "Geschiedenismap openen..."
 
 msgid "Clear all history..."
 msgstr "Alle geschiedenis wissen..."
-
-msgid "Approve the pending tool request"
-msgstr "Openstaand gereedschapsverzoek goedkeuren"
-
-msgid "Toggle skip approvals for this session"
-msgstr "Goedkeuringen overslaan voor deze sessie in-/uitschakelen"
-
-msgid "Clear the chat"
-msgstr "Chat wissen"
-
-msgid "Close the panel"
-msgstr "Paneel sluiten"
-
-msgid "Copy conversation to clipboard"
-msgstr "Gesprek naar klembord kopiëren"
-
-msgid "Deny the pending tool request"
-msgstr "Openstaand gereedschapsverzoek weigeren"
-
-msgid "Open chat history folder"
-msgstr "Chatgeschiedenismap openen"
-
-msgid "Show or switch model (/model <name>)"
-msgstr "Model weergeven of wisselen (/model <name>)"
-
-msgid "Start a new chat"
-msgstr "Een nieuwe chat starten"
-
-msgid "Switch profile (/profile <name>)"
-msgstr "Profiel wisselen (/profile <naam>)"
-
-msgid "Save chat to file"
-msgstr "Chat opslaan in bestand"
-
-msgid "Open settings"
-msgstr "Instellingen openen"
-
-msgid "List discovered skills and their status"
-msgstr "Ontdekte vaardigheden en hun status weergeven"
-
-msgid "Run a saved task (/task <name>)"
-msgstr "Een opgeslagen taak uitvoeren (/task <name>)"
-
-msgid "Toggle Drive Desktop mode (starts handshake and auto mode)"
-msgstr ""
-"Drive Desktop-modus in-/uitschakelen (start handshake en automatische modus)"
-
-msgid "Show sidebar"
-msgstr "Zijbalk tonen"
-
-msgid "Hide sidebar"
-msgstr "Zijbalk verbergen"
-
-msgid "Toggle Full Auto Mode"
-msgstr "Volledig automatische modus in-/uitschakelen"
-
-msgid ""
-"Toggle Full Auto Mode: When enabled, all tools run automatically for this "
-"session."
-msgstr ""
-"Volledig automatische modus in-/uitschakelen: Indien ingeschakeld, worden "
-"alle tools automatisch uitgevoerd voor deze sessie."
-
-msgid "Drive Desktop"
-msgstr "Drive Desktop"
-
-msgid "Stop Driving Desktop (disconnect)"
-msgstr "Besturing bureaublad stoppen (verbinding verbreken)"
-
-msgid "Drive Desktop (starts handshake and enables auto mode)"
-msgstr "Drive Desktop (start handshake en schakelt automatische modus in)"
-
-msgid "Run a task"
-msgstr "Een taak uitvoeren"
-
-msgid "Chat History"
-msgstr "Chatgeschiedenis"
-
-msgid "Loading..."
-msgstr "Laden..."
-
-msgid "Clear All History"
-msgstr "Alle geschiedenis wissen"
-
-msgid ""
-"Are you sure you want to delete all chat history files? This action cannot "
-"be undone."
-msgstr ""
-"Weet u zeker dat u alle chatgeschiedenisbestanden wilt verwijderen? Deze "
-"actie kan niet ongedaan worden gemaakt."
-
-msgid "Clear All"
-msgstr "Alles wissen"
-
-msgid "Cancel"
-msgstr "Annuleren"
-
-msgid "Retry from this message?"
-msgstr "Vanaf dit bericht opnieuw proberen?"
-
-msgid ""
-"This will remove %1 message(s) after this point and generate a new response."
-msgstr ""
-"Dit verwijdert %1 bericht(en) na dit punt en genereert een nieuw antwoord."
-
-msgid "Retry"
-msgstr "Opnieuw proberen"
-
-msgid "Compacted Context Summary"
-msgstr "Samenvatting van gecomprimeerde context"
-
-#, javascript-format
-msgid "Compacted up to %1%2 • Citations active"
-msgstr "Gecomprimeerd tot %1%2 • Citaties actief"
-
-msgid "Close"
-msgstr "Sluiten"
-
-msgid "No compaction summary available."
-msgstr "Geen compressiesamenvatting beschikbaar."
-
-msgid "Copy"
-msgstr "Kopiëren"
-
-msgid "Compacting…"
-msgstr "Comprimeren…"
-
-msgid "Re-compact"
-msgstr "Opnieuw comprimeren"
-
-msgid "Incrementally compact new uncompacted conversation turns."
-msgstr "Nieuwe ongecomprimeerde gespreksbeurten incrementeel comprimeren."
-
-msgid "Recompact All"
-msgstr "Alles opnieuw comprimeren"
-
-msgid ""
-"Re-summarize the entire conversation from turn 1 from scratch, creating a "
-"fresh, unified compaction."
-msgstr ""
-"Het hele gesprek vanaf beurt 1 vanaf nul opnieuw samenvatten, waardoor een "
-"nieuwe, uniforme compressie ontstaat."
-
-msgid "Copy conversation"
-msgstr "Gesprek kopiëren"
-
-msgid "You"
-msgstr "U"
-
-msgid "Assistant"
-msgstr "Assistent"
-
-msgid "Command"
-msgstr "Opdracht"
-
-msgid "Error"
-msgstr "Fout"
-
-msgid "View compacted context summary"
-msgstr "Samenvatting van gecomprimeerde context bekijken"
-
-msgid "Compacting context in background…"
-msgstr "Context comprimeren op de achtergrond…"
-
-msgid "Settings"
-msgstr "Instellingen"
-
-msgid "Don't keep open"
-msgstr "Niet open houden"
-
-msgid "Keep open"
-msgstr "Open houden"
-
-msgid "Dismiss"
-msgstr "Negeren"
-
-msgid "The user denied this tool call."
-msgstr "De gebruiker heeft deze gereedschapsaanroep geweigerd."
-
-msgid "Send a message to start chatting"
-msgstr "Stuur een bericht om te beginnen met chatten"
-
-msgid "Attach File"
-msgstr "Bestand bijvoegen"
-
-msgid "Images (*.png *.jpg *.jpeg *.gif *.webp *.bmp *.svg)"
-msgstr "Afbeeldingen (*.png *.jpg *.jpeg *.gif *.webp *.bmp *.svg)"
-
-msgid ""
-"Text files (*.txt *.md *.json *.csv *.log *.xml *.yaml *.yml *.ini *.conf "
-"*.sh *.py *.js *.ts *.qml)"
-msgstr ""
-"Tekstbestanden (*.txt *.md *.json *.csv *.log *.xml *.yaml *.yml *.ini "
-"*.conf *.sh *.py *.js *.ts *.qml)"
-
-msgid "All files (*)"
-msgstr "Alle bestanden (*)"
-
-msgid "Message input"
-msgstr "Berichtinvoer"
-
-msgid "Type a message…"
-msgstr "Typ een bericht…"
-
-msgid "Initializing…"
-msgstr "Initialiseren…"
-
-msgid "AUTO"
-msgstr "AUTO"
-
-msgid "Attach file or image"
-msgstr "Bestand of afbeelding bijvoegen"
-
-msgid "Transcribing…"
-msgstr "Transcriberen…"
-
-msgid "Preparing…"
-msgstr "Voorbereiden…"
-
-msgid "Wait for the current reply"
-msgstr "Wachten op het huidige antwoord"
-
-msgid "Click to stop and send"
-msgstr "Klik om te stoppen en te verzenden"
-
-msgid "Release to send"
-msgstr "Laat los om te verzenden"
-
-msgid "Click to start"
-msgstr "Klik om te starten"
-
-msgid "Hold to talk"
-msgstr "Ingedrukt houden om te spreken"
-
-msgid "Click to toggle, hold to talk"
-msgstr "Klik om te wisselen, ingedrukt houden om te spreken"
-
-msgid "Send"
-msgstr "Verzenden"
-
-msgid "Stop"
-msgstr "Stoppen"
-
-msgid "Cancel LLM request"
-msgstr "LLM-verzoek annuleren"
-
-msgid "Stop reading aloud"
-msgstr "Voorlezen stoppen"
-
-msgid "Drop files here to attach"
-msgstr "Sleep bestanden hierheen om ze bij te voegen"
 
 msgid "Tool Request: %1"
 msgstr "Gereedschapsverzoek: %1"
@@ -942,8 +691,14 @@ msgstr "Chatlabels:"
 msgid "User label:"
 msgstr "Gebruikerslabel:"
 
+msgid "You"
+msgstr "U"
+
 msgid "Assistant label:"
 msgstr "Assistentlabel:"
+
+msgid "Assistant"
+msgstr "Assistent"
 
 msgid "Use model name as assistant label"
 msgstr "Modelnaam gebruiken als assistentlabel"
@@ -1039,137 +794,18 @@ msgstr "Instellingen tonen"
 msgid "Show Pin"
 msgstr "Vastmaakpictogram tonen"
 
-msgid "Context Compaction"
-msgstr "Contextcompressie"
-
-msgid "(Active Chat Profile)"
-msgstr "(Actief chatprofiel)"
-
-msgid "Unnamed Profile"
-msgstr "Naamloos profiel"
-
-msgid "Active Chat Profile"
-msgstr "Actief chatprofiel"
-
-msgid "Active Chat Profile (Fallback)"
-msgstr "Actief chatprofiel (terugvaloptie)"
-
-msgid "Selected profile does not have an endpoint URL or model configured."
-msgstr ""
-"Het geselecteerde profiel heeft geen eindpunt-URL of model geconfigureerd."
-
-msgid "Testing compaction call using '%1'…"
-msgstr "Compressie-aanroep testen met '%1'…"
-
-msgid "Compaction test failed: %1"
-msgstr "Compressietest mislukt: %1"
-
-msgid "Compaction test succeeded!"
-msgstr "Compressietest geslaagd!"
-
-msgid "Context Compaction:"
-msgstr "Contextcompressie:"
-
-msgid "Enable context compaction"
-msgstr "Contextcompressie inschakelen"
-
-msgid ""
-"Dramatically reduces token usage and speeds up responses in long "
-"conversations by compressing older turns into a dense background summary. "
-"Keeps your chats lightweight and cost-effective while your full history "
-"remains visible."
-msgstr ""
-"Vermindert het tokengebruik aanzienlijk en versnelt antwoorden in lange "
-"gesprekken door oudere beurten samen te vatten in een compacte "
-"achtergrondsamenvatting. Houdt uw chats licht en kosteneffectief terwijl uw "
-"volledige geschiedenis zichtbaar blijft."
-
-msgid "Compaction Profile"
-msgstr "Compressieprofiel"
-
-msgid "Model Profile:"
-msgstr "Modelprofiel:"
-
-msgid ""
-"Provider: %1  |  Model: %2\n"
-"Endpoint: %3"
-msgstr ""
-"Provider: %1  |  Model: %2\n"
-"Eindpunt: %3"
-
-msgid "Trigger Thresholds"
-msgstr "Activeringsdrempels"
-
-msgid "Trigger Condition:"
-msgstr "Activeringsvoorwaarde:"
-
-msgid "By Character Count"
-msgstr "Op aantal tekens"
-
-msgid "By Turn Count"
-msgstr "Op aantal beurten"
-
-msgid "Whichever comes first (Chars or Turns)"
-msgstr "Wat het eerst komt (tekens of beurten)"
-
-msgid "Character threshold:"
-msgstr "Tekendrempel:"
-
-msgid "chars (~%1 tokens)"
-msgstr "tekens (~%1 tokens)"
-
-msgid "Turn count interval:"
-msgstr "Interval aantal beurten:"
-
-msgid "turn (compacts after every turn)"
-msgstr "beurt (comprimeert na elke beurt)"
-
-msgid "turns"
-msgstr "beurten"
-
-msgid "Keep recent turns:"
-msgstr "Recente beurten behouden:"
-
-msgid "full turns kept verbatim and uncompacted"
-msgstr "volledige beurten letterlijk en ongecomprimeerd behouden"
-
-msgid "Compaction Instructions"
-msgstr "Compressie-instructies"
-
-msgid "Instructions template:"
-msgstr "Instructiesjabloon:"
-
-msgid "Reset to Default Instructions"
-msgstr "Herstellen naar standaardinstructies"
-
-msgid "Diagnostic & Testing"
-msgstr "Diagnose & testen"
-
-msgid ""
-"Test compaction against your selected model profile using the sample "
-"transcript below:"
-msgstr ""
-"Test compressie met uw geselecteerde modelprofiel met behulp van het "
-"onderstaande voorbeeldtranscript:"
-
-msgid "Sample Conversation Transcript:"
-msgstr "Voorbeeld van gesprekstranscript:"
-
-msgid "Reset Sample"
-msgstr "Voorbeeld herstellen"
-
-msgid "Test Compaction Connection"
-msgstr "Compressieverbinding testen"
-
-msgid "Model Summary Response:"
-msgstr "Samenvattingsantwoord van model:"
-
 msgid ""
 "No custom tools configured. Add a custom tool to expose your own commands to "
 "the LLM."
 msgstr ""
 "Geen aangepaste tools geconfigureerd. Voeg een aangepaste tool toe om uw "
 "eigen opdrachten beschikbaar te maken voor de LLM."
+
+msgid "AUTO"
+msgstr "AUTO"
+
+msgid "Cancel"
+msgstr "Annuleren"
 
 msgid "Add Custom Tool"
 msgstr "Aangepaste tool toevoegen"
@@ -1221,304 +857,6 @@ msgstr ""
 "Opdrachtssjabloon om parameters te definiëren die de LLM kan invullen. "
 "Waarden van de LLM worden automatisch shell-escaped."
 
-msgid "Failed to fetch gcloud token (exit %1): %2"
-msgstr "Kan gcloud-token niet ophalen (afsluiting %1): %2"
-
-msgid "New Profile"
-msgstr "Nieuw profiel"
-
-msgid "%1 (Copy)"
-msgstr "%1 (Kopie)"
-
-msgid "Profile:"
-msgstr "Profiel:"
-
-msgid "Rename Profile"
-msgstr "Profiel hernoemen"
-
-msgid "Duplicate Profile"
-msgstr "Profiel dupliceren"
-
-msgid "Delete Profile"
-msgstr "Profiel verwijderen"
-
-msgid "Profile Name"
-msgstr "Profielnaam"
-
-msgid "Rename"
-msgstr "Hernoemen"
-
-msgid "Adapter:"
-msgstr "Adapter:"
-
-msgid "Exa does not support tool use"
-msgstr "Exa ondersteunt geen toolgebruik"
-
-msgid ""
-"Decisions profiles evaluate each message once and reply with a verdict and "
-"confidence. They have no conversation memory, system prompt, or tools. They "
-"can also be selected as the Command Validator in Tools settings."
-msgstr ""
-"Decisions-profielen evalueren elk bericht één keer en antwoorden met een "
-"uitspraak en zekerheid. Ze hebben geen gespreksgeheugen, systeemprompt of "
-"hulpmiddelen. Ze kunnen ook worden geselecteerd als opdrachtvalidator in de "
-"Hulpmiddelen-instellingen."
-
-msgid "Platform:"
-msgstr "Platform:"
-
-msgid "Google AI Studio"
-msgstr "Google AI Studio"
-
-msgid "Google Cloud Agent Platform (Vertex AI)"
-msgstr "Google Cloud Agent Platform (Vertex AI)"
-
-msgid "Authentication:"
-msgstr "Authenticatie:"
-
-msgid "API Key (Express Mode)"
-msgstr "API-sleutel (Express-modus)"
-
-msgid "Google Cloud CLI (gcloud)"
-msgstr "Google Cloud CLI (gcloud)"
-
-msgid ""
-"gcloud CLI not found. Please install it to use this authentication method."
-msgstr ""
-"gcloud CLI niet gevonden. Installeer het om deze authenticatiemethode te "
-"gebruiken."
-
-msgid "API Variant:"
-msgstr "API-variant:"
-
-msgid "Legacy (generateContent)"
-msgstr "Verouderd (generateContent)"
-
-msgid "Interactions API (Stateful)"
-msgstr "Interacties API (Stateful)"
-
-msgid "Project ID:"
-msgstr "Project-ID:"
-
-msgid "Location:"
-msgstr "Locatie:"
-
-msgid "Provider:"
-msgstr "Aanbieder:"
-
-msgid "API Endpoint:"
-msgstr "API-eindpunt:"
-
-msgid "Model:"
-msgstr "Model:"
-
-msgid "API Key:"
-msgstr "API-sleutel:"
-
-msgid "Paste short-lived access token"
-msgstr "Tijdelijk toegangstoken plakken"
-
-msgid "Paste OpenCode API key"
-msgstr "OpenCode-API-sleutel plakken"
-
-msgid "Optional - for OpenAI, etc."
-msgstr "Optioneel – voor OpenAI, enz."
-
-msgid "Stored in KDE Wallet"
-msgstr "Opgeslagen in KDE Wallet"
-
-msgid "KDE Wallet unavailable — key stored in config file"
-msgstr ""
-"KDE Wallet niet beschikbaar — sleutel opgeslagen in configuratiebestand"
-
-#, javascript-format
-msgid "Temperature: %1%"
-msgstr "Temperatuur: %1%"
-
-msgid "Precise"
-msgstr "Precies"
-
-msgid "Creative"
-msgstr "Creatief"
-
-msgid "Max Tokens:"
-msgstr "Max. tokens:"
-
-msgid "Thinking:"
-msgstr "Nadenken:"
-
-msgid "Off"
-msgstr "Uit"
-
-msgid "Low"
-msgstr "Laag"
-
-msgid "Medium"
-msgstr "Gemiddeld"
-
-msgid "High"
-msgstr "Hoog"
-
-msgid "Send reasoning via model_options"
-msgstr "Redeneren verzenden via model_options"
-
-msgid ""
-"Some gateways (for example Hermes Agent) read reasoning from model_options "
-"instead of the top-level reasoning_effort field. Enable only for endpoints "
-"that expect it; other APIs may reject the unknown field."
-msgstr ""
-"Sommige gateways (bijvoorbeeld Hermes Agent) lezen redeneren uit "
-"model_options in plaats van het top-level veld reasoning_effort. Schakel "
-"alleen in voor endpoints die dit verwachten; andere API's weigeren mogelijk "
-"het onbekende veld."
-
-msgid "Thinking budget:"
-msgstr "Denkbudget:"
-
-msgid "Show thoughts in chat (collapsible)"
-msgstr "Gedachten in chat tonen (inklapbaar)"
-
-msgid ""
-"When enabled, the model's reasoning is shown above each reply with a "
-"collapsible header. Round-trip of signed thoughts to the API still happens "
-"regardless of this setting."
-msgstr ""
-"Wanneer ingeschakeld wordt het redeneerproces van het model boven elk "
-"antwoord getoond met een inklapbare kop. De uitwisseling van ondertekende "
-"gedachten met de API vindt plaats ongeacht deze instelling."
-
-msgid "Use Responses API"
-msgstr "Responses API gebruiken"
-
-msgid ""
-"Required to surface reasoning content on OpenAI / Poe / OpenRouter / Azure "
-"(POSTs to /v1/responses instead of /v1/chat/completions). Auto-set when "
-"picking a preset."
-msgstr ""
-"Vereist om redeneercontent weer te geven op OpenAI / Poe / OpenRouter / "
-"Azure (POST naar /v1/responses in plaats van /v1/chat/completions). "
-"Automatisch ingesteld bij het kiezen van een preset."
-
-msgid "Enable OpenRouter attribution"
-msgstr "OpenRouter-vermelding inschakelen"
-
-msgid ""
-"OpenRouter usage is credited to PlasmaLLM in its public app rankings while "
-"requests include only the app name and URL. Uncheck to stop sending these "
-"headers."
-msgstr ""
-"OpenRouter-gebruik wordt in de openbare app-ranglijsten aan PlasmaLLM "
-"toegeschreven; verzoeken bevatten alleen de appnaam en URL. Schakel uit om "
-"deze headers niet meer te verzenden."
-
-msgid ""
-"OpenRouter attribution lets OpenRouter see that you used PlasmaLLM to access "
-"their API. Nothing about your conversations is shared."
-msgstr ""
-"OpenRouter-vermelding laat OpenRouter zien dat je PlasmaLLM hebt gebruikt om "
-"hun API te benaderen. Niets over je gesprekken wordt gedeeld."
-
-msgid "Attachments:"
-msgstr "Bijlagen:"
-
-msgid "Resize image attachments"
-msgstr "Afbeeldingsbijlagen verkleinen"
-
-msgid ""
-"Resizes large image attachments to fit within 800x600 before sending, "
-"reducing upload size and context tokens."
-msgstr ""
-"Verkleint grote afbeeldingsbijlagen tot maximaal 800x600 vóór het verzenden, "
-"waardoor de uploadgrootte en het aantal contexttokens worden verminderd."
-
-msgid "Chat History:"
-msgstr "Chatgeschiedenis:"
-
-msgid "Auto-save chat history"
-msgstr "Chatgeschiedenis automatisch opslaan"
-
-msgid "Saves to ~/.local/share/plasmallm/chats/"
-msgstr "Slaat op in ~/.local/share/plasmallm/chats/"
-
-msgid "Notifications:"
-msgstr "Meldingen:"
-
-msgid "Show notifications when minimized"
-msgstr "Meldingen weergeven wanneer geminimaliseerd"
-
-msgid ""
-"Show system notifications for incoming messages and tool calls when the chat "
-"window is minimized or closed."
-msgstr ""
-"Systeemmeldingen weergeven voor binnenkomende berichten en tool-aanroepen "
-"wanneer het chatvenster geminimaliseerd of gesloten is."
-
-msgid "Save format:"
-msgstr "Opslagformaat:"
-
-msgid "Plain text (.txt)"
-msgstr "Platte tekst (.txt)"
-
-msgid "Structured (.jsonl)"
-msgstr "Gestructureerd (.jsonl)"
-
-msgid "Open Folder"
-msgstr "Map openen"
-
-msgid "Open the folder where chat histories are saved"
-msgstr "Open de map waarin chatgeschiedenis wordt opgeslagen"
-
-msgid "Summarize chats:"
-msgstr "Chats samenvatten:"
-
-msgid "First message only"
-msgstr "Alleen eerste bericht"
-
-msgid "Re-summarize as the chat grows"
-msgstr "Opnieuw samenvatten naarmate de chat groeit"
-
-msgid "Re-summarize every:"
-msgstr "Opnieuw samenvatten na elke:"
-
-msgid "user message (every message)"
-msgstr "gebruikersbericht (elk bericht)"
-
-msgid "user messages"
-msgstr "gebruikersberichten"
-
-msgid "Summary profile:"
-msgstr "Profiel voor samenvattingen:"
-
-msgid ""
-"Sends the first message and the start of recent ones to the chosen profile "
-"to title chats in history."
-msgstr ""
-"Stuurt het eerste bericht en het begin van recente berichten naar het "
-"gekozen profiel om chats in de geschiedenis een titel te geven."
-
-msgid "Needs auto-saved history in the Structured (.jsonl) format."
-msgstr ""
-"Vereist automatisch opgeslagen geschiedenis in het gestructureerde formaat "
-"(.jsonl)."
-
-msgid "Auto-clear:"
-msgstr "Automatisch wissen:"
-
-msgid "Disabled"
-msgstr "Uitgeschakeld"
-
-msgid "Instant (always clear when panel opens)"
-msgstr "Onmiddellijk (altijd wissen bij openen paneel)"
-
-msgid "After"
-msgstr "Na"
-
-msgid "seconds"
-msgstr "seconden"
-
-msgid "minutes"
-msgstr "minuten"
-
 msgid "Enable skills"
 msgstr "Vaardigheden inschakelen"
 
@@ -1555,6 +893,9 @@ msgstr "Vernieuwen…"
 msgid "Refresh"
 msgstr "Vernieuwen"
 
+msgid "Open Folder"
+msgstr "Map openen"
+
 msgid "Open the skills directory in the file manager"
 msgstr "Open de vaardighedenmap in de bestandsbeheerder"
 
@@ -1584,203 +925,6 @@ msgstr ""
 "vaardigheidshulpmiddel. Geladen vaardigheidsinhoud wordt elke beurt volledig "
 "opnieuw verzonden en wordt nooit beïnvloed door contextcompressie. "
 "Schakelaars hier zijn globaal (niet per profiel)."
-
-msgid "Speech to Text"
-msgstr "Spraak naar tekst"
-
-msgid "Model “%1” is on disk."
-msgstr "Model “%1” staat op de schijf."
-
-msgid ""
-"Model “%1” is not downloaded. The first transcription will fetch it (%2) "
-"into ~/.cache/whisper and can take a long time."
-msgstr ""
-"Model “%1” is niet gedownload. De eerste transcriptie haalt het (%2) op naar "
-"~/.cache/whisper en dit kan lang duren."
-
-msgid ""
-"Model “%1” is not downloaded. The first transcription will fetch it into "
-"~/.cache/whisper and can take a long time."
-msgstr ""
-"Model “%1” is niet gedownload. De eerste transcriptie haalt het op naar "
-"~/.cache/whisper en dit kan lang duren."
-
-msgid "CUDA is available to Whisper."
-msgstr "CUDA is beschikbaar voor Whisper."
-
-msgid "CUDA is not available in this Whisper environment. Use cpu or Default."
-msgstr ""
-"CUDA is niet beschikbaar in deze Whisper-omgeving. Gebruik cpu of Standaard."
-
-msgid "Whisper CLI responded to --help."
-msgstr "Whisper-CLI reageerde op --help."
-
-msgid "Whisper CLI test failed (exit %1): %2"
-msgstr "Whisper-CLI-test mislukt (exit %1): %2"
-
-msgid "Whisper CLI test failed (exit %1). Check the command."
-msgstr "Whisper-CLI-test mislukt (exit %1). Controleer de opdracht."
-
-msgid "API key saved to KWallet."
-msgstr "API-sleutel opgeslagen in KWallet."
-
-msgid "API key saved to local fallback."
-msgstr "API-sleutel opgeslagen in lokale fallback."
-
-msgid "Checking whether “%1” is downloaded…"
-msgstr "Controleren of “%1” is gedownload…"
-
-msgid "Checking CUDA…"
-msgstr "CUDA controleren…"
-
-msgid "Testing Whisper CLI…"
-msgstr "Whisper-CLI testen…"
-
-msgid "Loaded %1 STT model(s)."
-msgstr "%1 STT-model(len) geladen."
-
-msgid "Set an API endpoint first."
-msgstr "Stel eerst een API-eindpunt in."
-
-msgid "Fetching STT models…"
-msgstr "STT-modellen ophalen…"
-
-msgid "Voice input:"
-msgstr "Spraakinvoer:"
-
-msgid "Enable microphone input"
-msgstr "Microfooninvoer inschakelen"
-
-msgid ""
-"Configures the speech-to-text engine only. Transcripts use your active chat "
-"profile (General)."
-msgstr ""
-"Configureert alleen de spraak-naar-tekst-engine. Transcripties gebruiken uw "
-"actieve chatprofiel (Algemeen)."
-
-msgid "Mic button:"
-msgstr "Microfoonknop:"
-
-msgid "Toggle"
-msgstr "Wisselen"
-
-msgid ""
-"Auto: click toggles recording; hold 250 ms+ for push-to-talk. Hold: press-"
-"and-hold only. Toggle: click to start/stop."
-msgstr ""
-"Auto: klik schakelt opname in/uit; houd 250 ms+ ingedrukt voor push-to-talk. "
-"Ingedrukt houden: alleen ingedrukt houden. Wisselen: klik om te starten/"
-"stoppen."
-
-msgid "Voice shortcut:"
-msgstr "Spraaksneltoets:"
-
-msgid ""
-"While PlasmaLLM is open and focused, uses the same mic mode as the button "
-"(auto: short press toggles, hold 250 ms+ is push-to-talk). Does not open the "
-"panel—use Activate widget on the Shortcuts page. Default: Ctrl+M. Clear to "
-"disable."
-msgstr ""
-"Wanneer PlasmaLLM geopend en gefocust is, gebruikt dit dezelfde "
-"microfoonmodus als de knop (auto: kort indrukken wisselt, 250 ms+ ingedrukt "
-"houden is push-to-talk). Opent het paneel niet — gebruik «Widget activeren» "
-"op de pagina Sneltoetsen. Standaard: Ctrl+M. Wissen om uit te schakelen."
-
-msgid "Transcriber"
-msgstr "Transcribeerder"
-
-msgid "STT backend:"
-msgstr "STT-backend:"
-
-msgid "Endpoint:"
-msgstr "Eindpunt:"
-
-msgid "Fetch STT models"
-msgstr "STT-modellen ophalen"
-
-msgid ""
-"OpenRouter lists STT models only via transcription modalities (this page "
-"does that)."
-msgstr ""
-"OpenRouter toont STT-modellen alleen via transcriptiemodaliteiten (deze "
-"pagina doet dat)."
-
-msgid "API key:"
-msgstr "API-sleutel:"
-
-msgid "Provider API key"
-msgstr "Provider-API-sleutel"
-
-msgid "Save API key"
-msgstr "API-sleutel opslaan"
-
-msgid "Command:"
-msgstr "Opdracht:"
-
-msgid ""
-"Command prefix, inserted as-is. Examples: whisper, python3 -m whisper, "
-"toolbox run whisper."
-msgstr ""
-"Opdrachtvoorvoegsel, ongewijzigd ingevoegd. Voorbeelden: whisper, python3 -m "
-"whisper, toolbox run whisper."
-
-msgid "Test:"
-msgstr "Test:"
-
-msgid "Test CLI"
-msgstr "CLI testen"
-
-msgid "Task:"
-msgstr "Taak:"
-
-msgid "Transcribe"
-msgstr "Transcriberen"
-
-msgid "Translate"
-msgstr "Vertalen"
-
-msgid "Device:"
-msgstr "Apparaat:"
-
-msgid "FP16:"
-msgstr "FP16:"
-
-msgid "Use --fp16 True (GPU)"
-msgstr "Gebruik --fp16 True (GPU)"
-
-msgid "OpenRouter:"
-msgstr "OpenRouter:"
-
-msgid "Threads:"
-msgstr "Threads:"
-
-msgid "0 omits --threads (Whisper default). FP16 off is safer on CPU."
-msgstr ""
-"0 laat --threads weg (standaard voor Whisper). FP16 uit is veiliger op CPU."
-
-msgid "Initial prompt:"
-msgstr "Initiële prompt:"
-
-msgid "Optional vocabulary / style hint"
-msgstr "Optionele hint voor woordenschat / stijl"
-
-msgid "Extra args:"
-msgstr "Extra argumenten:"
-
-msgid "Optional, appended as-is"
-msgstr "Optioneel, ongewijzigd toegevoegd"
-
-msgid "Options"
-msgstr "Opties"
-
-msgid "Language hint:"
-msgstr "Taalsuggestie:"
-
-msgid "Optional, e.g. en or ja (empty = auto)"
-msgstr "Optioneel, bijv. nl of en (leeg = automatisch)"
-
-msgid "Max recording (seconds):"
-msgstr "Max. opnameduur (seconden):"
 
 msgid "System Info:"
 msgstr "Systeeminfo:"
@@ -1946,6 +1090,707 @@ msgstr ""
 "Taken zijn herbruikbare promptsnelkoppelingen. Gebruik /task <naam> in de "
 "chat of de werkbalkknop om ze uit te voeren. Taken met goedkeuringen "
 "overslaan ingeschakeld zullen tools automatisch uitvoeren."
+
+msgid "Loaded %1 skill"
+msgstr "%1 vaardigheid geladen"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nee"
+
+msgid "Uncertain"
+msgstr "Onzeker"
+
+msgid "Voice message"
+msgstr "Spraakbericht"
+
+msgid "Error"
+msgstr "Fout"
+
+msgid "Web Search"
+msgstr "Webzoekopdracht"
+
+msgid "compacted"
+msgstr "gecomprimeerd"
+
+msgid ""
+"This message has been summarized into the compacted context. Citations "
+"active."
+msgstr ""
+"Dit bericht is samengevat in de gecomprimeerde context. Citaties actief."
+
+msgid ""
+"Mathtext rendering fell back to Unicode replacement (matplotlib not "
+"installed or error occurred)"
+msgstr ""
+"Mathtext-rendering is teruggevallen op Unicode-vervanging (matplotlib niet "
+"geïnstalleerd of er is een fout opgetreden)"
+
+msgid "Thinking"
+msgstr "Denken…"
+
+msgid "Searched for: %1"
+msgstr "Gezocht naar: %1"
+
+msgid "Show %1 results"
+msgstr "%1 resultaten tonen"
+
+msgid "Save & Retry"
+msgstr "Opslaan en opnieuw proberen"
+
+msgid "Copy to clipboard"
+msgstr "Naar klembord kopiëren"
+
+msgid "Edit message"
+msgstr "Bericht bewerken"
+
+msgid "Edit response"
+msgstr "Antwoord bewerken"
+
+msgid "Retry from here"
+msgstr "Vanaf hier opnieuw proberen"
+
+msgid "Regenerate response"
+msgstr "Antwoord opnieuw genereren"
+
+msgid "Share output with assistant"
+msgstr "Uitvoer delen met assistent"
+
+msgid "Stop reading"
+msgstr "Voorlezen stoppen"
+
+msgid "Read aloud"
+msgstr "Voorlezen"
+
+msgid "The model loaded this skill's instructions into context before acting."
+msgstr ""
+"Het model heeft de instructies van deze vaardigheid in de context geladen "
+"alvorens te handelen."
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Copied"
+msgstr "Gekopieerd"
+
+msgid "Copy code"
+msgstr "Code kopiëren"
+
+msgid "Stop command"
+msgstr "Opdracht stoppen"
+
+msgid "Open terminal attached to this session"
+msgstr "Terminal gekoppeld aan deze sessie openen"
+
+msgid "Collapse result"
+msgstr "Resultaat samenvouwen"
+
+msgid "Copy output"
+msgstr "Uitvoer kopiëren"
+
+msgid "Context Compaction"
+msgstr "Contextcompressie"
+
+msgid "(Active Chat Profile)"
+msgstr "(Actief chatprofiel)"
+
+msgid "Unnamed Profile"
+msgstr "Naamloos profiel"
+
+msgid "Active Chat Profile"
+msgstr "Actief chatprofiel"
+
+msgid "Active Chat Profile (Fallback)"
+msgstr "Actief chatprofiel (terugvaloptie)"
+
+msgid "Selected profile does not have an endpoint URL or model configured."
+msgstr ""
+"Het geselecteerde profiel heeft geen eindpunt-URL of model geconfigureerd."
+
+msgid "Testing compaction call using '%1'…"
+msgstr "Compressie-aanroep testen met '%1'…"
+
+msgid "Compaction test failed: %1"
+msgstr "Compressietest mislukt: %1"
+
+msgid "Compaction test succeeded!"
+msgstr "Compressietest geslaagd!"
+
+msgid "Context Compaction:"
+msgstr "Contextcompressie:"
+
+msgid "Enable context compaction"
+msgstr "Contextcompressie inschakelen"
+
+msgid ""
+"Dramatically reduces token usage and speeds up responses in long "
+"conversations by compressing older turns into a dense background summary. "
+"Keeps your chats lightweight and cost-effective while your full history "
+"remains visible."
+msgstr ""
+"Vermindert het tokengebruik aanzienlijk en versnelt antwoorden in lange "
+"gesprekken door oudere beurten samen te vatten in een compacte "
+"achtergrondsamenvatting. Houdt uw chats licht en kosteneffectief terwijl uw "
+"volledige geschiedenis zichtbaar blijft."
+
+msgid "Compaction Profile"
+msgstr "Compressieprofiel"
+
+msgid "Model Profile:"
+msgstr "Modelprofiel:"
+
+msgid ""
+"Provider: %1  |  Model: %2\n"
+"Endpoint: %3"
+msgstr ""
+"Provider: %1  |  Model: %2\n"
+"Eindpunt: %3"
+
+msgid "Trigger Thresholds"
+msgstr "Activeringsdrempels"
+
+msgid "Trigger Condition:"
+msgstr "Activeringsvoorwaarde:"
+
+msgid "By Character Count"
+msgstr "Op aantal tekens"
+
+msgid "By Turn Count"
+msgstr "Op aantal beurten"
+
+msgid "Whichever comes first (Chars or Turns)"
+msgstr "Wat het eerst komt (tekens of beurten)"
+
+msgid "Character threshold:"
+msgstr "Tekendrempel:"
+
+msgid "chars (~%1 tokens)"
+msgstr "tekens (~%1 tokens)"
+
+msgid "Turn count interval:"
+msgstr "Interval aantal beurten:"
+
+msgid "turn (compacts after every turn)"
+msgstr "beurt (comprimeert na elke beurt)"
+
+msgid "turns"
+msgstr "beurten"
+
+msgid "Keep recent turns:"
+msgstr "Recente beurten behouden:"
+
+msgid "full turns kept verbatim and uncompacted"
+msgstr "volledige beurten letterlijk en ongecomprimeerd behouden"
+
+msgid "Compaction Instructions"
+msgstr "Compressie-instructies"
+
+msgid "Instructions template:"
+msgstr "Instructiesjabloon:"
+
+msgid "Reset to Default Instructions"
+msgstr "Herstellen naar standaardinstructies"
+
+msgid "Diagnostic & Testing"
+msgstr "Diagnose & testen"
+
+msgid ""
+"Test compaction against your selected model profile using the sample "
+"transcript below:"
+msgstr ""
+"Test compressie met uw geselecteerde modelprofiel met behulp van het "
+"onderstaande voorbeeldtranscript:"
+
+msgid "Sample Conversation Transcript:"
+msgstr "Voorbeeld van gesprekstranscript:"
+
+msgid "Reset Sample"
+msgstr "Voorbeeld herstellen"
+
+msgid "Test Compaction Connection"
+msgstr "Compressieverbinding testen"
+
+msgid "Model Summary Response:"
+msgstr "Samenvattingsantwoord van model:"
+
+msgid "Failed to fetch gcloud token (exit %1): %2"
+msgstr "Kan gcloud-token niet ophalen (afsluiting %1): %2"
+
+msgid "New Profile"
+msgstr "Nieuw profiel"
+
+msgid "%1 (Copy)"
+msgstr "%1 (Kopie)"
+
+msgid "Profile:"
+msgstr "Profiel:"
+
+msgid "Rename Profile"
+msgstr "Profiel hernoemen"
+
+msgid "Duplicate Profile"
+msgstr "Profiel dupliceren"
+
+msgid "Delete Profile"
+msgstr "Profiel verwijderen"
+
+msgid "Profile Name"
+msgstr "Profielnaam"
+
+msgid "Rename"
+msgstr "Hernoemen"
+
+msgid "Adapter:"
+msgstr "Adapter:"
+
+msgid "Exa does not support tool use"
+msgstr "Exa ondersteunt geen toolgebruik"
+
+msgid ""
+"Decisions profiles evaluate each message once and reply with a verdict and "
+"confidence. They have no conversation memory, system prompt, or tools. They "
+"can also be selected as the Command Validator in Tools settings."
+msgstr ""
+"Decisions-profielen evalueren elk bericht één keer en antwoorden met een "
+"uitspraak en zekerheid. Ze hebben geen gespreksgeheugen, systeemprompt of "
+"hulpmiddelen. Ze kunnen ook worden geselecteerd als opdrachtvalidator in de "
+"Hulpmiddelen-instellingen."
+
+msgid "Platform:"
+msgstr "Platform:"
+
+msgid "Google AI Studio"
+msgstr "Google AI Studio"
+
+msgid "Google Cloud Agent Platform (Vertex AI)"
+msgstr "Google Cloud Agent Platform (Vertex AI)"
+
+msgid "Authentication:"
+msgstr "Authenticatie:"
+
+msgid "API Key (Express Mode)"
+msgstr "API-sleutel (Express-modus)"
+
+msgid "Google Cloud CLI (gcloud)"
+msgstr "Google Cloud CLI (gcloud)"
+
+msgid ""
+"gcloud CLI not found. Please install it to use this authentication method."
+msgstr ""
+"gcloud CLI niet gevonden. Installeer het om deze authenticatiemethode te "
+"gebruiken."
+
+msgid "API Variant:"
+msgstr "API-variant:"
+
+msgid "Legacy (generateContent)"
+msgstr "Verouderd (generateContent)"
+
+msgid "Interactions API (Stateful)"
+msgstr "Interacties API (Stateful)"
+
+msgid "Project ID:"
+msgstr "Project-ID:"
+
+msgid "Location:"
+msgstr "Locatie:"
+
+msgid "Provider:"
+msgstr "Aanbieder:"
+
+msgid "API Endpoint:"
+msgstr "API-eindpunt:"
+
+msgid "Model:"
+msgstr "Model:"
+
+msgid "API Key:"
+msgstr "API-sleutel:"
+
+msgid "Paste short-lived access token"
+msgstr "Tijdelijk toegangstoken plakken"
+
+msgid "Paste OpenCode API key"
+msgstr "OpenCode-API-sleutel plakken"
+
+msgid "Optional - for OpenAI, etc."
+msgstr "Optioneel – voor OpenAI, enz."
+
+msgid "Stored in KDE Wallet"
+msgstr "Opgeslagen in KDE Wallet"
+
+msgid "KDE Wallet unavailable — key stored in config file"
+msgstr ""
+"KDE Wallet niet beschikbaar — sleutel opgeslagen in configuratiebestand"
+
+#, javascript-format
+msgid "Temperature: %1%"
+msgstr "Temperatuur: %1%"
+
+msgid "Precise"
+msgstr "Precies"
+
+msgid "Creative"
+msgstr "Creatief"
+
+msgid "Max Tokens:"
+msgstr "Max. tokens:"
+
+msgid "Thinking:"
+msgstr "Nadenken:"
+
+msgid "Off"
+msgstr "Uit"
+
+msgid "Low"
+msgstr "Laag"
+
+msgid "Medium"
+msgstr "Gemiddeld"
+
+msgid "High"
+msgstr "Hoog"
+
+msgid "Send reasoning via model_options"
+msgstr "Redeneren verzenden via model_options"
+
+msgid ""
+"Send reasoning_effort inside model_options instead of at the top level. Only "
+"enable for gateways that require it."
+msgstr "Stuur reasoning_effort binnen model_options in plaats van op het hoogste niveau. Alleen inschakelen voor gateways die dit vereisen."
+
+msgid "Thinking budget:"
+msgstr "Denkbudget:"
+
+msgid "Show thoughts in chat (collapsible)"
+msgstr "Gedachten in chat tonen (inklapbaar)"
+
+msgid ""
+"When enabled, the model's reasoning is shown above each reply with a "
+"collapsible header. Round-trip of signed thoughts to the API still happens "
+"regardless of this setting."
+msgstr ""
+"Wanneer ingeschakeld wordt het redeneerproces van het model boven elk "
+"antwoord getoond met een inklapbare kop. De uitwisseling van ondertekende "
+"gedachten met de API vindt plaats ongeacht deze instelling."
+
+msgid "Use Responses API"
+msgstr "Responses API gebruiken"
+
+msgid ""
+"Use /v1/responses instead of /v1/chat/completions. Auto-set for presets that "
+"use it."
+msgstr "Gebruik /v1/responses in plaats van /v1/chat/completions. Automatisch ingesteld voor voorinstellingen die dit gebruiken."
+
+msgid "Attribute requests to PlasmaLLM"
+msgstr "Verzoeken toeschrijven aan PlasmaLLM"
+
+msgid ""
+"Sends only the PlasmaLLM app name and URL to supported providers. No "
+"conversation data is shared."
+msgstr "Stuurt alleen de appnaam en URL van PlasmaLLM naar ondersteunde aanbieders. Er worden geen gespreksgegevens gedeeld."
+
+msgid ""
+"Sends only the app name and URL to supported providers. Nothing about your "
+"conversations is shared."
+msgstr "Stuurt alleen de appnaam en URL naar ondersteunde aanbieders. Er wordt niets over uw gesprekken gedeeld."
+
+msgid "Attachments:"
+msgstr "Bijlagen:"
+
+msgid "Resize image attachments"
+msgstr "Afbeeldingsbijlagen verkleinen"
+
+msgid ""
+"Resizes large image attachments to fit within 800x600 before sending, "
+"reducing upload size and context tokens."
+msgstr ""
+"Verkleint grote afbeeldingsbijlagen tot maximaal 800x600 vóór het verzenden, "
+"waardoor de uploadgrootte en het aantal contexttokens worden verminderd."
+
+msgid "Chat History:"
+msgstr "Chatgeschiedenis:"
+
+msgid "Auto-save chat history"
+msgstr "Chatgeschiedenis automatisch opslaan"
+
+msgid "Saves to ~/.local/share/plasmallm/chats/"
+msgstr "Slaat op in ~/.local/share/plasmallm/chats/"
+
+msgid "Notifications:"
+msgstr "Meldingen:"
+
+msgid "Show notifications when minimized"
+msgstr "Meldingen weergeven wanneer geminimaliseerd"
+
+msgid ""
+"Show system notifications for incoming messages and tool calls when the chat "
+"window is minimized or closed."
+msgstr ""
+"Systeemmeldingen weergeven voor binnenkomende berichten en tool-aanroepen "
+"wanneer het chatvenster geminimaliseerd of gesloten is."
+
+msgid "Save format:"
+msgstr "Opslagformaat:"
+
+msgid "Plain text (.txt)"
+msgstr "Platte tekst (.txt)"
+
+msgid "Structured (.jsonl)"
+msgstr "Gestructureerd (.jsonl)"
+
+msgid "Open the folder where chat histories are saved"
+msgstr "Open de map waarin chatgeschiedenis wordt opgeslagen"
+
+msgid "Summarize chats:"
+msgstr "Chats samenvatten:"
+
+msgid "First message only"
+msgstr "Alleen eerste bericht"
+
+msgid "Re-summarize as the chat grows"
+msgstr "Opnieuw samenvatten naarmate de chat groeit"
+
+msgid "Re-summarize every:"
+msgstr "Opnieuw samenvatten na elke:"
+
+msgid "user message (every message)"
+msgstr "gebruikersbericht (elk bericht)"
+
+msgid "user messages"
+msgstr "gebruikersberichten"
+
+msgid "Summary profile:"
+msgstr "Profiel voor samenvattingen:"
+
+msgid ""
+"Sends the first message and the start of recent ones to the chosen profile "
+"to title chats in history."
+msgstr ""
+"Stuurt het eerste bericht en het begin van recente berichten naar het "
+"gekozen profiel om chats in de geschiedenis een titel te geven."
+
+msgid "Needs auto-saved history in the Structured (.jsonl) format."
+msgstr ""
+"Vereist automatisch opgeslagen geschiedenis in het gestructureerde formaat "
+"(.jsonl)."
+
+msgid "Auto-clear:"
+msgstr "Automatisch wissen:"
+
+msgid "Disabled"
+msgstr "Uitgeschakeld"
+
+msgid "Instant (always clear when panel opens)"
+msgstr "Onmiddellijk (altijd wissen bij openen paneel)"
+
+msgid "After"
+msgstr "Na"
+
+msgid "seconds"
+msgstr "seconden"
+
+msgid "minutes"
+msgstr "minuten"
+
+msgid "Speech to Text"
+msgstr "Spraak naar tekst"
+
+msgid "Model “%1” is on disk."
+msgstr "Model “%1” staat op de schijf."
+
+msgid ""
+"Model “%1” is not downloaded. The first transcription will fetch it (%2) "
+"into ~/.cache/whisper and can take a long time."
+msgstr ""
+"Model “%1” is niet gedownload. De eerste transcriptie haalt het (%2) op naar "
+"~/.cache/whisper en dit kan lang duren."
+
+msgid ""
+"Model “%1” is not downloaded. The first transcription will fetch it into "
+"~/.cache/whisper and can take a long time."
+msgstr ""
+"Model “%1” is niet gedownload. De eerste transcriptie haalt het op naar "
+"~/.cache/whisper en dit kan lang duren."
+
+msgid "CUDA is available to Whisper."
+msgstr "CUDA is beschikbaar voor Whisper."
+
+msgid "CUDA is not available in this Whisper environment. Use cpu or Default."
+msgstr ""
+"CUDA is niet beschikbaar in deze Whisper-omgeving. Gebruik cpu of Standaard."
+
+msgid "Whisper CLI responded to --help."
+msgstr "Whisper-CLI reageerde op --help."
+
+msgid "Whisper CLI test failed (exit %1): %2"
+msgstr "Whisper-CLI-test mislukt (exit %1): %2"
+
+msgid "Whisper CLI test failed (exit %1). Check the command."
+msgstr "Whisper-CLI-test mislukt (exit %1). Controleer de opdracht."
+
+msgid "API key saved to KWallet."
+msgstr "API-sleutel opgeslagen in KWallet."
+
+msgid "API key saved to local fallback."
+msgstr "API-sleutel opgeslagen in lokale fallback."
+
+msgid "Checking whether “%1” is downloaded…"
+msgstr "Controleren of “%1” is gedownload…"
+
+msgid "Checking CUDA…"
+msgstr "CUDA controleren…"
+
+msgid "Testing Whisper CLI…"
+msgstr "Whisper-CLI testen…"
+
+msgid "Loaded %1 STT model(s)."
+msgstr "%1 STT-model(len) geladen."
+
+msgid "Set an API endpoint first."
+msgstr "Stel eerst een API-eindpunt in."
+
+msgid "Fetching STT models…"
+msgstr "STT-modellen ophalen…"
+
+msgid "Voice input:"
+msgstr "Spraakinvoer:"
+
+msgid "Enable microphone input"
+msgstr "Microfooninvoer inschakelen"
+
+msgid ""
+"Configures the speech-to-text engine only. Transcripts use your active chat "
+"profile (General)."
+msgstr ""
+"Configureert alleen de spraak-naar-tekst-engine. Transcripties gebruiken uw "
+"actieve chatprofiel (Algemeen)."
+
+msgid "Mic button:"
+msgstr "Microfoonknop:"
+
+msgid "Hold to talk"
+msgstr "Ingedrukt houden om te spreken"
+
+msgid "Toggle"
+msgstr "Wisselen"
+
+msgid ""
+"Auto: click toggles recording; hold 250 ms+ for push-to-talk. Hold: press-"
+"and-hold only. Toggle: click to start/stop."
+msgstr ""
+"Auto: klik schakelt opname in/uit; houd 250 ms+ ingedrukt voor push-to-talk. "
+"Ingedrukt houden: alleen ingedrukt houden. Wisselen: klik om te starten/"
+"stoppen."
+
+msgid "Voice shortcut:"
+msgstr "Spraaksneltoets:"
+
+msgid ""
+"While PlasmaLLM is open and focused, uses the same mic mode as the button "
+"(auto: short press toggles, hold 250 ms+ is push-to-talk). Does not open the "
+"panel—use Activate widget on the Shortcuts page. Default: Ctrl+M. Clear to "
+"disable."
+msgstr ""
+"Wanneer PlasmaLLM geopend en gefocust is, gebruikt dit dezelfde "
+"microfoonmodus als de knop (auto: kort indrukken wisselt, 250 ms+ ingedrukt "
+"houden is push-to-talk). Opent het paneel niet — gebruik «Widget activeren» "
+"op de pagina Sneltoetsen. Standaard: Ctrl+M. Wissen om uit te schakelen."
+
+msgid "Transcriber"
+msgstr "Transcribeerder"
+
+msgid "STT backend:"
+msgstr "STT-backend:"
+
+msgid "Endpoint:"
+msgstr "Eindpunt:"
+
+msgid "Fetch STT models"
+msgstr "STT-modellen ophalen"
+
+msgid ""
+"OpenRouter lists STT models only via transcription modalities (this page "
+"does that)."
+msgstr ""
+"OpenRouter toont STT-modellen alleen via transcriptiemodaliteiten (deze "
+"pagina doet dat)."
+
+msgid "API key:"
+msgstr "API-sleutel:"
+
+msgid "Provider API key"
+msgstr "Provider-API-sleutel"
+
+msgid "Save API key"
+msgstr "API-sleutel opslaan"
+
+msgid "Command:"
+msgstr "Opdracht:"
+
+msgid ""
+"Command prefix, inserted as-is. Examples: whisper, python3 -m whisper, "
+"toolbox run whisper."
+msgstr ""
+"Opdrachtvoorvoegsel, ongewijzigd ingevoegd. Voorbeelden: whisper, python3 -m "
+"whisper, toolbox run whisper."
+
+msgid "Test:"
+msgstr "Test:"
+
+msgid "Test CLI"
+msgstr "CLI testen"
+
+msgid "Task:"
+msgstr "Taak:"
+
+msgid "Transcribe"
+msgstr "Transcriberen"
+
+msgid "Translate"
+msgstr "Vertalen"
+
+msgid "Device:"
+msgstr "Apparaat:"
+
+msgid "FP16:"
+msgstr "FP16:"
+
+msgid "Use --fp16 True (GPU)"
+msgstr "Gebruik --fp16 True (GPU)"
+
+msgid "Threads:"
+msgstr "Threads:"
+
+msgid "0 omits --threads (Whisper default). FP16 off is safer on CPU."
+msgstr ""
+"0 laat --threads weg (standaard voor Whisper). FP16 uit is veiliger op CPU."
+
+msgid "Initial prompt:"
+msgstr "Initiële prompt:"
+
+msgid "Optional vocabulary / style hint"
+msgstr "Optionele hint voor woordenschat / stijl"
+
+msgid "Extra args:"
+msgstr "Extra argumenten:"
+
+msgid "Optional, appended as-is"
+msgstr "Optioneel, ongewijzigd toegevoegd"
+
+msgid "Options"
+msgstr "Opties"
+
+msgid "Language hint:"
+msgstr "Taalsuggestie:"
+
+msgid "Optional, e.g. en or ja (empty = auto)"
+msgstr "Optioneel, bijv. nl of en (leeg = automatisch)"
+
+msgid "Max recording (seconds):"
+msgstr "Max. opnameduur (seconden):"
 
 msgid "Testing command validation with '%1'…"
 msgstr "Opdrachtvalidatie wordt getest met '%1'…"
@@ -2229,101 +2074,238 @@ msgstr ""
 msgid "Test Voice"
 msgstr "Stem testen"
 
-msgid "Loaded %1 skill"
-msgstr "%1 vaardigheid geladen"
+msgid "Approve the pending tool request"
+msgstr "Openstaand gereedschapsverzoek goedkeuren"
 
-msgid "Yes"
-msgstr "Ja"
+msgid "Toggle skip approvals for this session"
+msgstr "Goedkeuringen overslaan voor deze sessie in-/uitschakelen"
 
-msgid "No"
-msgstr "Nee"
+msgid "Clear the chat"
+msgstr "Chat wissen"
 
-msgid "Uncertain"
-msgstr "Onzeker"
+msgid "Close the panel"
+msgstr "Paneel sluiten"
 
-msgid "Voice message"
-msgstr "Spraakbericht"
+msgid "Copy conversation to clipboard"
+msgstr "Gesprek naar klembord kopiëren"
 
-msgid "Web Search"
-msgstr "Webzoekopdracht"
+msgid "Deny the pending tool request"
+msgstr "Openstaand gereedschapsverzoek weigeren"
 
-msgid "compacted"
-msgstr "gecomprimeerd"
+msgid "Open chat history folder"
+msgstr "Chatgeschiedenismap openen"
+
+msgid "Show or switch model (/model <name>)"
+msgstr "Model weergeven of wisselen (/model <name>)"
+
+msgid "Start a new chat"
+msgstr "Een nieuwe chat starten"
+
+msgid "Switch profile (/profile <name>)"
+msgstr "Profiel wisselen (/profile <naam>)"
+
+msgid "Save chat to file"
+msgstr "Chat opslaan in bestand"
+
+msgid "Open settings"
+msgstr "Instellingen openen"
+
+msgid "List discovered skills and their status"
+msgstr "Ontdekte vaardigheden en hun status weergeven"
+
+msgid "Run a saved task (/task <name>)"
+msgstr "Een opgeslagen taak uitvoeren (/task <name>)"
+
+msgid "Toggle Drive Desktop mode (starts handshake and auto mode)"
+msgstr ""
+"Drive Desktop-modus in-/uitschakelen (start handshake en automatische modus)"
+
+msgid "Show sidebar"
+msgstr "Zijbalk tonen"
+
+msgid "Hide sidebar"
+msgstr "Zijbalk verbergen"
+
+msgid "Toggle Full Auto Mode"
+msgstr "Volledig automatische modus in-/uitschakelen"
 
 msgid ""
-"This message has been summarized into the compacted context. Citations "
-"active."
+"Toggle Full Auto Mode: When enabled, all tools run automatically for this "
+"session."
 msgstr ""
-"Dit bericht is samengevat in de gecomprimeerde context. Citaties actief."
+"Volledig automatische modus in-/uitschakelen: Indien ingeschakeld, worden "
+"alle tools automatisch uitgevoerd voor deze sessie."
+
+msgid "Drive Desktop"
+msgstr "Drive Desktop"
+
+msgid "Stop Driving Desktop (disconnect)"
+msgstr "Besturing bureaublad stoppen (verbinding verbreken)"
+
+msgid "Drive Desktop (starts handshake and enables auto mode)"
+msgstr "Drive Desktop (start handshake en schakelt automatische modus in)"
+
+msgid "Run a task"
+msgstr "Een taak uitvoeren"
+
+msgid "Chat History"
+msgstr "Chatgeschiedenis"
+
+msgid "Loading..."
+msgstr "Laden..."
+
+msgid "Clear All History"
+msgstr "Alle geschiedenis wissen"
 
 msgid ""
-"Mathtext rendering fell back to Unicode replacement (matplotlib not "
-"installed or error occurred)"
+"Are you sure you want to delete all chat history files? This action cannot "
+"be undone."
 msgstr ""
-"Mathtext-rendering is teruggevallen op Unicode-vervanging (matplotlib niet "
-"geïnstalleerd of er is een fout opgetreden)"
+"Weet u zeker dat u alle chatgeschiedenisbestanden wilt verwijderen? Deze "
+"actie kan niet ongedaan worden gemaakt."
 
-msgid "Thinking"
-msgstr "Denken…"
+msgid "Clear All"
+msgstr "Alles wissen"
 
-msgid "Searched for: %1"
-msgstr "Gezocht naar: %1"
+msgid "Retry from this message?"
+msgstr "Vanaf dit bericht opnieuw proberen?"
 
-msgid "Show %1 results"
-msgstr "%1 resultaten tonen"
+msgid ""
+"This will remove %1 message(s) after this point and generate a new response."
+msgstr ""
+"Dit verwijdert %1 bericht(en) na dit punt en genereert een nieuw antwoord."
 
-msgid "Save & Retry"
-msgstr "Opslaan en opnieuw proberen"
+msgid "Retry"
+msgstr "Opnieuw proberen"
 
-msgid "Copy to clipboard"
-msgstr "Naar klembord kopiëren"
+msgid "Compacted Context Summary"
+msgstr "Samenvatting van gecomprimeerde context"
 
-msgid "Edit message"
-msgstr "Bericht bewerken"
+#, javascript-format
+msgid "Compacted up to %1%2 • Citations active"
+msgstr "Gecomprimeerd tot %1%2 • Citaties actief"
 
-msgid "Edit response"
-msgstr "Antwoord bewerken"
+msgid "Close"
+msgstr "Sluiten"
 
-msgid "Retry from here"
-msgstr "Vanaf hier opnieuw proberen"
+msgid "No compaction summary available."
+msgstr "Geen compressiesamenvatting beschikbaar."
 
-msgid "Regenerate response"
-msgstr "Antwoord opnieuw genereren"
+msgid "Copy"
+msgstr "Kopiëren"
 
-msgid "Share output with assistant"
-msgstr "Uitvoer delen met assistent"
+msgid "Compacting…"
+msgstr "Comprimeren…"
 
-msgid "Stop reading"
+msgid "Re-compact"
+msgstr "Opnieuw comprimeren"
+
+msgid "Incrementally compact new uncompacted conversation turns."
+msgstr "Nieuwe ongecomprimeerde gespreksbeurten incrementeel comprimeren."
+
+msgid "Recompact All"
+msgstr "Alles opnieuw comprimeren"
+
+msgid ""
+"Re-summarize the entire conversation from turn 1 from scratch, creating a "
+"fresh, unified compaction."
+msgstr ""
+"Het hele gesprek vanaf beurt 1 vanaf nul opnieuw samenvatten, waardoor een "
+"nieuwe, uniforme compressie ontstaat."
+
+msgid "Copy conversation"
+msgstr "Gesprek kopiëren"
+
+msgid "Command"
+msgstr "Opdracht"
+
+msgid "View compacted context summary"
+msgstr "Samenvatting van gecomprimeerde context bekijken"
+
+msgid "Compacting context in background…"
+msgstr "Context comprimeren op de achtergrond…"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Don't keep open"
+msgstr "Niet open houden"
+
+msgid "Keep open"
+msgstr "Open houden"
+
+msgid "Dismiss"
+msgstr "Negeren"
+
+msgid "The user denied this tool call."
+msgstr "De gebruiker heeft deze gereedschapsaanroep geweigerd."
+
+msgid "Send a message to start chatting"
+msgstr "Stuur een bericht om te beginnen met chatten"
+
+msgid "Attach File"
+msgstr "Bestand bijvoegen"
+
+msgid "Images (*.png *.jpg *.jpeg *.gif *.webp *.bmp *.svg)"
+msgstr "Afbeeldingen (*.png *.jpg *.jpeg *.gif *.webp *.bmp *.svg)"
+
+msgid ""
+"Text files (*.txt *.md *.json *.csv *.log *.xml *.yaml *.yml *.ini *.conf "
+"*.sh *.py *.js *.ts *.qml)"
+msgstr ""
+"Tekstbestanden (*.txt *.md *.json *.csv *.log *.xml *.yaml *.yml *.ini "
+"*.conf *.sh *.py *.js *.ts *.qml)"
+
+msgid "All files (*)"
+msgstr "Alle bestanden (*)"
+
+msgid "Message input"
+msgstr "Berichtinvoer"
+
+msgid "Type a message…"
+msgstr "Typ een bericht…"
+
+msgid "Initializing…"
+msgstr "Initialiseren…"
+
+msgid "Attach file or image"
+msgstr "Bestand of afbeelding bijvoegen"
+
+msgid "Transcribing…"
+msgstr "Transcriberen…"
+
+msgid "Preparing…"
+msgstr "Voorbereiden…"
+
+msgid "Wait for the current reply"
+msgstr "Wachten op het huidige antwoord"
+
+msgid "Click to stop and send"
+msgstr "Klik om te stoppen en te verzenden"
+
+msgid "Release to send"
+msgstr "Laat los om te verzenden"
+
+msgid "Click to start"
+msgstr "Klik om te starten"
+
+msgid "Click to toggle, hold to talk"
+msgstr "Klik om te wisselen, ingedrukt houden om te spreken"
+
+msgid "Send"
+msgstr "Verzenden"
+
+msgid "Stop"
+msgstr "Stoppen"
+
+msgid "Cancel LLM request"
+msgstr "LLM-verzoek annuleren"
+
+msgid "Stop reading aloud"
 msgstr "Voorlezen stoppen"
 
-msgid "Read aloud"
-msgstr "Voorlezen"
-
-msgid "The model loaded this skill's instructions into context before acting."
-msgstr ""
-"Het model heeft de instructies van deze vaardigheid in de context geladen "
-"alvorens te handelen."
-
-msgid "Code"
-msgstr "Code"
-
-msgid "Copied"
-msgstr "Gekopieerd"
-
-msgid "Copy code"
-msgstr "Code kopiëren"
-
-msgid "Stop command"
-msgstr "Opdracht stoppen"
-
-msgid "Open terminal attached to this session"
-msgstr "Terminal gekoppeld aan deze sessie openen"
-
-msgid "Collapse result"
-msgstr "Resultaat samenvouwen"
-
-msgid "Copy output"
-msgstr "Uitvoer kopiëren"
+msgid "Drop files here to attach"
+msgstr "Sleep bestanden hierheen om ze bij te voegen"
 
 msgid ""
 "Internal scheme for API keys has been migrated. If your key is now missing "
@@ -2589,6 +2571,48 @@ msgstr "Hulpmiddelen"
 
 msgid "Custom Tools"
 msgstr "Aangepaste tools"
+
+#~ msgid ""
+#~ "Some gateways (for example Hermes Agent) read reasoning from "
+#~ "model_options instead of the top-level reasoning_effort field. Enable "
+#~ "only for endpoints that expect it; other APIs may reject the unknown "
+#~ "field."
+#~ msgstr ""
+#~ "Sommige gateways (bijvoorbeeld Hermes Agent) lezen redeneren uit "
+#~ "model_options in plaats van het top-level veld reasoning_effort. Schakel "
+#~ "alleen in voor endpoints die dit verwachten; andere API's weigeren "
+#~ "mogelijk het onbekende veld."
+
+#~ msgid ""
+#~ "Required to surface reasoning content on OpenAI / Poe / OpenRouter / "
+#~ "Azure (POSTs to /v1/responses instead of /v1/chat/completions). Auto-set "
+#~ "when picking a preset."
+#~ msgstr ""
+#~ "Vereist om redeneercontent weer te geven op OpenAI / Poe / OpenRouter / "
+#~ "Azure (POST naar /v1/responses in plaats van /v1/chat/completions). "
+#~ "Automatisch ingesteld bij het kiezen van een preset."
+
+#~ msgid "Enable OpenRouter attribution"
+#~ msgstr "OpenRouter-vermelding inschakelen"
+
+#~ msgid ""
+#~ "OpenRouter usage is credited to PlasmaLLM in its public app rankings "
+#~ "while requests include only the app name and URL. Uncheck to stop sending "
+#~ "these headers."
+#~ msgstr ""
+#~ "OpenRouter-gebruik wordt in de openbare app-ranglijsten aan PlasmaLLM "
+#~ "toegeschreven; verzoeken bevatten alleen de appnaam en URL. Schakel uit "
+#~ "om deze headers niet meer te verzenden."
+
+#~ msgid ""
+#~ "OpenRouter attribution lets OpenRouter see that you used PlasmaLLM to "
+#~ "access their API. Nothing about your conversations is shared."
+#~ msgstr ""
+#~ "OpenRouter-vermelding laat OpenRouter zien dat je PlasmaLLM hebt gebruikt "
+#~ "om hun API te benaderen. Niets over je gesprekken wordt gedeeld."
+
+#~ msgid "OpenRouter:"
+#~ msgstr "OpenRouter:"
 
 #~ msgid "Chat"
 #~ msgstr "Chat"
