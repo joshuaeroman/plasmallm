@@ -18,6 +18,7 @@ import org.kde.draganddrop as DragDrop
 import "profiles.js" as Profiles
 import "driverManager.js" as DriverManager
 import "utils.js" as Utils
+import "modelCapabilities.js" as ModelCapabilities
 
 PlasmaExtras.Representation {
     id: fullRep
@@ -274,7 +275,8 @@ PlasmaExtras.Representation {
             { cmd: "/save",     desc: i18n("Save chat to file") },
             { cmd: "/settings", desc: i18n("Open settings") },
             { cmd: "/skills",   desc: i18n("List discovered skills and their status") },
-            { cmd: "/task",     desc: i18n("Run a saved task (/task <name>)") }
+            { cmd: "/task",     desc: i18n("Run a saved task (/task <name>)") },
+            { cmd: "/thinking", desc: i18n("Show or set thinking effort (/thinking <level>)") }
         ];
         if (root.isDriverServiceActive) {
             list.push({ cmd: "/drive", desc: i18n("Toggle Drive Desktop mode (starts handshake and auto mode)") });
@@ -1534,7 +1536,7 @@ PlasmaExtras.Representation {
                                 event.accepted = true;
                             } else if (slashPopup.filteredSlashCommands.length === 1) {
                                 var cmd = slashPopup.filteredSlashCommands[0].cmd;
-                                inputField.text = (cmd === "/model" || cmd === "/task" || cmd === "/profile") ? cmd + " " : cmd;
+                                inputField.text = (cmd === "/model" || cmd === "/task" || cmd === "/profile" || cmd === "/thinking") ? cmd + " " : cmd;
                                 inputField.cursorPosition = inputField.text.length;
                                 event.accepted = true;
                             } else {
@@ -1602,7 +1604,7 @@ PlasmaExtras.Representation {
                                 }
                             }
                             onClicked: {
-                                inputField.text = (modelData.cmd === "/model" || modelData.cmd === "/task" || modelData.cmd === "/profile") ? modelData.cmd + " " : modelData.cmd;
+                                inputField.text = (modelData.cmd === "/model" || modelData.cmd === "/task" || modelData.cmd === "/profile" || modelData.cmd === "/thinking") ? modelData.cmd + " " : modelData.cmd;
                                 inputField.cursorPosition = inputField.text.length;
                                 inputField.forceActiveFocus();
                             }
@@ -1774,6 +1776,53 @@ PlasmaExtras.Representation {
                                 inputField.cursorPosition = inputField.text.length;
                                 inputField.forceActiveFocus();
                             }
+                        }
+                    }
+                }
+            }
+
+            PlasmaComponents.ToolButton {
+                id: thinkingToolButton
+                readonly property string effectiveEffort: root.effectiveReasoningEffort
+                visible: (root.activeEffortChoices || []).length > 0
+                enabled: !root.isLoading && root.systemPromptReady
+                icon.name: "tools-wizard"
+                text: ModelCapabilities.effortShortLabel(effectiveEffort, i18n)
+                display: effectiveEffort === "default"
+                    ? QQC2.AbstractButton.IconOnly
+                    : QQC2.AbstractButton.TextBesideIcon
+                checkable: true
+                checked: thinkingMenu.opened
+                Accessible.name: i18n("Thinking: %1", ModelCapabilities.effortLabel(effectiveEffort, i18n))
+                PlasmaComponents.ToolTip.text: i18n("Thinking: %1", ModelCapabilities.effortLabel(effectiveEffort, i18n))
+                PlasmaComponents.ToolTip.delay: Kirigami.Units.toolTipDelay
+                PlasmaComponents.ToolTip.visible: hovered && !thinkingMenu.opened
+                onClicked: {
+                    if (thinkingMenu.opened) {
+                        thinkingMenu.close();
+                    } else {
+                        var estHeight = thinkingMenu.implicitHeight > 0
+                            ? thinkingMenu.implicitHeight
+                            : ((root.activeEffortChoices.length * Kirigami.Units.gridUnit * 2) + Kirigami.Units.smallSpacing * 2);
+                        thinkingMenu.popup(thinkingToolButton, 0, -estHeight);
+                    }
+                }
+
+                QQC2.Menu {
+                    id: thinkingMenu
+                    closePolicy: QQC2.Menu.CloseOnEscape | QQC2.Menu.CloseOnPressOutsideParent
+                }
+
+                Instantiator {
+                    model: root.activeEffortChoices
+                    onObjectAdded: function(index, object) { thinkingMenu.insertItem(index, object); }
+                    onObjectRemoved: function(index, object) { thinkingMenu.removeItem(object); }
+                    delegate: QQC2.MenuItem {
+                        text: ModelCapabilities.effortLabel(modelData, i18n)
+                        icon.name: modelData === thinkingToolButton.effectiveEffort ? "checkmark" : ""
+                        onTriggered: {
+                            root.setReasoningEffort(modelData);
+                            inputField.forceActiveFocus();
                         }
                     }
                 }
