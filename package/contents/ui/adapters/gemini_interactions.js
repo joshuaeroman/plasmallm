@@ -589,10 +589,12 @@ function sendStreaming(opts) {
         stream: true,
         store: true,
         generation_config: {
-            temperature: opts.temperature / 100.0,
             max_output_tokens: opts.maxTokens
         }
     };
+    if (typeof opts.temperature === "number" && !isNaN(opts.temperature)) {
+        body.generation_config.temperature = opts.temperature / 100.0;
+    }
 
     if (opts.reasoningEffort && opts.reasoningEffort !== "off") {
         body.generation_config.thinking_level = opts.reasoningEffort;

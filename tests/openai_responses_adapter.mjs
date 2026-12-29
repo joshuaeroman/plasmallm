@@ -89,6 +89,27 @@ function send(extra) {
     return { handle, result };
 }
 
+// Temperature omission and numeric scaling (including 0).
+send();
+let tbody = JSON.parse(requests.shift().body);
+ok(!("temperature" in tbody), "openai_responses omits temperature when undefined");
+
+send({ temperature: 70 });
+tbody = JSON.parse(requests.shift().body);
+eq(tbody.temperature, 0.7, "openai_responses sends temperature / 100.0 when numeric");
+
+send({ temperature: 0 });
+tbody = JSON.parse(requests.shift().body);
+eq(tbody.temperature, 0, "openai_responses sends 0 when temperature is 0");
+
+send({ temperature: 30, reasoningEffort: "high" });
+tbody = JSON.parse(requests.shift().body);
+eq(tbody.temperature, 1, "openai_responses forces temperature 1 when explicit temperature + reasoning on");
+
+send({ reasoningEffort: "high" });
+tbody = JSON.parse(requests.shift().body);
+ok(!("temperature" in tbody), "openai_responses omits temperature when reasoning on and temperature undefined");
+
 // The system prompt belongs in `instructions`; an input system item is
 // history to Responses gateways and shadows their own prompt on Anthropic.
 let { result } = send({

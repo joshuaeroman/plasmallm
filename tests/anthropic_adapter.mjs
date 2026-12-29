@@ -79,6 +79,19 @@ eq(req.url, "https://api.anthropic.com/v1/messages", "native anthropic url");
 eq(req.headers["x-api-key"], "test-key", "native anthropic x-api-key");
 ok(!("Authorization" in req.headers), "native anthropic omits Bearer");
 ok(!("CommandCode-Session-Id" in req.headers), "native anthropic omits CommandCode-Session-Id");
+ok(!("temperature" in JSON.parse(req.body)), "anthropic omits temperature even when numeric value passed");
+
+// Anthropic omits temperature when undefined and when extended thinking is enabled.
+req = send({ temperature: undefined });
+ok(!("temperature" in JSON.parse(req.body)), "anthropic omits temperature when undefined");
+
+req = send({ temperature: 0, reasoningEffort: "high", thinkingBudget: 2048 });
+let thinkBody = JSON.parse(req.body);
+ok(!("temperature" in thinkBody), "anthropic omits temperature with extended thinking");
+eq(thinkBody.thinking, { type: "enabled", budget_tokens: 2048 }, "anthropic extended thinking enabled");
+eq(thinkBody.max_tokens, 3072, "anthropic adds thinking budget on top of max_tokens");
+ok(Anthropic.capabilities.reasoningHelp.indexOf("Temperature") === -1,
+    "anthropic reasoningHelp no longer mentions forcing temperature");
 
 // Command Code Provider API: /v1 not doubled, Bearer + CommandCode-Session-Id sent.
 req = send({ endpoint: "https://api.commandcode.ai/provider/v1", sessionId: "sess-cc-1" });

@@ -431,11 +431,16 @@ BaseConfigPage {
 
     Component.onCompleted: {
         profilesList = Profiles.ensureDefault(configPage, i18n("Default"));
+        advancedExpanded = (cfg_providerName === "Custom");
         loadModelCache();
         // Initial reconcile: load key then models then capture.
         _configGen++;
         reconcileConfig({}, _configGen);
     }
+
+    property bool advancedExpanded: false
+    property string _committedApiEndpoint: ""
+    readonly property bool hasAdvancedSettings: caps.chatMode !== "decisions" || cfg_apiType === "openai"
 
     // OpenAI-compatible presets only (Anthropic/Gemini each have a single fixed
     // endpoint, so they don't need a preset dropdown). The "Custom" sentinel at
@@ -478,6 +483,14 @@ BaseConfigPage {
     onCfg_geminiAuthMethodChanged: { if (!inConfigTxn && _initialized) scheduleFallbackReconcile(); }
     onCfg_geminiVertexAuthTypeChanged: { if (!inConfigTxn && _initialized) scheduleFallbackReconcile(); }
     onCfg_providerNameChanged: { if (!inConfigTxn && _initialized) scheduleFallbackReconcile(); }
+    onCfg_sendTemperatureChanged: {
+        if (sendTemperatureCheckBox && sendTemperatureCheckBox.checked !== cfg_sendTemperature)
+            sendTemperatureCheckBox.checked = cfg_sendTemperature;
+    }
+    onCfg_temperatureChanged: {
+        if (temperatureSlider && Math.round(temperatureSlider.value) !== cfg_temperature)
+            temperatureSlider.value = cfg_temperature;
+    }
     onCfg_appAttributionChanged: {
         if (appAttributionCheckBox && appAttributionCheckBox.checked !== cfg_appAttribution)
             appAttributionCheckBox.checked = cfg_appAttribution;
@@ -563,6 +576,7 @@ BaseConfigPage {
                     }
                 }
             }
+            if (sendTemperatureCheckBox) sendTemperatureCheckBox.checked = cfg_sendTemperature;
             if (temperatureSlider) temperatureSlider.value = cfg_temperature;
             if (maxTokensSpinBox) maxTokensSpinBox.value = cfg_maxTokens;
             if (thinkingBudgetSpinBox) thinkingBudgetSpinBox.value = cfg_thinkingBudget;
@@ -575,6 +589,7 @@ BaseConfigPage {
             if (reasoningModelOptionsCheckBox) reasoningModelOptionsCheckBox.checked = cfg_reasoningModelOptions;
             if (showThoughtsCheckBox) showThoughtsCheckBox.checked = cfg_showThoughts;
             if (apiEndpointField) apiEndpointField.text = cfg_apiEndpoint;
+            _committedApiEndpoint = cfg_apiEndpoint || "";
             syncEndpointPresetIndex();
             syncModelComboIndex();
         } catch (e) {
@@ -598,6 +613,10 @@ BaseConfigPage {
             if (pick && (!pick.url || pick.url.length === 0) && cfg_openaiLastEndpoint && cfg_openaiLastEndpoint.length > 0) {
                 cfg_apiEndpoint = cfg_openaiLastEndpoint;
                 cfg_providerName = pick.name;
+                rootItem._sendTemperatureTouched = true;
+                cfg_sendTemperature = (pick.name === "Custom");
+                if (cfg_providerName === "Custom")
+                    advancedExpanded = true;
                 cfg_modelName = "";
                 _allowModelAutoSelect = true;
                 if (apiEndpointField) apiEndpointField.text = cfg_apiEndpoint;
@@ -622,6 +641,10 @@ BaseConfigPage {
         }
         if (baseApiType === "gemini")
             cfg_providerName = "Google Gemini";
+        rootItem._sendTemperatureTouched = true;
+        cfg_sendTemperature = (cfg_providerName === "Custom");
+        if (cfg_providerName === "Custom")
+            advancedExpanded = true;
         if (apiType === "exa") {
             cfg_modelName = "exa";
             _allowModelAutoSelect = false;
@@ -691,9 +714,13 @@ BaseConfigPage {
                 cfg_apiEndpoint = p.url;
             cfg_providerName = p.name;
             cfg_usesResponsesAPI = !!p.usesResponsesAPI;
-            if (providerChanged && cfg_apiType !== "exa") {
-                cfg_modelName = "";
-                _allowModelAutoSelect = true;
+            if (providerChanged) {
+                rootItem._sendTemperatureTouched = true;
+                cfg_sendTemperature = false;
+                if (cfg_apiType !== "exa") {
+                    cfg_modelName = "";
+                    _allowModelAutoSelect = true;
+                }
             }
             if (apiEndpointField)
                 apiEndpointField.text = (p.url && p.url.length > 0) ? p.url : cfg_apiEndpoint;
@@ -703,25 +730,39 @@ BaseConfigPage {
             }
         } else {
             cfg_providerName = "Custom";
-            if (providerChanged && cfg_apiType !== "exa") {
-                cfg_modelName = "";
-                _allowModelAutoSelect = true;
+            if (providerChanged) {
+                rootItem._sendTemperatureTouched = true;
+                cfg_sendTemperature = true;
+                advancedExpanded = true;
+                if (cfg_apiType !== "exa") {
+                    cfg_modelName = "";
+                    _allowModelAutoSelect = true;
+                }
             }
         }
         endConfigTxn({ prevKeySlot: prevSlot });
     }
 
     function applyEndpointEdit(text) {
+        var normText = String(text || "").trim().replace(/\/+$/, "");
+        var normPrev = String(_committedApiEndpoint || "").trim().replace(/\/+$/, "");
+        var endpointChanged = (normText !== normPrev);
         var prevSlot = currentSlot();
         beginConfigTxn();
         cfg_apiEndpoint = text;
+        _committedApiEndpoint = text || "";
         if (caps.providerPresets) {
             var matched = false;
             for (var i = 1; i < presetEndpoints.length; i++) {
-                if (text === presetEndpoints[i].url) {
+                var normPreset = String(presetEndpoints[i].url || "").trim().replace(/\/+$/, "");
+                if (normPreset.length > 0 && normText === normPreset) {
                     if (endpointPreset) endpointPreset.currentIndex = i;
                     cfg_providerName = presetEndpoints[i].name;
                     cfg_usesResponsesAPI = !!presetEndpoints[i].usesResponsesAPI;
+                    if (endpointChanged) {
+                        rootItem._sendTemperatureTouched = true;
+                        cfg_sendTemperature = false;
+                    }
                     matched = true;
                     break;
                 }
@@ -729,7 +770,20 @@ BaseConfigPage {
             if (!matched) {
                 if (endpointPreset) endpointPreset.currentIndex = 0;
                 cfg_providerName = "Custom";
+                if (endpointChanged) {
+                    rootItem._sendTemperatureTouched = true;
+                    cfg_sendTemperature = true;
+                    advancedExpanded = true;
+                }
             }
+        } else if (cfg_apiType === "gemini" && endpointChanged) {
+            var isKnownGemini = normText.length === 0
+                || normText === "https://generativelanguage.googleapis.com"
+                || normText === "https://aiplatform.googleapis.com";
+            rootItem._sendTemperatureTouched = true;
+            cfg_sendTemperature = !isKnownGemini;
+            if (!isKnownGemini)
+                advancedExpanded = true;
         }
         if (cfg_apiType === "gemini")
             cfg_providerName = "Google Gemini";
@@ -826,9 +880,11 @@ BaseConfigPage {
 
         beginConfigTxn();
         _switchingProfile = true;
+        rootItem._sendTemperatureTouched = false;
         cfg_activeProfileId = id;
         Profiles.applyToKCM(p, configPage);
         syncModelParamControls();
+        advancedExpanded = (cfg_providerName === "Custom");
         availableModels = [];
         _switchingProfile = false;
         endConfigTxn({ prevKeySlot: prevSlot, copyKey: copyKey });
@@ -1255,56 +1311,6 @@ BaseConfigPage {
             Layout.fillWidth: true
         }
 
-        ColumnLayout {
-            Kirigami.FormData.label: i18n("Temperature: %1%", Math.round(temperatureSlider.value))
-            Layout.fillWidth: true
-            spacing: Kirigami.Units.smallSpacing
-            visible: caps.chatMode !== "decisions"
-
-            QQC2.Slider {
-                id: temperatureSlider
-                Layout.fillWidth: true
-                from: 0
-                to: 100
-                stepSize: 1
-                value: cfg_temperature
-                onValueChanged: {
-                    if (!_initialized) return;
-                    cfg_temperature = value;
-                    rootItem.triggerCapture();
-                }
-            }
-
-            RowLayout {
-                Layout.fillWidth: true
-                QQC2.Label {
-                    text: i18n("Precise")
-                    font: Kirigami.Theme.smallFont
-                }
-                Item { Layout.fillWidth: true }
-                QQC2.Label {
-                    text: i18n("Creative")
-                    font: Kirigami.Theme.smallFont
-                }
-            }
-        }
-
-        QQC2.SpinBox {
-            id: maxTokensSpinBox
-            Kirigami.FormData.label: i18n("Max Tokens:")
-            visible: caps.chatMode !== "decisions"
-            from: 64
-            to: 32768
-            stepSize: 64
-            editable: true
-            value: cfg_maxTokens
-            onValueModified: {
-                if (!_initialized) return;
-                cfg_maxTokens = value;
-                rootItem.triggerCapture();
-            }
-        }
-
         QQC2.ComboBox {
             id: reasoningEffortCombo
             Kirigami.FormData.label: i18n("Thinking:")
@@ -1388,22 +1394,6 @@ BaseConfigPage {
         }
 
         QQC2.CheckBox {
-            id: usesResponsesAPICheckBox
-            text: i18n("Use Responses API")
-            visible: cfg_apiType === "openai"
-            checked: cfg_usesResponsesAPI
-            onCheckedChanged: {
-                if (!_initialized) return;
-                cfg_usesResponsesAPI = checked;
-                rootItem.triggerCapture();
-            }
-
-            QQC2.ToolTip.text: i18n("Use /v1/responses instead of /v1/chat/completions. Auto-set for presets that use it.")
-            QQC2.ToolTip.delay: 500
-            QQC2.ToolTip.visible: hovered
-        }
-
-        QQC2.CheckBox {
             id: appAttributionCheckBox
             text: i18n("Attribute requests to PlasmaLLM")
             checked: rootItem.effectiveActiveAttribution()
@@ -1427,6 +1417,111 @@ BaseConfigPage {
             wrapMode: Text.WordWrap
             opacity: 0.7
             font: Kirigami.Theme.smallFont
+        }
+
+        RowLayout {
+            id: advancedSectionHeader
+            Kirigami.FormData.isSection: true
+            Layout.fillWidth: true
+            visible: hasAdvancedSettings
+            spacing: Kirigami.Units.smallSpacing
+
+            QQC2.ToolButton {
+                id: advancedSectionToggle
+                text: i18n("Advanced")
+                icon.name: advancedExpanded ? "arrow-down" : "arrow-right"
+                onClicked: advancedExpanded = !advancedExpanded
+            }
+
+            Kirigami.Separator {
+                Layout.fillWidth: true
+            }
+        }
+
+        ColumnLayout {
+            Kirigami.FormData.label: cfg_sendTemperature
+                ? i18n("Temperature: %1%", Math.round(temperatureSlider.value))
+                : i18n("Temperature:")
+            Layout.fillWidth: true
+            spacing: Kirigami.Units.smallSpacing
+            visible: advancedExpanded && caps.chatMode !== "decisions" && effectiveApiType !== "anthropic"
+
+            QQC2.CheckBox {
+                id: sendTemperatureCheckBox
+                text: i18n("Override temperature")
+                checked: cfg_sendTemperature
+                onToggled: {
+                    if (!_initialized) return;
+                    rootItem._sendTemperatureTouched = true;
+                    cfg_sendTemperature = checked;
+                    rootItem.triggerCapture();
+                }
+
+                QQC2.ToolTip.text: i18n("When unchecked, temperature is omitted so the provider uses its model default. Many modern reasoning models reject explicit temperature values.")
+                QQC2.ToolTip.delay: 500
+                QQC2.ToolTip.visible: hovered
+            }
+
+            QQC2.Slider {
+                id: temperatureSlider
+                Layout.fillWidth: true
+                enabled: cfg_sendTemperature
+                from: 0
+                to: 100
+                stepSize: 1
+                value: cfg_temperature
+                onValueChanged: {
+                    if (!_initialized || Math.round(value) === cfg_temperature) return;
+                    cfg_temperature = Math.round(value);
+                    rootItem.triggerCapture();
+                }
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                enabled: cfg_sendTemperature
+                QQC2.Label {
+                    text: i18n("Precise")
+                    font: Kirigami.Theme.smallFont
+                }
+                Item { Layout.fillWidth: true }
+                QQC2.Label {
+                    text: i18n("Creative")
+                    font: Kirigami.Theme.smallFont
+                }
+            }
+        }
+
+        QQC2.SpinBox {
+            id: maxTokensSpinBox
+            Kirigami.FormData.label: i18n("Max Tokens:")
+            visible: advancedExpanded && caps.chatMode !== "decisions"
+            from: 64
+            to: 32768
+            stepSize: 64
+            editable: true
+            value: cfg_maxTokens
+            onValueModified: {
+                if (!_initialized) return;
+                cfg_maxTokens = value;
+                rootItem.triggerCapture();
+            }
+        }
+
+        QQC2.CheckBox {
+            id: usesResponsesAPICheckBox
+            text: i18n("Use Responses API")
+            visible: advancedExpanded && cfg_apiType === "openai"
+            checked: cfg_usesResponsesAPI
+            onCheckedChanged: {
+                if (!_initialized) return;
+                cfg_usesResponsesAPI = checked;
+                rootItem.triggerCapture();
+            }
+
+            QQC2.ToolTip.text: i18n("Use /v1/responses instead of /v1/chat/completions. Auto-set for presets that use it.")
+            QQC2.ToolTip.delay: 500
+            QQC2.ToolTip.visible: hovered
         }
 
         Kirigami.Separator {

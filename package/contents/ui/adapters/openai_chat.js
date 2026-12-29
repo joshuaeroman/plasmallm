@@ -524,10 +524,12 @@ function sendStreaming(opts) {
     var body = {
         model: model,
         messages: translatedMessages,
-        temperature: temperature / 100.0,
         max_tokens: maxTokens,
         stream: true
     };
+    if (typeof temperature === "number" && !isNaN(temperature)) {
+        body.temperature = temperature / 100.0;
+    }
     if (opts.reasoningEffort && opts.reasoningEffort !== "off") {
         if (opts.reasoningModelOptions) {
             // Some gateways (Hermes Agent) decode per-request options from

@@ -86,6 +86,19 @@ function sse(delta) {
         "data: [DONE]\n\n";
 }
 
+// Temperature omission and numeric scaling (including 0).
+send();
+let tbody = JSON.parse(requests.shift().body);
+ok(!("temperature" in tbody), "openai_chat omits temperature when undefined");
+
+send({ temperature: 70 });
+tbody = JSON.parse(requests.shift().body);
+eq(tbody.temperature, 0.7, "openai_chat sends temperature / 100.0 when numeric");
+
+send({ temperature: 0 });
+tbody = JSON.parse(requests.shift().body);
+eq(tbody.temperature, 0, "openai_chat sends 0 when temperature is 0");
+
 // Reasoning placement. Gateways that decode per-request options read
 // model_options; everything else keeps the top-level field.
 let result = send({ reasoningEffort: "high" });

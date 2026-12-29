@@ -149,7 +149,6 @@ BaseConfigPage {
                                 apiKey: key || "",
                                 model: model,
                                 messages: messages,
-                                temperature: 0,
                                 maxTokens: 512,
                                 geminiApiVariant: Api.clampGeminiApiVariant(prof.geminiApiVariant, prof.geminiAuthMethod, prof.geminiVertexAuthType),
                                 geminiAuthMethod: prof.geminiAuthMethod,

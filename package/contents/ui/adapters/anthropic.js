@@ -38,7 +38,7 @@ var capabilities = {
     reasoningEffort: true,
     thinkingBudget: true,
     fetchModels: true,
-    reasoningHelp: "Anthropic enables extended thinking when effort is not Off, using the token budget below. Temperature is forced to max while thinking."
+    reasoningHelp: "Anthropic enables extended thinking when effort is not Off, using the token budget below."
 };
 
 function setHeaders(xhr, apiKey, endpoint, opts) {
@@ -330,7 +330,6 @@ function sendStreaming(opts) {
     var endpoint = opts.endpoint;
     var apiKey = opts.apiKey;
     var model = opts.model;
-    var temperature = opts.temperature;
     var maxTokens = opts.maxTokens;
     var tools = opts.tools;
     var onChunk = opts.onChunk;
@@ -526,16 +525,13 @@ function sendStreaming(opts) {
         model: model,
         max_tokens: maxTokens,
         messages: translated.messages,
-        temperature: temperature / 100.0,
         stream: true
     };
-    // Extended thinking. Requires temperature=1 and max_tokens > budget_tokens,
-    // so override both. The user's configured maxTokens still bounds the
-    // visible reply (we add the budget on top).
+    // Extended thinking. Requires max_tokens > budget_tokens, so add the budget
+    // on top so the user's configured maxTokens still bounds the visible reply.
     if (opts.reasoningEffort && opts.reasoningEffort !== "off"
             && opts.thinkingBudget && opts.thinkingBudget > 0) {
         body.thinking = { type: "enabled", budget_tokens: opts.thinkingBudget };
-        body.temperature = 1;
         body.max_tokens = maxTokens + opts.thinkingBudget;
     } else if (opts.opencodeAuth) {
         // Claude defaults to no thinking when the field is omitted. Qwen and

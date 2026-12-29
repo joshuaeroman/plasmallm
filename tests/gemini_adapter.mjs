@@ -139,7 +139,40 @@ eq(chat.headers["Authorization"], "Bearer ya29.tok", "gcloud bearer auth unchang
 chat = requests.shift();
 eq(chat.url, "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-argon:streamGenerateContent?alt=sse",
     "AI Studio URL unchanged");
+eq(JSON.parse(chat.body).generationConfig.temperature, 0.7, "gemini sends temperature / 100.0 when numeric");
 eq(requests.length, 0, "no stray requests");
+
+// Temperature omission and zero value on Gemini generateContent.
+({ handle, result } = send({ endpoint: "https://generativelanguage.googleapis.com", apiKey: "AIza", geminiAuthMethod: "aistudio", temperature: undefined }));
+chat = requests.shift();
+ok(!("temperature" in JSON.parse(chat.body).generationConfig), "gemini omits temperature when undefined");
+
+({ handle, result } = send({ endpoint: "https://generativelanguage.googleapis.com", apiKey: "AIza", geminiAuthMethod: "aistudio", temperature: 0 }));
+chat = requests.shift();
+eq(JSON.parse(chat.body).generationConfig.temperature, 0, "gemini sends 0 when temperature is 0");
+
+// Temperature omission and numeric values on Gemini Interactions API.
+const GeminiInteractions = loadModule("../package/contents/ui/adapters/gemini_interactions.js", {
+    ToolManager: {},
+    console: Object.assign({}, console, { error: function() {} }),
+    i18n: function(s) { return s; }
+});
+function sendInteractions(extra) {
+    GeminiInteractions.sendStreaming(Object.assign({
+        endpoint: "https://generativelanguage.googleapis.com",
+        apiKey: "AIza",
+        model: "gemini-4-argon",
+        maxTokens: 100,
+        messages: [{ role: "user", content: "hi" }],
+        geminiAuthMethod: "aistudio",
+        onChunk: function() {},
+        onComplete: function() {}
+    }, extra || {}));
+    return JSON.parse(requests.shift().body);
+}
+ok(!("temperature" in sendInteractions().generation_config), "gemini_interactions omits temperature when omitted");
+eq(sendInteractions({ temperature: 70 }).generation_config.temperature, 0.7, "gemini_interactions sends temperature / 100.0");
+eq(sendInteractions({ temperature: 0 }).generation_config.temperature, 0, "gemini_interactions sends 0 when temperature is 0");
 
 // --- fetchModels (express key): models.dev candidates, verified ---
 const MODELS_DEV = JSON.stringify({ "google-vertex": { models: {

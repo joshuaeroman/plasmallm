@@ -965,7 +965,6 @@ PlasmoidItem {
                         { role: "system", content: Utils.CHAT_SUMMARY_INSTRUCTION },
                         { role: "user", content: prompt }
                     ],
-                    temperature: 0.2,
                     maxTokens: 512,
                     geminiApiVariant: Api.clampGeminiApiVariant(conn.geminiApiVariant,
                                                                 conn.geminiAuthMethod, conn.geminiVertexAuthType),
@@ -3723,7 +3722,7 @@ PlasmoidItem {
                 exaApiKey: root.exaApiKey,
                 model: Plasmoid.configuration.modelName,
                 messages: messages,
-                temperature: Plasmoid.configuration.temperature,
+                temperature: Plasmoid.configuration.sendTemperature ? Plasmoid.configuration.temperature : undefined,
                 maxTokens: Plasmoid.configuration.maxTokens,
                 reasoningEffort: Plasmoid.configuration.reasoningEffort,
                 reasoningModelOptions: Plasmoid.configuration.reasoningModelOptions,
@@ -4114,7 +4113,6 @@ PlasmoidItem {
                 sessionId: root.chatSessionId,
                 model: conn.model,
                 messages: messages,
-                temperature: 0,
                 maxTokens: 512,
                 geminiApiVariant: Api.clampGeminiApiVariant(conn.geminiApiVariant, conn.geminiAuthMethod, conn.geminiVertexAuthType),
                 geminiAuthMethod: conn.geminiAuthMethod,
@@ -4985,6 +4983,9 @@ PlasmoidItem {
                 Plasmoid.configuration.openrouterAttribution === true);
             profiles.forEach(p => {
                 Profiles.PROFILE_FIELDS.forEach(f => {
+                    // Leave sendTemperature unseeded so the v7 -> v8 migration
+                    // derives it from each profile's endpoint and temperature.
+                    if (f === "sendTemperature") return;
                     if (p[f] === undefined && Plasmoid.configuration[f] !== undefined) {
                         p[f] = Plasmoid.configuration[f];
                     }
@@ -5065,7 +5066,8 @@ fi
             // users who opted out do not get reset to true before v6 -> v7 runs.
             Profiles.seedMissingField(profilesV4, "appAttribution",
                 Plasmoid.configuration.openrouterAttribution === true);
-            Profiles.backfillProfiles(profilesV4);
+            // Leave sendTemperature unseeded so v7 -> v8 derives it per profile.
+            Profiles.backfillProfiles(profilesV4, ["sendTemperature"]);
             Profiles.saveProfiles(Plasmoid.configuration, profilesV4);
             Plasmoid.configuration.profilesSchemaVersion = 4;
         }
@@ -5134,6 +5136,27 @@ fi
             var activeV7 = Profiles.getActive(profilesV7, Plasmoid.configuration.activeProfileId);
             Plasmoid.configuration.appAttribution = Profiles.resolveAttribution(activeV7, legacyAttr);
             Plasmoid.configuration.profilesSchemaVersion = 7;
+        }
+
+        // Migration: v7 -> v8 (opt-in temperature via sendTemperature).
+        // Seed sendTemperature per existing profile: true for Custom endpoints
+        // or customized temperatures (not 70 / 100), false otherwise. Preserve
+        // existing saved temperature values in all cases.
+        if (Plasmoid.configuration.profilesSchemaVersion === 7) {
+            var presetUrls = ["https://aiplatform.googleapis.com"];
+            var allPresets = Api.getAllPresets() || [];
+            for (var pi = 0; pi < allPresets.length; pi++) {
+                if (allPresets[pi].url)
+                    presetUrls.push(allPresets[pi].url);
+            }
+            var profilesV8 = Profiles.loadProfiles(Plasmoid.configuration);
+            Profiles.seedSendTemperature(profilesV8, presetUrls);
+            Profiles.saveProfiles(Plasmoid.configuration, profilesV8);
+            var activeV8 = Profiles.getActive(profilesV8, Plasmoid.configuration.activeProfileId);
+            Plasmoid.configuration.sendTemperature = activeV8
+                ? (activeV8.sendTemperature === true)
+                : Profiles.shouldSeedSendTemperature(Plasmoid.configuration, presetUrls);
+            Plasmoid.configuration.profilesSchemaVersion = 8;
         }
 
         // Seed sysInfo from previous run if available
