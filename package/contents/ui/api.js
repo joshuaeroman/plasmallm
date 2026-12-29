@@ -13,6 +13,7 @@
 .import "walletCore.js" as WalletCore
 .import "skills.js" as Skills
 .import "memory.js" as Memory
+.import "modelCapabilities.js" as ModelCapabilities
 
 function localISODateTime() {
     var d = new Date();
@@ -441,12 +442,66 @@ function fetchModels(apiType, endpoint, apiKey, usesResponsesAPI, opts, callback
     // credentials, once per session. Chat turns then only read the cache.
     probeServerAgentEndpoint(apiType, endpoint, apiKey, opts && opts.providerName);
 
+    var wrappedCallback = function(err, models, status, nativeMeta) {
+        if (!err && nativeMeta && opts && opts.modelCacheSlot) {
+            ModelCapabilities.setNativeSlotMetadata(opts.modelCacheSlot, nativeMeta);
+        }
+        if (callback) callback(err, models, status, nativeMeta || null);
+    };
+
     var ad = Adapters.getAdapter(apiType);
     // openai's fetchModels takes the extra flag; other adapters ignore it.
     if (apiType === "openai") {
-        return ad.fetchModels(endpoint, apiKey, !!usesResponsesAPI, opts, callback);
+        return ad.fetchModels(endpoint, apiKey, !!usesResponsesAPI, opts, wrappedCallback);
     }
-    return ad.fetchModels(endpoint, apiKey, opts, callback);
+    return ad.fetchModels(endpoint, apiKey, opts, wrappedCallback);
+}
+
+// --- Model capabilities & thinking-level helpers ---
+
+function normalizeEffortValue(val) { return ModelCapabilities.normalizeEffortValue(val); }
+function isActiveEffort(val) { return ModelCapabilities.isActiveEffort(val); }
+function effortLabel(effort, i18nFn) { return ModelCapabilities.effortLabel(effort, i18nFn); }
+function effortShortLabel(effort, i18nFn) { return ModelCapabilities.effortShortLabel(effort, i18nFn); }
+function availableEffortsFor(resolvedMeta) { return ModelCapabilities.availableEffortsFor(resolvedMeta); }
+function ensureModelsDevLoaded(callback) { return ModelCapabilities.fetchModelsDevCatalog(callback); }
+function isOllamaTarget(providerName, endpoint) { return ModelCapabilities.isOllamaTarget(providerName, endpoint); }
+function probeOllamaModel(endpoint, modelId, callback) { return ModelCapabilities.probeOllamaModel(endpoint, modelId, callback); }
+function parsePersistedCapabilities(jsonStr) { return ModelCapabilities.parsePersistedMap(jsonStr); }
+function compactCapabilityRecord(rec) { return ModelCapabilities.compactRecord(rec); }
+
+function buildSlotCapabilityMap(modelIds, nativeMetaMap, apiType, providerName, endpoint, geminiAuthMethod) {
+    var catalog = ModelCapabilities.getCachedModelsDevCatalog();
+    return ModelCapabilities.buildSlotCapabilityMap(
+        modelIds, nativeMetaMap, catalog, apiType, providerName, endpoint, geminiAuthMethod);
+}
+
+/**
+ * Resolve the normalized capability record for a model using priority order:
+ *   1. Native metadata (in-memory slot cache, Ollama /api/show, or persisted slot map)
+ *   2. models.dev/api.json overlay (if already loaded in memory)
+ *   3. Adapter static fallback
+ */
+function resolveModelCapabilities(opts) {
+    opts = opts || {};
+    var apiType = opts.apiType || "openai";
+    var modelId = opts.model || "";
+    var slot = opts.slot || "";
+    var nativeMeta = ModelCapabilities.getNativeMetadata(slot, modelId);
+    if (!nativeMeta && opts.endpoint && ModelCapabilities.isOllamaTarget(opts.providerName, opts.endpoint)) {
+        nativeMeta = ModelCapabilities.getCachedOllamaMeta(opts.endpoint, modelId);
+    }
+    if (!nativeMeta && opts.persistedMap) {
+        nativeMeta = ModelCapabilities.getPersistedRecord(opts.persistedMap, slot, modelId);
+    }
+    var catalog = ModelCapabilities.getCachedModelsDevCatalog();
+    var devMeta = null;
+    if (catalog && modelId) {
+        var providerIds = ModelCapabilities.modelsDevProviderIds(
+            apiType, opts.providerName, opts.endpoint, opts.geminiAuthMethod);
+        devMeta = ModelCapabilities.lookupModelsDev(catalog, modelId, providerIds);
+    }
+    return ModelCapabilities.resolveCapabilities(nativeMeta, devMeta, apiType, modelId);
 }
 
 function buildTools(apiType, options) {

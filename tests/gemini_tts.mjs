@@ -36,7 +36,8 @@ function loadModule(relPath, extraScope = {}) {
 }
 
 const AgentPlatform = loadModule("../package/contents/ui/adapters/agentPlatform.js");
-const G = loadModule("../package/contents/ui/ttsAdapters/gemini_tts.js", { AgentPlatform });
+const ModelCapabilities = loadModule("../package/contents/ui/modelCapabilities.js");
+const G = loadModule("../package/contents/ui/ttsAdapters/gemini_tts.js", { AgentPlatform, ModelCapabilities });
 
 let failed = 0;
 function eq(actual, expected, msg) {
@@ -151,6 +152,7 @@ while (requests.length) {
 eq(got, ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts", "gemini-2.5-flash-tts", "gemini-2.5-pro-tts"],
     "unreachable TTS model dropped");
 
+ModelCapabilities.clearModelsDevCache();
 got = null;
 G.fetchModels(AP, "AQ.key", function(err, models) { got = models; });
 requests.shift().respond(503, "down");

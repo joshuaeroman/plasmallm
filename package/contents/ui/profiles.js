@@ -102,7 +102,7 @@ const PROFILE_DEFAULTS = {
     sendTemperature: false,
     temperature: 100,
     maxTokens: 2048,
-    reasoningEffort: "off",
+    reasoningEffort: "default",
     reasoningModelOptions: false,
     thinkingBudget: 4096,
     showThoughts: true,
@@ -433,6 +433,17 @@ function seedSendTemperature(profiles, knownPresetUrls) {
     profiles.forEach(p => {
         if (p && p.sendTemperature === undefined)
             p.sendTemperature = shouldSeedSendTemperature(p, knownPresetUrls);
+    });
+    return profiles;
+}
+
+/** Migrate legacy reasoningEffort "off" (or empty) to "default" for v8 -> v9. */
+function migrateReasoningEffort(profiles) {
+    if (!profiles || !Array.isArray(profiles)) return profiles || [];
+    profiles.forEach(p => {
+        if (!p) return;
+        if (!p.reasoningEffort || p.reasoningEffort === "off")
+            p.reasoningEffort = "default";
     });
     return profiles;
 }

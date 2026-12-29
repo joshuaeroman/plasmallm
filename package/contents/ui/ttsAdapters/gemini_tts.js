@@ -4,6 +4,7 @@
 */
 
 .import "../adapters/agentPlatform.js" as AgentPlatform
+.import "../modelCapabilities.js" as ModelCapabilities
 
 // Native Gemini TTS adapter (generateContent with responseModalities AUDIO).
 // Works with Agent Platform express-mode keys and AI Studio keys. Newer
@@ -263,14 +264,28 @@ function fetchModels(endpoint, apiKey, callback) {
     var key = trimStr(apiKey);
     var defaults = defaultKnownModels();
 
-    var xhr = new XMLHttpRequest();
     if (isAgentPlatform(base)) {
-        xhr.open("GET", "https://models.dev/api.json");
-    } else {
-        xhr.open("GET", base + "/v1beta/models?pageSize=1000");
-        if (key.length)
-            xhr.setRequestHeader("x-goog-api-key", key);
+        ModelCapabilities.fetchModelsDevIds(["google-vertex", "google"], isTtsModel, [], function(err, found) {
+            var list = Array.isArray(found) ? found : [];
+            if (list.length === 0) {
+                callback(null, defaults);
+                return;
+            }
+            if (!key.length) {
+                callback(null, mergeWithDefaults(list));
+                return;
+            }
+            AgentPlatform.verifyModels(base, key, "global", mergeWithDefaults(list), function(reachable) {
+                callback(null, reachable.length > 0 ? reachable : defaults);
+            });
+        }, 25000);
+        return;
     }
+
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", base + "/v1beta/models?pageSize=1000");
+    if (key.length)
+        xhr.setRequestHeader("x-goog-api-key", key);
     xhr.timeout = 25000;
     xhr.ontimeout = function() {
         callback(null, defaults);
@@ -285,44 +300,22 @@ function fetchModels(endpoint, apiKey, callback) {
         var found = [];
         try {
             var json = JSON.parse(xhr.responseText);
-            if (isAgentPlatform(base)) {
-                var providers = ["google-vertex", "google"];
-                for (var p = 0; p < providers.length; p++) {
-                    var entry = json[providers[p]];
-                    var ids = entry && entry.models ? Object.keys(entry.models) : [];
-                    for (var i = 0; i < ids.length; i++) {
-                        if (isTtsModel(ids[i]) && found.indexOf(ids[i]) === -1)
-                            found.push(ids[i]);
-                    }
-                }
-            } else {
-                var models = json.models || [];
-                for (var j = 0; j < models.length; j++) {
-                    var name = String(models[j].name || "").replace(/^models\//, "");
-                    if (isTtsModel(name))
-                        found.push(name);
-                }
+            var models = json.models || [];
+            for (var j = 0; j < models.length; j++) {
+                var name = String(models[j].name || "").replace(/^models\//, "");
+                if (isTtsModel(name))
+                    found.push(name);
             }
         } catch (e) {
             callback(null, defaults);
             return;
         }
-        if (!isAgentPlatform(base)) {
-            if (!found.length || !key.length || key.indexOf("ya29.") === 0) {
-                callback(null, found.length ? found : defaults);
-                return;
-            }
-            AgentPlatform.verifyStudioModels(base, key, found, function(usable) {
-                callback(null, usable.length > 0 ? usable : found);
-            });
+        if (!found.length || !key.length || key.indexOf("ya29.") === 0) {
+            callback(null, found.length ? found : defaults);
             return;
         }
-        if (!key.length) {
-            callback(null, mergeWithDefaults(found));
-            return;
-        }
-        AgentPlatform.verifyModels(base, key, "global", mergeWithDefaults(found), function(reachable) {
-            callback(null, reachable.length > 0 ? reachable : defaults);
+        AgentPlatform.verifyStudioModels(base, key, found, function(usable) {
+            callback(null, usable.length > 0 ? usable : found);
         });
     };
     try {

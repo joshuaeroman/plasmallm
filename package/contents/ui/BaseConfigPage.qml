@@ -297,6 +297,8 @@ SimpleKCM {
     property string cfg_lastClosedTimestampDefault
     property string cfg_availableModels
     property string cfg_availableModelsDefault
+    property string cfg_modelCapabilities
+    property string cfg_modelCapabilitiesDefault
     property bool cfg_enableWebSearch
     property bool cfg_enableWebSearchDefault
 
