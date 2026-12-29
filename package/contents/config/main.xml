@@ -30,9 +30,13 @@
       <label>API Key</label>
       <default></default>
     </entry>
+    <entry name="sendTemperature" type="Bool">
+      <label>Override temperature (omit temperature from requests when false)</label>
+      <default>false</default>
+    </entry>
     <entry name="temperature" type="Int">
       <label>Temperature (0-100)</label>
-      <default>70</default>
+      <default>100</default>
       <min>0</min>
       <max>100</max>
     </entry>

@@ -714,10 +714,12 @@ function sendStreaming(opts) {
     var body = {
         contents: translated.contents,
         generationConfig: {
-            temperature: temperature / 100.0,
             maxOutputTokens: maxTokens
         }
     };
+    if (typeof temperature === "number" && !isNaN(temperature)) {
+        body.generationConfig.temperature = temperature / 100.0;
+    }
     // AI Studio lite rejects thinkingBudget:0; Vertex 2.5 rejects thinkingLevel.
     // Helper picks a platform-safe config (never both fields).
     body.generationConfig.thinkingConfig = GeminiThinking.buildThinkingConfig(

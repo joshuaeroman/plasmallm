@@ -192,7 +192,6 @@ function compactHistory(opts, callback) {
             sessionId: opts.sessionId,
             model: model,
             messages: messages,
-            temperature: 0.2,
             maxTokens: 2048,
             geminiApiVariant: opts.geminiApiVariant,
             geminiAuthMethod: opts.geminiAuthMethod,

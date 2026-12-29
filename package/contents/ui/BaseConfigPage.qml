@@ -22,6 +22,7 @@ SimpleKCM {
     // profile's edit onto unmigrated sibling profiles.
     property var _preMigrationAttribution: undefined
     property bool _appAttributionTouched: false
+    property bool _sendTemperatureTouched: false
 
     // Config transaction: multi-field writes set _configTxnDepth > 0 so
     // onCfg_* handlers skip side effects (wallet/models/capture). endConfigTxn
@@ -81,6 +82,13 @@ SimpleKCM {
         if (cfg_profilesSchemaVersion < 7 && !_appAttributionTouched &&
                 typeof active.appAttribution === "boolean") {
             updated.appAttribution = active.appAttribution;
+        }
+        // On a pre-v8 config, leave sendTemperature undefined in the profile
+        // blob unless the user explicitly changed it, so main.qml's v7 -> v8
+        // migration still seeds it from the profile's endpoint/temperature.
+        if (cfg_profilesSchemaVersion < 8 && !_sendTemperatureTouched &&
+                active.sendTemperature === undefined) {
+            delete updated.sendTemperature;
         }
         for (var i = 0; i < profiles.length; i++) {
             if (profiles[i].id === updated.id) {
@@ -155,6 +163,8 @@ SimpleKCM {
     property string cfg_modelNameDefault
     property string cfg_apiKey
     property string cfg_apiKeyDefault
+    property bool cfg_sendTemperature
+    property bool cfg_sendTemperatureDefault
     property int cfg_temperature
     property int cfg_temperatureDefault
     property int cfg_maxTokens
