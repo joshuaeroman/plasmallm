@@ -5,6 +5,7 @@
 
 .import "../toolManager.js" as ToolManager
 .import "agentPlatform.js" as AgentPlatform
+.import "../modelCapabilities.js" as ModelCapabilities
 
 // Google Gemini Interactions API adapter (POST /v1beta/interactions?alt=sse).
 // Stateful implementation using server-side interaction storage.
@@ -41,34 +42,7 @@ var STATIC_VERTEX_GEMINI_MODELS = [
 ];
 
 function fetchModelsDev(providerId, filterFn, fallbackList, callback) {
-    var xhr = new XMLHttpRequest();
-    xhr.open("GET", "https://models.dev/api.json");
-    xhr.timeout = 10000;
-    xhr.ontimeout = function() {
-        callback(null, fallbackList, 200);
-    };
-    xhr.onreadystatechange = function() {
-        if (xhr.readyState === XMLHttpRequest.DONE) {
-            if (xhr.status === 200) {
-                try {
-                    var data = JSON.parse(xhr.responseText);
-                    var entry = data[providerId];
-                    if (entry && entry.models) {
-                        var ids = Object.keys(entry.models);
-                        if (filterFn) ids = ids.filter(filterFn);
-                        if (ids.length > 0) {
-                            callback(null, ids, 200);
-                            return;
-                        }
-                    }
-                } catch (e) {
-                    // ignore parse error
-                }
-            }
-            callback(null, fallbackList, 200);
-        }
-    };
-    xhr.send();
+    ModelCapabilities.fetchModelsDevIds(providerId, filterFn, fallbackList, callback, 10000);
 }
 
 function setHeaders(xhr, apiKey, opts) {
@@ -596,8 +570,16 @@ function sendStreaming(opts) {
         body.generation_config.temperature = opts.temperature / 100.0;
     }
 
-    if (opts.reasoningEffort && opts.reasoningEffort !== "off") {
-        body.generation_config.thinking_level = opts.reasoningEffort;
+    var effort = String(opts.reasoningEffort || "").trim().toLowerCase();
+    if (!effort || effort === "off") effort = "default";
+    var interactionsLevel = null;
+    if (effort === "minimal" || effort === "low" || effort === "medium" || effort === "high") {
+        interactionsLevel = effort;
+    } else if (effort === "xhigh" || effort === "max") {
+        interactionsLevel = "high";
+    }
+    if (interactionsLevel) {
+        body.generation_config.thinking_level = interactionsLevel;
         body.generation_config.thinking_summaries = "auto";
     }
 

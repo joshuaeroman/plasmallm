@@ -5,6 +5,7 @@
 
 .import "../toolManager.js" as ToolManager
 .import "../utils.js" as Utils
+.import "../modelCapabilities.js" as ModelCapabilities
 
 // Native Anthropic Messages API adapter (POST /v1/messages, GET /v1/models).
 // Translates the host's OpenAI-shaped neutral form to/from Anthropic wire
@@ -20,7 +21,7 @@
 
 var id = "anthropic";
 var displayName = "Anthropic";
-var ANTHROPIC_VERSION = "2023-06-01";
+var ANTHROPIC_VERSION = "2026-10-21";
 
 var presets = [
     { name: "Anthropic",    url: "https://api.anthropic.com" },
@@ -38,7 +39,7 @@ var capabilities = {
     reasoningEffort: true,
     thinkingBudget: true,
     fetchModels: true,
-    reasoningHelp: "Anthropic enables extended thinking when effort is not Off, using the token budget below."
+    reasoningHelp: "Anthropic uses adaptive thinking with effort levels on current Claude models, and a token budget on legacy models."
 };
 
 function setHeaders(xhr, apiKey, endpoint, opts) {
@@ -97,12 +98,22 @@ function fetchModels(endpoint, apiKey, opts, callback) {
                 try {
                     var response = JSON.parse(xhr.responseText);
                     var models = [];
+                    var metaMap = {};
+                    var hasMeta = false;
                     if (response.data) {
                         for (var i = 0; i < response.data.length; i++) {
-                            models.push(response.data[i].id);
+                            var item = response.data[i];
+                            models.push(item.id);
+                            if (typeof ModelCapabilities !== "undefined") {
+                                var parsedMeta = ModelCapabilities.parseAnthropicModelMeta(item);
+                                if (parsedMeta) {
+                                    metaMap[item.id] = parsedMeta;
+                                    hasMeta = true;
+                                }
+                            }
                         }
                     }
-                    callback(null, models, xhr.status);
+                    callback(null, models, xhr.status, hasMeta ? metaMap : null);
                 } catch (e) {
                     callback(i18n("Failed to parse models: %1", e.message), null, xhr.status);
                 }
@@ -527,15 +538,41 @@ function sendStreaming(opts) {
         messages: translated.messages,
         stream: true
     };
-    // Extended thinking. Requires max_tokens > budget_tokens, so add the budget
-    // on top so the user's configured maxTokens still bounds the visible reply.
-    if (opts.reasoningEffort && opts.reasoningEffort !== "off"
-            && opts.thinkingBudget && opts.thinkingBudget > 0) {
-        body.thinking = { type: "enabled", budget_tokens: opts.thinkingBudget };
-        body.max_tokens = maxTokens + opts.thinkingBudget;
-    } else if (opts.opencodeAuth) {
-        // Claude defaults to no thinking when the field is omitted. Qwen and
-        // MiniMax on OpenCode default to thinking-on, so Off must be explicit.
+    var effort = String(opts.reasoningEffort || "").trim().toLowerCase();
+    if (!effort || effort === "off") effort = "default";
+
+    var hasAuthoritativeCaps = !!(opts.modelCapabilities
+        && !opts.modelCapabilities.isFallback
+        && opts.modelCapabilities.reasoning);
+    var modelCaps = hasAuthoritativeCaps ? opts.modelCapabilities.reasoning : null;
+    var modelLower = String(model || "").toLowerCase();
+    var isClaudeModel = modelLower.indexOf("claude") !== -1;
+    // Legacy budget-only Claude models (e.g. Haiku 4.5, Sonnet 4.5, Claude 3.7)
+    // do not accept adaptive thinking / output_config.effort and use budget_tokens.
+    var usesLegacyBudgetOnly = false;
+    if (modelCaps) {
+        usesLegacyBudgetOnly = modelCaps.usesBudget === true
+            && (!Array.isArray(modelCaps.efforts) || modelCaps.efforts.length === 0);
+    } else if (/claude-(3-7|sonnet-4-0|opus-4-0|opus-4-1|sonnet-4-5|haiku-4-5)/.test(modelLower)) {
+        usesLegacyBudgetOnly = true;
+    }
+
+    if (effort === "none") {
+        body.thinking = { type: "disabled" };
+    } else if (effort !== "default") {
+        if (usesLegacyBudgetOnly) {
+            var budget = (opts.thinkingBudget && opts.thinkingBudget > 0) ? opts.thinkingBudget : 4096;
+            body.thinking = { type: "enabled", budget_tokens: budget };
+            body.max_tokens = maxTokens + budget;
+        } else {
+            body.thinking = { type: "adaptive" };
+            if (effort !== "adaptive" && effort !== "auto") {
+                body.output_config = { effort: effort };
+            }
+        }
+    } else if (opts.opencodeAuth && !isClaudeModel) {
+        // Non-Claude models routed through Anthropic protocol on OpenCode
+        // (e.g. Qwen, MiniMax) default to thinking-on; disable on default.
         body.thinking = { type: "disabled" };
     }
     if (translated.system && translated.system.length > 0) {

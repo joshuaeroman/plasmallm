@@ -111,6 +111,55 @@ eq(C.budgetToThinkingLevel(500, "x"), "LOW", "map low");
 eq(C.budgetToThinkingLevel(4096, "x"), "MEDIUM", "map mid");
 eq(C.budgetToThinkingLevel(16000, "x"), "HIGH", "map high");
 
+// --- Unified effort mode (5th/6th arg) ---
+eq(
+    C.buildThinkingConfig("gemini-3.6-flash", 4096, false, "agentplatform", "default"),
+    {},
+    "Vertex 3.6-flash default omits thinkingLevel and thinkingBudget"
+);
+eq(
+    C.buildThinkingConfig("gemini-3.6-flash", 4096, true, "agentplatform", "minimal"),
+    { includeThoughts: true, thinkingLevel: "MINIMAL" },
+    "Vertex 3.6-flash minimal sends thinkingLevel MINIMAL"
+);
+eq(
+    C.buildThinkingConfig("gemini-3.1-pro-preview", 4096, false, "agentplatform", "minimal"),
+    { thinkingLevel: "LOW" },
+    "Vertex 3.1-pro-preview clamps MINIMAL to LOW"
+);
+eq(
+    C.buildThinkingConfig("gemini-3.1-pro-preview", 4096, false, "aistudio", "high"),
+    { thinkingLevel: "HIGH" },
+    "AI Studio 3.1-pro-preview high sends thinkingLevel HIGH"
+);
+eq(
+    C.buildThinkingConfig("gemini-2.5-flash", 4096, false, "agentplatform", "high"),
+    { thinkingBudget: 4096 },
+    "Vertex 2.5-flash stays on thinkingBudget even when effort passed"
+);
+eq(
+    C.buildThinkingConfig("gemini-2.5-flash", 4096, false, "agentplatform", "none"),
+    { thinkingBudget: 0 },
+    "Vertex 2.5-flash none maps to thinkingBudget 0"
+);
+eq(
+    C.buildThinkingConfig("gemini-2.5-flash", 4096, false, "aistudio", "high",
+        { isFallback: true, reasoning: { supported: true, efforts: ["none", "low", "medium", "high"] } }),
+    { thinkingBudget: 4096 },
+    "Gemini 2.5 stays on thinkingBudget even with OpenCode fallback efforts"
+);
+eq(
+    C.buildThinkingConfig("gemini-3.6-flash", 4096, false, "agentplatform", "xhigh",
+        { isFallback: true, reasoning: { supported: true, usesBudget: true, efforts: null } }),
+    { thinkingLevel: "HIGH" },
+    "Gemini 3.6-flash ignores fallback usesBudget and clamps xhigh to HIGH"
+);
+eq(
+    C.buildThinkingConfig("gemini-3.6-flash", 4096, false, "agentplatform", "adaptive"),
+    {},
+    "Gemini 3.6-flash omits unsupported adaptive effort"
+);
+
 if (failed) {
     console.error(failed + " failure(s)");
     process.exit(1);

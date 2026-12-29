@@ -85,13 +85,41 @@ ok(!("temperature" in JSON.parse(req.body)), "anthropic omits temperature even w
 req = send({ temperature: undefined });
 ok(!("temperature" in JSON.parse(req.body)), "anthropic omits temperature when undefined");
 
-req = send({ temperature: 0, reasoningEffort: "high", thinkingBudget: 2048 });
+req = send({ temperature: 0, model: "claude-sonnet-5-6", reasoningEffort: "high" });
 let thinkBody = JSON.parse(req.body);
-ok(!("temperature" in thinkBody), "anthropic omits temperature with extended thinking");
-eq(thinkBody.thinking, { type: "enabled", budget_tokens: 2048 }, "anthropic extended thinking enabled");
-eq(thinkBody.max_tokens, 3072, "anthropic adds thinking budget on top of max_tokens");
+ok(!("temperature" in thinkBody), "anthropic omits temperature with adaptive thinking");
+eq(thinkBody.thinking, { type: "adaptive" }, "anthropic current Claude uses adaptive thinking");
+eq(thinkBody.output_config, { effort: "high" }, "anthropic current Claude sends output_config.effort");
+eq(thinkBody.max_tokens, 1024, "anthropic adaptive thinking keeps max_tokens unchanged");
 ok(Anthropic.capabilities.reasoningHelp.indexOf("Temperature") === -1,
     "anthropic reasoningHelp no longer mentions forcing temperature");
+
+// Legacy budget-only Claude model (e.g. Haiku 4.5) uses enabled + budget_tokens,
+// even when fallback modelCapabilities (isFallback: true) are passed from main.qml.
+req = send({
+    model: "claude-haiku-4-5",
+    reasoningEffort: "high",
+    thinkingBudget: 2048,
+    modelCapabilities: { isFallback: true, reasoning: { supported: true, efforts: ["none", "low", "medium", "high"], usesBudget: null } }
+});
+let legacyBody = JSON.parse(req.body);
+eq(legacyBody.thinking, { type: "enabled", budget_tokens: 2048 }, "anthropic legacy budget model uses enabled+budget_tokens with fallback caps");
+eq(legacyBody.max_tokens, 3072, "anthropic legacy budget adds thinking budget on top of max_tokens");
+ok(!("output_config" in legacyBody), "anthropic legacy budget omits output_config");
+
+// Default omits thinking; explicit "none" sends disabled; OpenCode non-Claude disables on default.
+req = send({ model: "claude-sonnet-5-6", reasoningEffort: "default" });
+let defBody = JSON.parse(req.body);
+ok(!("thinking" in defBody) && !("output_config" in defBody), "anthropic default omits thinking and output_config");
+
+req = send({ model: "claude-haiku-5-5", reasoningEffort: "none" });
+eq(JSON.parse(req.body).thinking, { type: "disabled" }, "anthropic explicit none sends thinking.disabled");
+
+req = send({ model: "qwen3-max", reasoningEffort: "default", opencodeAuth: true });
+eq(JSON.parse(req.body).thinking, { type: "disabled" }, "opencode non-Claude sends thinking.disabled on default");
+
+req = send({ model: "claude-sonnet-5-6", reasoningEffort: "default", opencodeAuth: true });
+ok(!("thinking" in JSON.parse(req.body)), "opencode Claude omits thinking on default");
 
 // Command Code Provider API: /v1 not doubled, Bearer + CommandCode-Session-Id sent.
 req = send({ endpoint: "https://api.commandcode.ai/provider/v1", sessionId: "sess-cc-1" });
@@ -122,7 +150,7 @@ ok(Anthropic.presets.some(p => p.name === "RouterPlus" && p.url === "https://api
 req = send({ endpoint: "https://api.routerplus.com", sessionId: "sess-rp-1", attribution: true });
 eq(req.url, "https://api.routerplus.com/v1/messages", "routerplus anthropic messages url");
 eq(req.headers["x-api-key"], "test-key", "routerplus anthropic sends x-api-key");
-eq(req.headers["anthropic-version"], "2023-06-01", "routerplus anthropic sends anthropic-version");
+eq(req.headers["anthropic-version"], "2026-10-21", "routerplus anthropic sends anthropic-version");
 eq(req.headers["x-session-id"], "sess-rp-1", "routerplus anthropic sends x-session-id");
 eq(req.headers["HTTP-Referer"], "https://github.com/joshuaeroman/plasmallm", "routerplus anthropic sends HTTP-Referer");
 eq(req.headers["X-Title"], "PlasmaLLM", "routerplus anthropic sends X-Title");
@@ -137,7 +165,7 @@ eq(req.headers["x-session-id"], "sess-rp-3", "routerplus provider name sends x-s
 Anthropic.fetchModels("https://api.routerplus.com", "test-key", { attribution: true }, () => {});
 req = requests.shift();
 eq(req.url, "https://api.routerplus.com/v1/models", "routerplus anthropic models url");
-eq(req.headers["anthropic-version"], "2023-06-01", "routerplus anthropic models sends anthropic-version");
+eq(req.headers["anthropic-version"], "2026-10-21", "routerplus anthropic models sends anthropic-version");
 eq(req.headers["HTTP-Referer"], "https://github.com/joshuaeroman/plasmallm", "routerplus anthropic models sends HTTP-Referer");
 eq(req.headers["X-Title"], "PlasmaLLM", "routerplus anthropic models sends X-Title");
 

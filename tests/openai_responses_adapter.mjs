@@ -109,6 +109,21 @@ eq(tbody.temperature, 1, "openai_responses forces temperature 1 when explicit te
 send({ reasoningEffort: "high" });
 tbody = JSON.parse(requests.shift().body);
 ok(!("temperature" in tbody), "openai_responses omits temperature when reasoning on and temperature undefined");
+eq(tbody.reasoning, { effort: "high", summary: "auto" }, "openai_responses active reasoning sends effort+summary");
+
+send({ reasoningEffort: "default", temperature: 30 });
+tbody = JSON.parse(requests.shift().body);
+ok(!("reasoning" in tbody), "openai_responses omits reasoning on default");
+eq(tbody.temperature, 0.3, "openai_responses keeps temperature on default");
+
+send({ reasoningEffort: "none", temperature: 30 });
+tbody = JSON.parse(requests.shift().body);
+eq(tbody.reasoning, { effort: "none" }, "openai_responses sends reasoning.effort=none without summary");
+eq(tbody.temperature, 0.3, "openai_responses preserves temperature when reasoning is explicitly none");
+
+send({ reasoningEffort: "xhigh" });
+tbody = JSON.parse(requests.shift().body);
+eq(tbody.reasoning, { effort: "xhigh", summary: "auto" }, "openai_responses forwards expanded xhigh effort");
 
 // The system prompt belongs in `instructions`; an input system item is
 // history to Responses gateways and shadows their own prompt on Anthropic.
