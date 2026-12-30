@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PlasmaLLM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:41-0500\n"
+"POT-Creation-Date: 2026-12-29 19:14-0500\n"
 "PO-Revision-Date: 2026-04-07 21:00-0400\n"
 "Last-Translator: Claude (machine translation)\n"
 "Language-Team: Dutch\n"
@@ -17,14 +17,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Color button"
-msgstr "Kleurknop"
-
-msgid "Current color is %1. This button will open a color chooser dialog."
-msgstr "Huidige kleur is %1. Deze knop opent een kleurkeuzevenster."
-
-msgid "Current color is %1."
-msgstr "Huidige kleur is %1."
+msgid ""
+"Decisions models cannot generate chat text. Use it as your active profile "
+"for single-shot evaluations, or select it as the Command Validator profile "
+"in Tools settings."
+msgstr ""
+"Decisions-modellen kunnen geen chattekst genereren. Gebruik deze als uw "
+"actieve profiel voor eenmalige evaluaties, of selecteer deze als profiel "
+"voor de opdrachtvalidator in de Hulpmiddelen-instellingen."
 
 msgid "Request timed out after 30 seconds"
 msgstr "Verzoek verlopen na 30 seconden"
@@ -32,17 +32,8 @@ msgstr "Verzoek verlopen na 30 seconden"
 msgid "Failed to parse models: %1"
 msgstr "Modellen konden niet worden geparseerd: %1"
 
-msgid "Failed to fetch models"
-msgstr "Modellen ophalen mislukt"
-
-msgid "Authentication failed — check your API key (HTTP 400): %1"
-msgstr "Authenticatie mislukt — controleer uw API-sleutel (HTTP 400): %1"
-
-msgid "Authentication failed (HTTP %1) — check your API key: %2"
-msgstr "Authenticatie mislukt (HTTP %1) — controleer uw API-sleutel: %2"
-
-msgid "no response — check your endpoint URL"
-msgstr "geen reactie — controleer de URL van uw eindpunt"
+msgid "Failed to fetch models: HTTP %1"
+msgstr "Modellen konden niet worden opgehaald: HTTP %1"
 
 msgid "Invalid response format"
 msgstr "Ongeldig antwoordformaat"
@@ -52,21 +43,6 @@ msgstr "Antwoord kon niet worden geparseerd: %1"
 
 msgid "Request timed out"
 msgstr "Verzoek verlopen"
-
-msgid "Request failed"
-msgstr "Verzoek mislukt"
-
-msgid ""
-"This model version does not support combining Native tools (Search/Code) "
-"with custom commands. Please select a newer model (e.g., Gemini 3+) or "
-"disable Native features in Settings."
-msgstr ""
-"Deze modelversie ondersteunt het combineren van native tools (Zoeken/Code) "
-"met aangepaste opdrachten niet. Selecteer een nieuwer model (bijv. Gemini "
-"3+) of schakel native functies uit in Instellingen."
-
-msgid "Failed to fetch models: HTTP %1"
-msgstr "Modellen konden niet worden opgehaald: HTTP %1"
 
 msgid "Authentication failed (HTTP %1) — check your API key"
 msgstr "Authenticatie mislukt (HTTP %1) — controleer uw API-sleutel"
@@ -85,14 +61,29 @@ msgstr "API-fout %1"
 msgid "Request failed (no response) — check your endpoint URL"
 msgstr "Verzoek mislukt (geen antwoord) — controleer uw eindpunt-URL"
 
+msgid "Failed to fetch models"
+msgstr "Modellen ophalen mislukt"
+
+msgid "Authentication failed — check your API key (HTTP 400): %1"
+msgstr "Authenticatie mislukt — controleer uw API-sleutel (HTTP 400): %1"
+
+msgid "Authentication failed (HTTP %1) — check your API key: %2"
+msgstr "Authenticatie mislukt (HTTP %1) — controleer uw API-sleutel: %2"
+
+msgid "no response — check your endpoint URL"
+msgstr "geen reactie — controleer de URL van uw eindpunt"
+
+msgid "Request failed"
+msgstr "Verzoek mislukt"
+
 msgid ""
-"Decisions models cannot generate chat text. Use it as your active profile "
-"for single-shot evaluations, or select it as the Command Validator profile "
-"in Tools settings."
+"This model version does not support combining Native tools (Search/Code) "
+"with custom commands. Please select a newer model (e.g., Gemini 3+) or "
+"disable Native features in Settings."
 msgstr ""
-"Decisions-modellen kunnen geen chattekst genereren. Gebruik deze als uw "
-"actieve profiel voor eenmalige evaluaties, of selecteer deze als profiel "
-"voor de opdrachtvalidator in de Hulpmiddelen-instellingen."
+"Deze modelversie ondersteunt het combineren van native tools (Zoeken/Code) "
+"met aangepaste opdrachten niet. Selecteer een nieuwer model (bijv. Gemini "
+"3+) of schakel native functies uit in Instellingen."
 
 msgid "Ask before running"
 msgstr "Vragen voor uitvoering"
@@ -105,6 +96,10 @@ msgstr ""
 "Met dit hulpmiddel kan de primaire assistent originele transcripten ophalen "
 "uit geciteerde berichtbereiken. Het wordt automatisch uitgevoerd zonder "
 "toestemming te vragen wanneer Contextcompressie actief is."
+
+msgid "Manage and discover skills in the Skills settings page."
+msgstr ""
+"Beheer en ontdek vaardigheden op de pagina Vaardigheden in de instellingen."
 
 msgid "Ollama API"
 msgstr "Ollama API"
@@ -177,10 +172,6 @@ msgstr ""
 msgid "Enables LLM-triggered web searches via Ollama's search API"
 msgstr ""
 "Maakt LLM-geactiveerde webzoekopdrachten mogelijk via de zoek-API van Ollama"
-
-msgid "Manage and discover skills in the Skills settings page."
-msgstr ""
-"Beheer en ontdek vaardigheden op de pagina Vaardigheden in de instellingen."
 
 msgid ""
 "Runs a .sh file inside a skill folder. Per-run approval is skipped only when "
@@ -385,45 +376,6 @@ msgstr "Zoekaanbieder %1 niet ondersteund"
 msgid "Searching the web for: %1…"
 msgstr "Zoeken op het web naar: %1…"
 
-msgid "Microphone recording failed"
-msgstr "Microfoonopname mislukt"
-
-msgid "No microphone found"
-msgstr "Geen microfoon gevonden"
-
-msgid "No microphone available"
-msgstr "Geen microfoon beschikbaar"
-
-msgid "Recording…"
-msgstr "Opnemen…"
-
-msgid "Could not start recording: %1"
-msgstr "Kon opname niet starten: %1"
-
-msgid "Could not start shell audio recorder (install pw-record or ffmpeg)"
-msgstr "Kon shell-audiorecorder niet starten (installeer pw-record of ffmpeg)"
-
-msgid "Processing…"
-msgstr "Verwerken…"
-
-msgid "Failed to stop recording"
-msgstr "Stoppen van opname mislukt"
-
-msgid "Shell recorder stop is not configured"
-msgstr "Stoppen van shell-recorder is niet geconfigureerd"
-
-msgid "Shell recording failed"
-msgstr "Shell-opname mislukt"
-
-msgid "Recording stopped unexpectedly"
-msgstr "Opname onverwacht gestopt"
-
-msgid "Recording produced no file"
-msgstr "Opname heeft geen bestand opgeleverd"
-
-msgid "Recording failed"
-msgstr "Opname mislukt"
-
 msgid "No audio file to transcribe"
 msgstr "Geen audiobestand om te transcriberen"
 
@@ -476,6 +428,98 @@ msgstr "STT mislukt (HTTP %1)"
 msgid "STT request failed: %1"
 msgstr "STT-verzoek mislukt: %1"
 
+msgid "No tasks configured. Add a task to create reusable prompt shortcuts."
+msgstr ""
+"Geen taken geconfigureerd. Voeg een taak toe om herbruikbare "
+"promptsnelkoppelingen te maken."
+
+msgid "AUTO"
+msgstr "AUTO"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Add Task"
+msgstr "Taak toevoegen"
+
+msgid "Task name"
+msgstr "Taaknaam"
+
+msgid "Prompt to send"
+msgstr "Te verzenden prompt"
+
+msgid "Skip approvals"
+msgstr "Goedkeuringen overslaan"
+
+msgid "Auto-submit task prompt to chat"
+msgstr "Taakvraag automatisch naar chat sturen"
+
+msgid "Update Task"
+msgstr "Taak bijwerken"
+
+msgid "Save Task"
+msgstr "Taak opslaan"
+
+msgid "A task named \"%1\" already exists."
+msgstr "Er bestaat al een taak met de naam \"%1\"."
+
+msgid ""
+"Tasks are reusable prompt shortcuts. Use /task <name> in chat or the toolbar "
+"button to run them. Tasks with skip approvals enabled will run tools "
+"automatically."
+msgstr ""
+"Taken zijn herbruikbare promptsnelkoppelingen. Gebruik /task <naam> in de "
+"chat of de werkbalkknop om ze uit te voeren. Taken met goedkeuringen "
+"overslaan ingeschakeld zullen tools automatisch uitvoeren."
+
+msgid "Color button"
+msgstr "Kleurknop"
+
+msgid "Current color is %1. This button will open a color chooser dialog."
+msgstr "Huidige kleur is %1. Deze knop opent een kleurkeuzevenster."
+
+msgid "Current color is %1."
+msgstr "Huidige kleur is %1."
+
+msgid "Microphone recording failed"
+msgstr "Microfoonopname mislukt"
+
+msgid "No microphone found"
+msgstr "Geen microfoon gevonden"
+
+msgid "No microphone available"
+msgstr "Geen microfoon beschikbaar"
+
+msgid "Recording…"
+msgstr "Opnemen…"
+
+msgid "Could not start recording: %1"
+msgstr "Kon opname niet starten: %1"
+
+msgid "Could not start shell audio recorder (install pw-record or ffmpeg)"
+msgstr "Kon shell-audiorecorder niet starten (installeer pw-record of ffmpeg)"
+
+msgid "Processing…"
+msgstr "Verwerken…"
+
+msgid "Failed to stop recording"
+msgstr "Stoppen van opname mislukt"
+
+msgid "Shell recorder stop is not configured"
+msgstr "Stoppen van shell-recorder is niet geconfigureerd"
+
+msgid "Shell recording failed"
+msgstr "Shell-opname mislukt"
+
+msgid "Recording stopped unexpectedly"
+msgstr "Opname onverwacht gestopt"
+
+msgid "Recording produced no file"
+msgstr "Opname heeft geen bestand opgeleverd"
+
+msgid "Recording failed"
+msgstr "Opname mislukt"
+
 msgid "Refresh model list"
 msgstr "Modellijst vernieuwen"
 
@@ -494,318 +538,12 @@ msgstr "\"%1\" gebruiken"
 msgid "Fetching…"
 msgstr "Ophalen…"
 
-msgid "Speech-to-text is not configured"
-msgstr "Spraak-naar-tekst is niet geconfigureerd"
-
-msgid "Unknown STT backend: %1"
-msgstr "Onbekende STT-backend: %1"
-
-msgid "Whisper CLI runner is not available"
-msgstr "Whisper-CLI-runner is niet beschikbaar"
-
-msgid "Could not build Whisper command"
-msgstr "Kon Whisper-opdracht niet opbouwen"
-
-msgid "STT backend does not support model listing"
-msgstr "STT-backend ondersteunt het weergeven van modellen niet"
-
-msgid "New chat"
-msgstr "Nieuwe chat"
-
-msgid "Today"
-msgstr "Vandaag"
-
-msgid "Yesterday"
-msgstr "Gisteren"
-
-msgid "Previous 7 days"
-msgstr "Afgelopen 7 dagen"
-
-msgid "Older"
-msgstr "Ouder"
-
-msgid "No recent chats"
-msgstr "Geen recente chats"
-
-msgid "Open history folder..."
-msgstr "Geschiedenismap openen..."
-
-msgid "Clear all history..."
-msgstr "Alle geschiedenis wissen..."
-
-msgid "Tool Request: %1"
-msgstr "Gereedschapsverzoek: %1"
-
-msgid "Validating command against its justification…"
-msgstr "Opdracht wordt aan de hand van de rechtvaardiging gevalideerd…"
-
-msgid " (by %1)"
-msgstr " (door %1)"
-
-msgid " confidence %1"
-msgstr " zekerheid %1"
-
-#, javascript-format
-msgid "Validated: matches justification%1%2"
-msgstr "Gevalideerd: komt overeen met de rechtvaardiging%1%2"
-
-msgid "Command does not match its justification."
-msgstr "De opdracht komt niet overeen met de rechtvaardiging."
-
-msgid "Justification: %1"
-msgstr "Rechtvaardiging: %1"
-
-msgid "Deny"
-msgstr "Weigeren"
-
-msgid "Approve"
-msgstr "Goedkeuren"
-
-msgid ""
-"Execute a shell command on the user's system and return its output. "
-"Guidelines:\n"
-"- Use `pkexec` instead of `sudo` for any command requiring superuser "
-"privileges.\n"
-"- Chain steps with `&&`.\n"
-"- Commands run non-interactively. Never use commands that wait for user "
-"input (like `read`).\n"
-"- Use `kdialog` if you need to prompt the user for input or show a message "
-"box (e.g., `kdialog --inputbox \"Prompt\"`).\n"
-"- NEVER install packages, modify system configuration, reboot, or take any "
-"action that alters the system or disrupts the user without explicit "
-"permission.\n"
-"- When permission is needed, ask the user in plain text first.\n"
-"- For auto-run tools: Be conservative and prefer read-only commands. If an "
-"action is potentially disruptive, describe it in plain text and wait for "
-"explicit user approval before calling the tool.\n"
-"- You MUST prefer other, more specific tools (like plm_read_file, "
-"plm_write_file, plm_search_files, etc.) if they can accomplish the task. "
-"Only use this tool if no other tool is suitable."
-msgstr ""
-"Voert een shell-opdracht uit op het systeem van de gebruiker en retourneert "
-"de uitvoer. Richtlijnen:\n"
-"- Gebruik `pkexec` in plaats van `sudo` voor opdrachten die superuser-"
-"rechten vereisen.\n"
-"- Koppel stappen aan elkaar met `&&`.\n"
-"- Opdrachten worden niet-interactief uitgevoerd. Gebruik nooit opdrachten "
-"die wachten op gebruikersinvoer (zoals `read`).\n"
-"- Gebruik `kdialog` als u de gebruiker om invoer moet vragen of een "
-"berichtvenster moet weergeven (bijv. `kdialog --inputbox \"Prompt\"`).\n"
-"- Installeer NOOIT pakketten, wijzig geen systeemconfiguratie, start niet "
-"opnieuw op en onderneem geen actie die het systeem wijzigt of de gebruiker "
-"verstoort zonder expliciete toestemming.\n"
-"- Vraag de gebruiker eerst in platte tekst wanneer toestemming nodig is.\n"
-"- Voor automatisch uitgevoerde tools: wees voorzichtig en geef de voorkeur "
-"aan alleen-lezen opdrachten. Als een actie potentieel verstorend is, "
-"beschrijf deze dan in platte tekst en wacht op expliciete toestemming van de "
-"gebruiker voordat u de tool aanroept.\n"
-"- U MOET de voorkeur geven aan andere, specifiekere hulpprogramma's (zoals "
-"plm_read_file, plm_write_file, plm_search_files, enz.) als deze de taak "
-"kunnen volbrengen. Gebruik deze tool alleen als geen andere tool geschikt is."
-
-msgid ""
-"Read the contents of a file at the specified path. Access is restricted to "
-"allowed directories."
-msgstr ""
-"Leest de inhoud van een bestand op het opgegeven pad. Toegang is beperkt tot "
-"toegestane mappen."
-
-msgid ""
-"Write content to a file at the specified path. Access is restricted to "
-"allowed directories."
-msgstr ""
-"Schrijft inhoud naar een bestand op het opgegeven pad. Toegang is beperkt "
-"tot toegestane mappen."
-
-msgid ""
-"List the contents of a directory. Access is restricted to allowed "
-"directories."
-msgstr ""
-"Geeft een overzicht van de inhoud van een map. Toegang is beperkt tot "
-"toegestane mappen."
-
-msgid "Search for a pattern within files in a directory (recursive)."
-msgstr "Zoekt naar een patroon in bestanden in een map (recursief)."
-
-msgid "Perform an HTTP GET request to a URL and return the response content."
-msgstr ""
-"Voert een HTTP GET-verzoek uit naar een URL en retourneert de antwoordinhoud."
-
-msgid "Perform an HTTP request (POST, PUT, etc.) to a URL."
-msgstr "Voert een HTTP-verzoek (POST, PUT, enz.) uit naar een URL."
-
-msgid "Get the current content of the system clipboard."
-msgstr "Haalt de huidige inhoud van het systeemklembord op."
-
-msgid "Set the content of the system clipboard."
-msgstr "Stelt de inhoud van het systeemklembord in."
-
-msgid "Show a system notification."
-msgstr "Toont een systeemmelding."
-
-msgid "Open a URL in the default application (e.g., web browser)."
-msgstr "Opent een URL in de standaardtoepassing (bijv. webbrowser)."
-
-msgid ""
-"Perform a web search to find current information, news, or specific facts."
-msgstr ""
-"Voert een zoekopdracht op het web uit om actuele informatie, nieuws of "
-"specifieke feiten te vinden."
-
-msgid ""
-"Restore the full verbatim text and tool outputs of previously compacted "
-"messages by specifying the start and end message IDs from a cited message "
-"range."
-msgstr ""
-"Herstel de volledige letterlijke tekst en hulpmiddeluitvoer van eerder "
-"gecomprimeerde berichten door de begin- en eind-bericht-ID's van een "
-"geciteerd berichtbereik op te geven."
-
-msgid ""
-"Your justification is verified against the command before it runs, and the "
-"command is checked for shell syntax errors; commands that fail either check "
-"are rejected."
-msgstr ""
-"Uw rechtvaardiging wordt vóór uitvoering tegen de opdracht geverifieerd en "
-"de opdracht wordt gecontroleerd op shell-syntaxfouten; opdrachten die een "
-"van beide controles niet doorstaan, worden geweigerd."
-
-msgid "Profile Header:"
-msgstr "Profielkoptekst:"
-
-msgid "Show provider and model in profile header"
-msgstr "Toon provider en model in profielkoptekst"
-
-msgid "Chat Spacing: %1px"
-msgstr "Chatafstand: %1px"
-
-msgid "Compact"
-msgstr "Compact"
-
-msgid "Spacious"
-msgstr "Ruim"
-
-msgid "Chat Labels:"
-msgstr "Chatlabels:"
-
-msgid "User label:"
-msgstr "Gebruikerslabel:"
-
-msgid "You"
-msgstr "U"
-
-msgid "Assistant label:"
-msgstr "Assistentlabel:"
-
-msgid "Assistant"
-msgstr "Assistent"
-
-msgid "Use model name as assistant label"
-msgstr "Modelnaam gebruiken als assistentlabel"
-
-msgid "Chat Colors:"
-msgstr "Chatkleuren:"
-
-msgid "Use custom user color"
-msgstr "Aangepaste gebruikerskleur gebruiken"
-
-msgid "Use custom assistant color"
-msgstr "Aangepaste assistentkleur gebruiken"
-
-msgid "UI Font:"
-msgstr "UI-lettertype:"
-
-msgid "Use custom UI font"
-msgstr "Aangepast UI-lettertype gebruiken"
-
-msgid "Code Font:"
-msgstr "Code-lettertype:"
-
-msgid "Use custom code font"
-msgstr "Aangepast code-lettertype gebruiken"
-
-msgid "Thoughts Font:"
-msgstr "Gedachten-lettertype:"
-
-msgid "Use custom thoughts font"
-msgstr "Aangepast gedachten-lettertype gebruiken"
-
-msgid "LaTeX Rendering:"
-msgstr "LaTeX-rendering:"
-
-msgid "Leave as TeX"
-msgstr "Als TeX behouden"
-
-msgid "Replace with Unicode (Default)"
-msgstr "Vervangen door Unicode (standaard)"
-
-msgid "Mathtext"
-msgstr "Mathtext"
-
-msgid "Mathtext (python3-matplotlib missing)"
-msgstr "Mathtext (python3-matplotlib ontbreekt)"
-
-msgid "Header Icons:"
-msgstr "Koptekstpictogrammen:"
-
-msgid "Profile Header"
-msgstr "Profielkoptekst"
-
-msgid "Always show Tasks"
-msgstr "Taken altijd tonen"
-
-msgid "Always show Auto Toggle"
-msgstr "Auto-schakelaar altijd tonen"
-
-msgid "Show History"
-msgstr "Geschiedenis tonen"
-
-msgid "History placement:"
-msgstr "Plaatsing van geschiedenis:"
-
-msgid "Auto"
-msgstr "Automatisch"
-
-msgid "Header button"
-msgstr "Knop in de koptekst"
-
-msgid "Sidebar"
-msgstr "Zijbalk"
-
-msgid ""
-"Auto shows the sidebar when it fits beside the chat. Sidebar always shows it "
-"and widens the minimum size to fit both."
-msgstr ""
-"Automatisch toont de zijbalk wanneer die naast de chat past. Zijbalk toont "
-"hem altijd en vergroot de minimale grootte zodat beide passen."
-
-msgid "Show Copy conversation"
-msgstr "Gesprek kopiëren tonen"
-
-msgid "Show Context compaction summary"
-msgstr "Samenvatting van contextcompressie weergeven"
-
-msgid "Show New chat"
-msgstr "Nieuwe chat tonen"
-
-msgid "Show Settings"
-msgstr "Instellingen tonen"
-
-msgid "Show Pin"
-msgstr "Vastmaakpictogram tonen"
-
 msgid ""
 "No custom tools configured. Add a custom tool to expose your own commands to "
 "the LLM."
 msgstr ""
 "Geen aangepaste tools geconfigureerd. Voeg een aangepaste tool toe om uw "
 "eigen opdrachten beschikbaar te maken voor de LLM."
-
-msgid "AUTO"
-msgstr "AUTO"
-
-msgid "Cancel"
-msgstr "Annuleren"
 
 msgid "Add Custom Tool"
 msgstr "Aangepaste tool toevoegen"
@@ -1053,43 +791,305 @@ msgstr "Herstellen naar standaardsjabloon"
 msgid "Preview:"
 msgstr "Voorvertoning:"
 
-msgid "No tasks configured. Add a task to create reusable prompt shortcuts."
-msgstr ""
-"Geen taken geconfigureerd. Voeg een taak toe om herbruikbare "
-"promptsnelkoppelingen te maken."
+msgid "Speech-to-text is not configured"
+msgstr "Spraak-naar-tekst is niet geconfigureerd"
 
-msgid "Add Task"
-msgstr "Taak toevoegen"
+msgid "Unknown STT backend: %1"
+msgstr "Onbekende STT-backend: %1"
 
-msgid "Task name"
-msgstr "Taaknaam"
+msgid "Whisper CLI runner is not available"
+msgstr "Whisper-CLI-runner is niet beschikbaar"
 
-msgid "Prompt to send"
-msgstr "Te verzenden prompt"
+msgid "Could not build Whisper command"
+msgstr "Kon Whisper-opdracht niet opbouwen"
 
-msgid "Skip approvals"
-msgstr "Goedkeuringen overslaan"
+msgid "STT backend does not support model listing"
+msgstr "STT-backend ondersteunt het weergeven van modellen niet"
 
-msgid "Auto-submit task prompt to chat"
-msgstr "Taakvraag automatisch naar chat sturen"
+msgid "Profile Header:"
+msgstr "Profielkoptekst:"
 
-msgid "Update Task"
-msgstr "Taak bijwerken"
+msgid "Show provider and model in profile header"
+msgstr "Toon provider en model in profielkoptekst"
 
-msgid "Save Task"
-msgstr "Taak opslaan"
+msgid "Chat Spacing: %1px"
+msgstr "Chatafstand: %1px"
 
-msgid "A task named \"%1\" already exists."
-msgstr "Er bestaat al een taak met de naam \"%1\"."
+msgid "Compact"
+msgstr "Compact"
+
+msgid "Spacious"
+msgstr "Ruim"
+
+msgid "Chat Labels:"
+msgstr "Chatlabels:"
+
+msgid "User label:"
+msgstr "Gebruikerslabel:"
+
+msgid "You"
+msgstr "U"
+
+msgid "Assistant label:"
+msgstr "Assistentlabel:"
+
+msgid "Assistant"
+msgstr "Assistent"
+
+msgid "Use model name as assistant label"
+msgstr "Modelnaam gebruiken als assistentlabel"
+
+msgid "Chat Colors:"
+msgstr "Chatkleuren:"
+
+msgid "Use custom user color"
+msgstr "Aangepaste gebruikerskleur gebruiken"
+
+msgid "Use custom assistant color"
+msgstr "Aangepaste assistentkleur gebruiken"
+
+msgid "UI Font:"
+msgstr "UI-lettertype:"
+
+msgid "Use custom UI font"
+msgstr "Aangepast UI-lettertype gebruiken"
+
+msgid "Code Font:"
+msgstr "Code-lettertype:"
+
+msgid "Use custom code font"
+msgstr "Aangepast code-lettertype gebruiken"
+
+msgid "Thoughts Font:"
+msgstr "Gedachten-lettertype:"
+
+msgid "Use custom thoughts font"
+msgstr "Aangepast gedachten-lettertype gebruiken"
+
+msgid "LaTeX Rendering:"
+msgstr "LaTeX-rendering:"
+
+msgid "Leave as TeX"
+msgstr "Als TeX behouden"
+
+msgid "Replace with Unicode (Default)"
+msgstr "Vervangen door Unicode (standaard)"
+
+msgid "Mathtext"
+msgstr "Mathtext"
+
+msgid "Mathtext (python3-matplotlib missing)"
+msgstr "Mathtext (python3-matplotlib ontbreekt)"
+
+msgid "Header Icons:"
+msgstr "Koptekstpictogrammen:"
+
+msgid "Profile Header"
+msgstr "Profielkoptekst"
+
+msgid "Always show Tasks"
+msgstr "Taken altijd tonen"
+
+msgid "Always show Auto Toggle"
+msgstr "Auto-schakelaar altijd tonen"
+
+msgid "Show History"
+msgstr "Geschiedenis tonen"
+
+msgid "History placement:"
+msgstr "Plaatsing van geschiedenis:"
+
+msgid "Auto"
+msgstr "Automatisch"
+
+msgid "Header button"
+msgstr "Knop in de koptekst"
+
+msgid "Sidebar"
+msgstr "Zijbalk"
 
 msgid ""
-"Tasks are reusable prompt shortcuts. Use /task <name> in chat or the toolbar "
-"button to run them. Tasks with skip approvals enabled will run tools "
-"automatically."
+"Auto shows the sidebar when it fits beside the chat. Sidebar always shows it "
+"and widens the minimum size to fit both."
 msgstr ""
-"Taken zijn herbruikbare promptsnelkoppelingen. Gebruik /task <naam> in de "
-"chat of de werkbalkknop om ze uit te voeren. Taken met goedkeuringen "
-"overslaan ingeschakeld zullen tools automatisch uitvoeren."
+"Automatisch toont de zijbalk wanneer die naast de chat past. Zijbalk toont "
+"hem altijd en vergroot de minimale grootte zodat beide passen."
+
+msgid "Show Copy conversation"
+msgstr "Gesprek kopiëren tonen"
+
+msgid "Show Context compaction summary"
+msgstr "Samenvatting van contextcompressie weergeven"
+
+msgid "Show New chat"
+msgstr "Nieuwe chat tonen"
+
+msgid "Show Settings"
+msgstr "Instellingen tonen"
+
+msgid "Show Pin"
+msgstr "Vastmaakpictogram tonen"
+
+msgid "New chat"
+msgstr "Nieuwe chat"
+
+msgid "Today"
+msgstr "Vandaag"
+
+msgid "Yesterday"
+msgstr "Gisteren"
+
+msgid "Previous 7 days"
+msgstr "Afgelopen 7 dagen"
+
+msgid "Older"
+msgstr "Ouder"
+
+msgid "No recent chats"
+msgstr "Geen recente chats"
+
+msgid "Open history folder..."
+msgstr "Geschiedenismap openen..."
+
+msgid "Clear all history..."
+msgstr "Alle geschiedenis wissen..."
+
+msgid "Tool Request: %1"
+msgstr "Gereedschapsverzoek: %1"
+
+msgid "Validating command against its justification…"
+msgstr "Opdracht wordt aan de hand van de rechtvaardiging gevalideerd…"
+
+msgid " (by %1)"
+msgstr " (door %1)"
+
+msgid " confidence %1"
+msgstr " zekerheid %1"
+
+#, javascript-format
+msgid "Validated: matches justification%1%2"
+msgstr "Gevalideerd: komt overeen met de rechtvaardiging%1%2"
+
+msgid "Command does not match its justification."
+msgstr "De opdracht komt niet overeen met de rechtvaardiging."
+
+msgid "Justification: %1"
+msgstr "Rechtvaardiging: %1"
+
+msgid "Deny"
+msgstr "Weigeren"
+
+msgid "Approve"
+msgstr "Goedkeuren"
+
+msgid ""
+"Execute a shell command on the user's system and return its output. "
+"Guidelines:\n"
+"- Use `pkexec` instead of `sudo` for any command requiring superuser "
+"privileges.\n"
+"- Chain steps with `&&`.\n"
+"- Commands run non-interactively. Never use commands that wait for user "
+"input (like `read`).\n"
+"- Use `kdialog` if you need to prompt the user for input or show a message "
+"box (e.g., `kdialog --inputbox \"Prompt\"`).\n"
+"- NEVER install packages, modify system configuration, reboot, or take any "
+"action that alters the system or disrupts the user without explicit "
+"permission.\n"
+"- When permission is needed, ask the user in plain text first.\n"
+"- For auto-run tools: Be conservative and prefer read-only commands. If an "
+"action is potentially disruptive, describe it in plain text and wait for "
+"explicit user approval before calling the tool.\n"
+"- You MUST prefer other, more specific tools (like plm_read_file, "
+"plm_write_file, plm_search_files, etc.) if they can accomplish the task. "
+"Only use this tool if no other tool is suitable."
+msgstr ""
+"Voert een shell-opdracht uit op het systeem van de gebruiker en retourneert "
+"de uitvoer. Richtlijnen:\n"
+"- Gebruik `pkexec` in plaats van `sudo` voor opdrachten die superuser-"
+"rechten vereisen.\n"
+"- Koppel stappen aan elkaar met `&&`.\n"
+"- Opdrachten worden niet-interactief uitgevoerd. Gebruik nooit opdrachten "
+"die wachten op gebruikersinvoer (zoals `read`).\n"
+"- Gebruik `kdialog` als u de gebruiker om invoer moet vragen of een "
+"berichtvenster moet weergeven (bijv. `kdialog --inputbox \"Prompt\"`).\n"
+"- Installeer NOOIT pakketten, wijzig geen systeemconfiguratie, start niet "
+"opnieuw op en onderneem geen actie die het systeem wijzigt of de gebruiker "
+"verstoort zonder expliciete toestemming.\n"
+"- Vraag de gebruiker eerst in platte tekst wanneer toestemming nodig is.\n"
+"- Voor automatisch uitgevoerde tools: wees voorzichtig en geef de voorkeur "
+"aan alleen-lezen opdrachten. Als een actie potentieel verstorend is, "
+"beschrijf deze dan in platte tekst en wacht op expliciete toestemming van de "
+"gebruiker voordat u de tool aanroept.\n"
+"- U MOET de voorkeur geven aan andere, specifiekere hulpprogramma's (zoals "
+"plm_read_file, plm_write_file, plm_search_files, enz.) als deze de taak "
+"kunnen volbrengen. Gebruik deze tool alleen als geen andere tool geschikt is."
+
+msgid ""
+"Read the contents of a file at the specified path. Access is restricted to "
+"allowed directories."
+msgstr ""
+"Leest de inhoud van een bestand op het opgegeven pad. Toegang is beperkt tot "
+"toegestane mappen."
+
+msgid ""
+"Write content to a file at the specified path. Access is restricted to "
+"allowed directories."
+msgstr ""
+"Schrijft inhoud naar een bestand op het opgegeven pad. Toegang is beperkt "
+"tot toegestane mappen."
+
+msgid ""
+"List the contents of a directory. Access is restricted to allowed "
+"directories."
+msgstr ""
+"Geeft een overzicht van de inhoud van een map. Toegang is beperkt tot "
+"toegestane mappen."
+
+msgid "Search for a pattern within files in a directory (recursive)."
+msgstr "Zoekt naar een patroon in bestanden in een map (recursief)."
+
+msgid "Perform an HTTP GET request to a URL and return the response content."
+msgstr ""
+"Voert een HTTP GET-verzoek uit naar een URL en retourneert de antwoordinhoud."
+
+msgid "Perform an HTTP request (POST, PUT, etc.) to a URL."
+msgstr "Voert een HTTP-verzoek (POST, PUT, enz.) uit naar een URL."
+
+msgid "Get the current content of the system clipboard."
+msgstr "Haalt de huidige inhoud van het systeemklembord op."
+
+msgid "Set the content of the system clipboard."
+msgstr "Stelt de inhoud van het systeemklembord in."
+
+msgid "Show a system notification."
+msgstr "Toont een systeemmelding."
+
+msgid "Open a URL in the default application (e.g., web browser)."
+msgstr "Opent een URL in de standaardtoepassing (bijv. webbrowser)."
+
+msgid ""
+"Perform a web search to find current information, news, or specific facts."
+msgstr ""
+"Voert een zoekopdracht op het web uit om actuele informatie, nieuws of "
+"specifieke feiten te vinden."
+
+msgid ""
+"Restore the full verbatim text and tool outputs of previously compacted "
+"messages by specifying the start and end message IDs from a cited message "
+"range."
+msgstr ""
+"Herstel de volledige letterlijke tekst en hulpmiddeluitvoer van eerder "
+"gecomprimeerde berichten door de begin- en eind-bericht-ID's van een "
+"geciteerd berichtbereik op te geven."
+
+msgid ""
+"Your justification is verified against the command before it runs, and the "
+"command is checked for shell syntax errors; commands that fail either check "
+"are rejected."
+msgstr ""
+"Uw rechtvaardiging wordt vóór uitvoering tegen de opdracht geverifieerd en "
+"de opdracht wordt gecontroleerd op shell-syntaxfouten; opdrachten die een "
+"van beide controles niet doorstaan, worden geweigerd."
 
 msgid "Loaded %1 skill"
 msgstr "%1 vaardigheid geladen"
@@ -1169,15 +1169,6 @@ msgstr ""
 "Het model heeft de instructies van deze vaardigheid in de context geladen "
 "alvorens te handelen."
 
-msgid "Code"
-msgstr "Code"
-
-msgid "Copied"
-msgstr "Gekopieerd"
-
-msgid "Copy code"
-msgstr "Code kopiëren"
-
 msgid "Stop command"
 msgstr "Opdracht stoppen"
 
@@ -1189,6 +1180,15 @@ msgstr "Resultaat samenvouwen"
 
 msgid "Copy output"
 msgstr "Uitvoer kopiëren"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Copied"
+msgstr "Gekopieerd"
+
+msgid "Copy code"
+msgstr "Code kopiëren"
 
 msgid "Context Compaction"
 msgstr "Contextcompressie"
@@ -1315,286 +1315,6 @@ msgstr "Compressieverbinding testen"
 msgid "Model Summary Response:"
 msgstr "Samenvattingsantwoord van model:"
 
-msgid "Failed to fetch gcloud token (exit %1): %2"
-msgstr "Kan gcloud-token niet ophalen (afsluiting %1): %2"
-
-msgid "New Profile"
-msgstr "Nieuw profiel"
-
-msgid "%1 (Copy)"
-msgstr "%1 (Kopie)"
-
-msgid "Profile:"
-msgstr "Profiel:"
-
-msgid "Rename Profile"
-msgstr "Profiel hernoemen"
-
-msgid "Duplicate Profile"
-msgstr "Profiel dupliceren"
-
-msgid "Delete Profile"
-msgstr "Profiel verwijderen"
-
-msgid "Profile Name"
-msgstr "Profielnaam"
-
-msgid "Rename"
-msgstr "Hernoemen"
-
-msgid "Adapter:"
-msgstr "Adapter:"
-
-msgid "Exa does not support tool use"
-msgstr "Exa ondersteunt geen toolgebruik"
-
-msgid ""
-"Decisions profiles evaluate each message once and reply with a verdict and "
-"confidence. They have no conversation memory, system prompt, or tools. They "
-"can also be selected as the Command Validator in Tools settings."
-msgstr ""
-"Decisions-profielen evalueren elk bericht één keer en antwoorden met een "
-"uitspraak en zekerheid. Ze hebben geen gespreksgeheugen, systeemprompt of "
-"hulpmiddelen. Ze kunnen ook worden geselecteerd als opdrachtvalidator in de "
-"Hulpmiddelen-instellingen."
-
-msgid "Platform:"
-msgstr "Platform:"
-
-msgid "Google AI Studio"
-msgstr "Google AI Studio"
-
-msgid "Google Cloud Agent Platform (Vertex AI)"
-msgstr "Google Cloud Agent Platform (Vertex AI)"
-
-msgid "Authentication:"
-msgstr "Authenticatie:"
-
-msgid "API Key (Express Mode)"
-msgstr "API-sleutel (Express-modus)"
-
-msgid "Google Cloud CLI (gcloud)"
-msgstr "Google Cloud CLI (gcloud)"
-
-msgid ""
-"gcloud CLI not found. Please install it to use this authentication method."
-msgstr ""
-"gcloud CLI niet gevonden. Installeer het om deze authenticatiemethode te "
-"gebruiken."
-
-msgid "API Variant:"
-msgstr "API-variant:"
-
-msgid "Legacy (generateContent)"
-msgstr "Verouderd (generateContent)"
-
-msgid "Interactions API (Stateful)"
-msgstr "Interacties API (Stateful)"
-
-msgid "Project ID:"
-msgstr "Project-ID:"
-
-msgid "Location:"
-msgstr "Locatie:"
-
-msgid "Provider:"
-msgstr "Aanbieder:"
-
-msgid "API Endpoint:"
-msgstr "API-eindpunt:"
-
-msgid "Model:"
-msgstr "Model:"
-
-msgid "API Key:"
-msgstr "API-sleutel:"
-
-msgid "Paste short-lived access token"
-msgstr "Tijdelijk toegangstoken plakken"
-
-msgid "Paste OpenCode API key"
-msgstr "OpenCode-API-sleutel plakken"
-
-msgid "Optional - for OpenAI, etc."
-msgstr "Optioneel – voor OpenAI, enz."
-
-msgid "Stored in KDE Wallet"
-msgstr "Opgeslagen in KDE Wallet"
-
-msgid "KDE Wallet unavailable — key stored in config file"
-msgstr ""
-"KDE Wallet niet beschikbaar — sleutel opgeslagen in configuratiebestand"
-
-#, javascript-format
-msgid "Temperature: %1%"
-msgstr "Temperatuur: %1%"
-
-msgid "Precise"
-msgstr "Precies"
-
-msgid "Creative"
-msgstr "Creatief"
-
-msgid "Max Tokens:"
-msgstr "Max. tokens:"
-
-msgid "Thinking:"
-msgstr "Nadenken:"
-
-msgid "Off"
-msgstr "Uit"
-
-msgid "Low"
-msgstr "Laag"
-
-msgid "Medium"
-msgstr "Gemiddeld"
-
-msgid "High"
-msgstr "Hoog"
-
-msgid "Send reasoning via model_options"
-msgstr "Redeneren verzenden via model_options"
-
-msgid ""
-"Send reasoning_effort inside model_options instead of at the top level. Only "
-"enable for gateways that require it."
-msgstr "Stuur reasoning_effort binnen model_options in plaats van op het hoogste niveau. Alleen inschakelen voor gateways die dit vereisen."
-
-msgid "Thinking budget:"
-msgstr "Denkbudget:"
-
-msgid "Show thoughts in chat (collapsible)"
-msgstr "Gedachten in chat tonen (inklapbaar)"
-
-msgid ""
-"When enabled, the model's reasoning is shown above each reply with a "
-"collapsible header. Round-trip of signed thoughts to the API still happens "
-"regardless of this setting."
-msgstr ""
-"Wanneer ingeschakeld wordt het redeneerproces van het model boven elk "
-"antwoord getoond met een inklapbare kop. De uitwisseling van ondertekende "
-"gedachten met de API vindt plaats ongeacht deze instelling."
-
-msgid "Use Responses API"
-msgstr "Responses API gebruiken"
-
-msgid ""
-"Use /v1/responses instead of /v1/chat/completions. Auto-set for presets that "
-"use it."
-msgstr "Gebruik /v1/responses in plaats van /v1/chat/completions. Automatisch ingesteld voor voorinstellingen die dit gebruiken."
-
-msgid "Attribute requests to PlasmaLLM"
-msgstr "Verzoeken toeschrijven aan PlasmaLLM"
-
-msgid ""
-"Sends only the PlasmaLLM app name and URL to supported providers. No "
-"conversation data is shared."
-msgstr "Stuurt alleen de appnaam en URL van PlasmaLLM naar ondersteunde aanbieders. Er worden geen gespreksgegevens gedeeld."
-
-msgid ""
-"Sends only the app name and URL to supported providers. Nothing about your "
-"conversations is shared."
-msgstr "Stuurt alleen de appnaam en URL naar ondersteunde aanbieders. Er wordt niets over uw gesprekken gedeeld."
-
-msgid "Attachments:"
-msgstr "Bijlagen:"
-
-msgid "Resize image attachments"
-msgstr "Afbeeldingsbijlagen verkleinen"
-
-msgid ""
-"Resizes large image attachments to fit within 800x600 before sending, "
-"reducing upload size and context tokens."
-msgstr ""
-"Verkleint grote afbeeldingsbijlagen tot maximaal 800x600 vóór het verzenden, "
-"waardoor de uploadgrootte en het aantal contexttokens worden verminderd."
-
-msgid "Chat History:"
-msgstr "Chatgeschiedenis:"
-
-msgid "Auto-save chat history"
-msgstr "Chatgeschiedenis automatisch opslaan"
-
-msgid "Saves to ~/.local/share/plasmallm/chats/"
-msgstr "Slaat op in ~/.local/share/plasmallm/chats/"
-
-msgid "Notifications:"
-msgstr "Meldingen:"
-
-msgid "Show notifications when minimized"
-msgstr "Meldingen weergeven wanneer geminimaliseerd"
-
-msgid ""
-"Show system notifications for incoming messages and tool calls when the chat "
-"window is minimized or closed."
-msgstr ""
-"Systeemmeldingen weergeven voor binnenkomende berichten en tool-aanroepen "
-"wanneer het chatvenster geminimaliseerd of gesloten is."
-
-msgid "Save format:"
-msgstr "Opslagformaat:"
-
-msgid "Plain text (.txt)"
-msgstr "Platte tekst (.txt)"
-
-msgid "Structured (.jsonl)"
-msgstr "Gestructureerd (.jsonl)"
-
-msgid "Open the folder where chat histories are saved"
-msgstr "Open de map waarin chatgeschiedenis wordt opgeslagen"
-
-msgid "Summarize chats:"
-msgstr "Chats samenvatten:"
-
-msgid "First message only"
-msgstr "Alleen eerste bericht"
-
-msgid "Re-summarize as the chat grows"
-msgstr "Opnieuw samenvatten naarmate de chat groeit"
-
-msgid "Re-summarize every:"
-msgstr "Opnieuw samenvatten na elke:"
-
-msgid "user message (every message)"
-msgstr "gebruikersbericht (elk bericht)"
-
-msgid "user messages"
-msgstr "gebruikersberichten"
-
-msgid "Summary profile:"
-msgstr "Profiel voor samenvattingen:"
-
-msgid ""
-"Sends the first message and the start of recent ones to the chosen profile "
-"to title chats in history."
-msgstr ""
-"Stuurt het eerste bericht en het begin van recente berichten naar het "
-"gekozen profiel om chats in de geschiedenis een titel te geven."
-
-msgid "Needs auto-saved history in the Structured (.jsonl) format."
-msgstr ""
-"Vereist automatisch opgeslagen geschiedenis in het gestructureerde formaat "
-"(.jsonl)."
-
-msgid "Auto-clear:"
-msgstr "Automatisch wissen:"
-
-msgid "Disabled"
-msgstr "Uitgeschakeld"
-
-msgid "Instant (always clear when panel opens)"
-msgstr "Onmiddellijk (altijd wissen bij openen paneel)"
-
-msgid "After"
-msgstr "Na"
-
-msgid "seconds"
-msgstr "seconden"
-
-msgid "minutes"
-msgstr "minuten"
-
 msgid "Speech to Text"
 msgstr "Spraak naar tekst"
 
@@ -1705,8 +1425,14 @@ msgstr "Transcribeerder"
 msgid "STT backend:"
 msgstr "STT-backend:"
 
+msgid "Provider:"
+msgstr "Aanbieder:"
+
 msgid "Endpoint:"
 msgstr "Eindpunt:"
+
+msgid "Model:"
+msgstr "Model:"
 
 msgid "Fetch STT models"
 msgstr "STT-modellen ophalen"
@@ -1791,129 +1517,6 @@ msgstr "Optioneel, bijv. nl of en (leeg = automatisch)"
 
 msgid "Max recording (seconds):"
 msgstr "Max. opnameduur (seconden):"
-
-msgid "Testing command validation with '%1'…"
-msgstr "Opdrachtvalidatie wordt getest met '%1'…"
-
-msgid "Validation test failed: %1"
-msgstr "Validatietest mislukt: %1"
-
-msgid "Validator rejected the sample command: %1"
-msgstr "Validator heeft de voorbeeldopdracht geweigerd: %1"
-
-msgid "n/a"
-msgstr "n.v.t."
-
-msgid "Validator accepted the sample command (confidence %1)."
-msgstr "Validator heeft de voorbeeldopdracht geaccepteerd (zekerheid %1)."
-
-msgid "General Tool Settings"
-msgstr "Algemene toolinstellingen"
-
-msgid "System state:"
-msgstr "Systeemstatus:"
-
-msgid "Enable Tools"
-msgstr "Tools inschakelen"
-
-msgid "Master switch for all tool-calling functionality."
-msgstr "Hoofdschakelaar voor alle tool-aanroepfunctionaliteit."
-
-msgid "Desktop Automation:"
-msgstr "Bureaubladautomatisering:"
-
-msgid "Allows the LLM to request a session to see and drive your desktop."
-msgstr ""
-"Staat de LLM toe om een sessie aan te vragen om uw bureaublad te bekijken en "
-"te besturen."
-
-msgid "Enable Desktop Automation"
-msgstr "Bureaubladautomatisering inschakelen"
-
-msgid ""
-"Enable Desktop Automation (requires <a href=\"https://github.com/"
-"joshuaeroman/plasmallm-desktop-driver\">driver</a>)"
-msgstr ""
-"Bureaubladautomatisering inschakelen (vereist <a href=\"https://github.com/"
-"joshuaeroman/plasmallm-desktop-driver\">driver</a>)"
-
-msgid "Path whitelist:"
-msgstr "Padwitte lijst:"
-
-msgid "Add path, e.g. $HOME/projects, /tmp"
-msgstr "Pad toevoegen, bijv. $HOME/projects, /tmp"
-
-msgid ""
-"Whitelist applies to file-system tools (read, write, list, search). Note: "
-"'plm_run_command' is not restricted by this list."
-msgstr ""
-"Witte lijst is van toepassing op bestandssysteemtools (lezen, schrijven, "
-"weergeven, zoeken). Opmerking: 'plm_run_command' wordt niet beperkt door "
-"deze lijst."
-
-msgid "Max read size:"
-msgstr "Maximale leesgrootte:"
-
-msgid "Max write size:"
-msgstr "Maximale schrijfgrootte:"
-
-msgid "Max HTTP response:"
-msgstr "Maximale HTTP-respons:"
-
-msgid "Max tool loop depth:"
-msgstr "Maximale tool-lusdiepte:"
-
-msgid "steps"
-msgstr "stappen"
-
-msgid "Note: This limit does not apply to desktop automation sessions."
-msgstr ""
-"Opmerking: Deze limiet geldt niet voor bureaubladautomatiseringssessies."
-
-msgid "Native Adapter Features"
-msgstr "Ingebouwde adapterfuncties"
-
-msgid "Google Search:"
-msgstr "Google Zoeken:"
-
-msgid "Enable Native Google Search Grounding"
-msgstr "Ingebouwde Google Zoeken-grounding inschakelen"
-
-msgid ""
-"Use Gemini's built-in Google Search for grounding. This overrides the "
-"standard web search tool."
-msgstr ""
-"Gebruik de ingebouwde Google Zoeken van Gemini voor grounding. Dit "
-"overschrijft de standaard websearchtool."
-
-msgid "Code Execution:"
-msgstr "Code-uitvoering:"
-
-msgid "Enable Native Python Code Execution"
-msgstr "Ingebouwde Python-codeuitvoering inschakelen"
-
-msgid ""
-"Allow Gemini to write and execute Python code in a secure server-side "
-"sandbox."
-msgstr ""
-"Gemini toestaan om Python-code te schrijven en uit te voeren in een "
-"beveiligde server-side sandbox."
-
-msgid ""
-"Combining Native tools with commands requires a newer model. Your currently "
-"selected model (%1) may encounter errors."
-msgstr ""
-"Het combineren van native tools met commando's vereist een nieuwer model. "
-"Het momenteel geselecteerde model (%1) kan fouten ondervinden."
-
-msgid "Individual Tools"
-msgstr "Afzonderlijke tools"
-
-msgid "Prompt Instructions:"
-msgstr "Promptinstructies:"
-
-msgid "Reset"
-msgstr "Herstellen"
 
 msgid "Text to Speech"
 msgstr "Tekst-naar-spraak"
@@ -2033,6 +1636,9 @@ msgstr "Optionele ISO-code, bv. en, de, fr"
 msgid "Provider preset:"
 msgstr "Providervoorinstelling:"
 
+msgid "API Endpoint:"
+msgstr "API-eindpunt:"
+
 msgid "Show/hide key"
 msgstr "Sleutel tonen/verbergen"
 
@@ -2073,6 +1679,132 @@ msgstr ""
 
 msgid "Test Voice"
 msgstr "Stem testen"
+
+msgid "Testing command validation with '%1'…"
+msgstr "Opdrachtvalidatie wordt getest met '%1'…"
+
+msgid "Validation test failed: %1"
+msgstr "Validatietest mislukt: %1"
+
+msgid "Validator rejected the sample command: %1"
+msgstr "Validator heeft de voorbeeldopdracht geweigerd: %1"
+
+msgid "n/a"
+msgstr "n.v.t."
+
+msgid "Validator accepted the sample command (confidence %1)."
+msgstr "Validator heeft de voorbeeldopdracht geaccepteerd (zekerheid %1)."
+
+msgid "General Tool Settings"
+msgstr "Algemene toolinstellingen"
+
+msgid "System state:"
+msgstr "Systeemstatus:"
+
+msgid "Enable Tools"
+msgstr "Tools inschakelen"
+
+msgid "Master switch for all tool-calling functionality."
+msgstr "Hoofdschakelaar voor alle tool-aanroepfunctionaliteit."
+
+msgid "Exa does not support tool use"
+msgstr "Exa ondersteunt geen toolgebruik"
+
+msgid "Desktop Automation:"
+msgstr "Bureaubladautomatisering:"
+
+msgid "Allows the LLM to request a session to see and drive your desktop."
+msgstr ""
+"Staat de LLM toe om een sessie aan te vragen om uw bureaublad te bekijken en "
+"te besturen."
+
+msgid "Enable Desktop Automation"
+msgstr "Bureaubladautomatisering inschakelen"
+
+msgid ""
+"Enable Desktop Automation (requires <a href=\"https://github.com/"
+"joshuaeroman/plasmallm-desktop-driver\">driver</a>)"
+msgstr ""
+"Bureaubladautomatisering inschakelen (vereist <a href=\"https://github.com/"
+"joshuaeroman/plasmallm-desktop-driver\">driver</a>)"
+
+msgid "Path whitelist:"
+msgstr "Padwitte lijst:"
+
+msgid "Add path, e.g. $HOME/projects, /tmp"
+msgstr "Pad toevoegen, bijv. $HOME/projects, /tmp"
+
+msgid ""
+"Whitelist applies to file-system tools (read, write, list, search). Note: "
+"'plm_run_command' is not restricted by this list."
+msgstr ""
+"Witte lijst is van toepassing op bestandssysteemtools (lezen, schrijven, "
+"weergeven, zoeken). Opmerking: 'plm_run_command' wordt niet beperkt door "
+"deze lijst."
+
+msgid "Max read size:"
+msgstr "Maximale leesgrootte:"
+
+msgid "Max write size:"
+msgstr "Maximale schrijfgrootte:"
+
+msgid "Max HTTP response:"
+msgstr "Maximale HTTP-respons:"
+
+msgid "Max tool loop depth:"
+msgstr "Maximale tool-lusdiepte:"
+
+msgid "steps"
+msgstr "stappen"
+
+msgid "Note: This limit does not apply to desktop automation sessions."
+msgstr ""
+"Opmerking: Deze limiet geldt niet voor bureaubladautomatiseringssessies."
+
+msgid "Native Adapter Features"
+msgstr "Ingebouwde adapterfuncties"
+
+msgid "Google Search:"
+msgstr "Google Zoeken:"
+
+msgid "Enable Native Google Search Grounding"
+msgstr "Ingebouwde Google Zoeken-grounding inschakelen"
+
+msgid ""
+"Use Gemini's built-in Google Search for grounding. This overrides the "
+"standard web search tool."
+msgstr ""
+"Gebruik de ingebouwde Google Zoeken van Gemini voor grounding. Dit "
+"overschrijft de standaard websearchtool."
+
+msgid "Code Execution:"
+msgstr "Code-uitvoering:"
+
+msgid "Enable Native Python Code Execution"
+msgstr "Ingebouwde Python-codeuitvoering inschakelen"
+
+msgid ""
+"Allow Gemini to write and execute Python code in a secure server-side "
+"sandbox."
+msgstr ""
+"Gemini toestaan om Python-code te schrijven en uit te voeren in een "
+"beveiligde server-side sandbox."
+
+msgid ""
+"Combining Native tools with commands requires a newer model. Your currently "
+"selected model (%1) may encounter errors."
+msgstr ""
+"Het combineren van native tools met commando's vereist een nieuwer model. "
+"Het momenteel geselecteerde model (%1) kan fouten ondervinden."
+
+msgid "Individual Tools"
+msgstr "Afzonderlijke tools"
+
+msgid "Prompt Instructions:"
+msgstr "Promptinstructies:"
+
+msgid "Reset"
+msgstr "Herstellen"
 
 msgid "Approve the pending tool request"
 msgstr "Openstaand gereedschapsverzoek goedkeuren"
@@ -2115,6 +1847,9 @@ msgstr "Ontdekte vaardigheden en hun status weergeven"
 
 msgid "Run a saved task (/task <name>)"
 msgstr "Een opgeslagen taak uitvoeren (/task <name>)"
+
+msgid "Show or set thinking effort (/thinking <level>)"
+msgstr "Denkinspanning weergeven of instellen (/thinking <level>)"
 
 msgid "Toggle Drive Desktop mode (starts handshake and auto mode)"
 msgstr ""
@@ -2268,6 +2003,9 @@ msgstr "Typ een bericht…"
 msgid "Initializing…"
 msgstr "Initialiseren…"
 
+msgid "Thinking: %1"
+msgstr "Nadenken: %1"
+
 msgid "Attach file or image"
 msgstr "Bestand of afbeelding bijvoegen"
 
@@ -2306,6 +2044,287 @@ msgstr "Voorlezen stoppen"
 
 msgid "Drop files here to attach"
 msgstr "Sleep bestanden hierheen om ze bij te voegen"
+
+msgid "Failed to fetch gcloud token (exit %1): %2"
+msgstr "Kan gcloud-token niet ophalen (afsluiting %1): %2"
+
+msgid "New Profile"
+msgstr "Nieuw profiel"
+
+msgid "%1 (Copy)"
+msgstr "%1 (Kopie)"
+
+msgid "Profile:"
+msgstr "Profiel:"
+
+msgid "Rename Profile"
+msgstr "Profiel hernoemen"
+
+msgid "Duplicate Profile"
+msgstr "Profiel dupliceren"
+
+msgid "Delete Profile"
+msgstr "Profiel verwijderen"
+
+msgid "Profile Name"
+msgstr "Profielnaam"
+
+msgid "Rename"
+msgstr "Hernoemen"
+
+msgid "Adapter:"
+msgstr "Adapter:"
+
+msgid ""
+"Decisions profiles evaluate each message once and reply with a verdict and "
+"confidence. They have no conversation memory, system prompt, or tools. They "
+"can also be selected as the Command Validator in Tools settings."
+msgstr ""
+"Decisions-profielen evalueren elk bericht één keer en antwoorden met een "
+"uitspraak en zekerheid. Ze hebben geen gespreksgeheugen, systeemprompt of "
+"hulpmiddelen. Ze kunnen ook worden geselecteerd als opdrachtvalidator in de "
+"Hulpmiddelen-instellingen."
+
+msgid "Platform:"
+msgstr "Platform:"
+
+msgid "Google AI Studio"
+msgstr "Google AI Studio"
+
+msgid "Google Cloud Agent Platform (Vertex AI)"
+msgstr "Google Cloud Agent Platform (Vertex AI)"
+
+msgid "Authentication:"
+msgstr "Authenticatie:"
+
+msgid "API Key (Express Mode)"
+msgstr "API-sleutel (Express-modus)"
+
+msgid "Google Cloud CLI (gcloud)"
+msgstr "Google Cloud CLI (gcloud)"
+
+msgid ""
+"gcloud CLI not found. Please install it to use this authentication method."
+msgstr ""
+"gcloud CLI niet gevonden. Installeer het om deze authenticatiemethode te "
+"gebruiken."
+
+msgid "API Variant:"
+msgstr "API-variant:"
+
+msgid "Legacy (generateContent)"
+msgstr "Verouderd (generateContent)"
+
+msgid "Interactions API (Stateful)"
+msgstr "Interacties API (Stateful)"
+
+msgid "Project ID:"
+msgstr "Project-ID:"
+
+msgid "Location:"
+msgstr "Locatie:"
+
+msgid "API Key:"
+msgstr "API-sleutel:"
+
+msgid "Paste short-lived access token"
+msgstr "Tijdelijk toegangstoken plakken"
+
+msgid "Paste OpenCode API key"
+msgstr "OpenCode-API-sleutel plakken"
+
+msgid "Optional - for OpenAI, etc."
+msgstr "Optioneel – voor OpenAI, enz."
+
+msgid "Stored in KDE Wallet"
+msgstr "Opgeslagen in KDE Wallet"
+
+msgid "KDE Wallet unavailable — key stored in config file"
+msgstr ""
+"KDE Wallet niet beschikbaar — sleutel opgeslagen in configuratiebestand"
+
+msgid "Thinking:"
+msgstr "Nadenken:"
+
+msgid "Send reasoning via model_options"
+msgstr "Redeneren verzenden via model_options"
+
+msgid ""
+"Send reasoning_effort inside model_options instead of at the top level. Only "
+"enable for gateways that require it."
+msgstr ""
+"Stuur reasoning_effort binnen model_options in plaats van op het hoogste "
+"niveau. Alleen inschakelen voor gateways die dit vereisen."
+
+msgid "Thinking budget:"
+msgstr "Denkbudget:"
+
+msgid "Show thoughts in chat (collapsible)"
+msgstr "Gedachten in chat tonen (inklapbaar)"
+
+msgid ""
+"When enabled, the model's reasoning is shown above each reply with a "
+"collapsible header. Round-trip of signed thoughts to the API still happens "
+"regardless of this setting."
+msgstr ""
+"Wanneer ingeschakeld wordt het redeneerproces van het model boven elk "
+"antwoord getoond met een inklapbare kop. De uitwisseling van ondertekende "
+"gedachten met de API vindt plaats ongeacht deze instelling."
+
+msgid "Attribute requests to PlasmaLLM"
+msgstr "Verzoeken toeschrijven aan PlasmaLLM"
+
+msgid ""
+"Sends only the PlasmaLLM app name and URL to supported providers. No "
+"conversation data is shared."
+msgstr ""
+"Stuurt alleen de appnaam en URL van PlasmaLLM naar ondersteunde aanbieders. "
+"Er worden geen gespreksgegevens gedeeld."
+
+msgid ""
+"Sends only the app name and URL to supported providers. Nothing about your "
+"conversations is shared."
+msgstr ""
+"Stuurt alleen de appnaam en URL naar ondersteunde aanbieders. Er wordt niets "
+"over uw gesprekken gedeeld."
+
+msgid "Advanced"
+msgstr "Geavanceerd"
+
+#, javascript-format
+msgid "Temperature: %1%"
+msgstr "Temperatuur: %1%"
+
+msgid "Temperature:"
+msgstr "Temperatuur:"
+
+msgid "Override temperature"
+msgstr "Temperatuur overschrijven"
+
+msgid ""
+"When unchecked, temperature is omitted so the provider uses its model "
+"default. Many modern reasoning models reject explicit temperature values."
+msgstr "Indien uitgevinkt wordt de temperatuur weggelaten zodat de aanbieder de standaardwaarde van het model gebruikt. Veel moderne redeneermodellen weigeren expliciete temperatuurwaarden."
+
+msgid "Precise"
+msgstr "Precies"
+
+msgid "Creative"
+msgstr "Creatief"
+
+msgid "Max Tokens:"
+msgstr "Max. tokens:"
+
+msgid "Use Responses API"
+msgstr "Responses API gebruiken"
+
+msgid ""
+"Use /v1/responses instead of /v1/chat/completions. Auto-set for presets that "
+"use it."
+msgstr ""
+"Gebruik /v1/responses in plaats van /v1/chat/completions. Automatisch "
+"ingesteld voor voorinstellingen die dit gebruiken."
+
+msgid "Attachments:"
+msgstr "Bijlagen:"
+
+msgid "Resize image attachments"
+msgstr "Afbeeldingsbijlagen verkleinen"
+
+msgid ""
+"Resizes large image attachments to fit within 800x600 before sending, "
+"reducing upload size and context tokens."
+msgstr ""
+"Verkleint grote afbeeldingsbijlagen tot maximaal 800x600 vóór het verzenden, "
+"waardoor de uploadgrootte en het aantal contexttokens worden verminderd."
+
+msgid "Chat History:"
+msgstr "Chatgeschiedenis:"
+
+msgid "Auto-save chat history"
+msgstr "Chatgeschiedenis automatisch opslaan"
+
+msgid "Saves to ~/.local/share/plasmallm/chats/"
+msgstr "Slaat op in ~/.local/share/plasmallm/chats/"
+
+msgid "Notifications:"
+msgstr "Meldingen:"
+
+msgid "Show notifications when minimized"
+msgstr "Meldingen weergeven wanneer geminimaliseerd"
+
+msgid ""
+"Show system notifications for incoming messages and tool calls when the chat "
+"window is minimized or closed."
+msgstr ""
+"Systeemmeldingen weergeven voor binnenkomende berichten en tool-aanroepen "
+"wanneer het chatvenster geminimaliseerd of gesloten is."
+
+msgid "Save format:"
+msgstr "Opslagformaat:"
+
+msgid "Plain text (.txt)"
+msgstr "Platte tekst (.txt)"
+
+msgid "Structured (.jsonl)"
+msgstr "Gestructureerd (.jsonl)"
+
+msgid "Open the folder where chat histories are saved"
+msgstr "Open de map waarin chatgeschiedenis wordt opgeslagen"
+
+msgid "Summarize chats:"
+msgstr "Chats samenvatten:"
+
+msgid "Off"
+msgstr "Uit"
+
+msgid "First message only"
+msgstr "Alleen eerste bericht"
+
+msgid "Re-summarize as the chat grows"
+msgstr "Opnieuw samenvatten naarmate de chat groeit"
+
+msgid "Re-summarize every:"
+msgstr "Opnieuw samenvatten na elke:"
+
+msgid "user message (every message)"
+msgstr "gebruikersbericht (elk bericht)"
+
+msgid "user messages"
+msgstr "gebruikersberichten"
+
+msgid "Summary profile:"
+msgstr "Profiel voor samenvattingen:"
+
+msgid ""
+"Sends the first message and the start of recent ones to the chosen profile "
+"to title chats in history."
+msgstr ""
+"Stuurt het eerste bericht en het begin van recente berichten naar het "
+"gekozen profiel om chats in de geschiedenis een titel te geven."
+
+msgid "Needs auto-saved history in the Structured (.jsonl) format."
+msgstr ""
+"Vereist automatisch opgeslagen geschiedenis in het gestructureerde formaat "
+"(.jsonl)."
+
+msgid "Auto-clear:"
+msgstr "Automatisch wissen:"
+
+msgid "Disabled"
+msgstr "Uitgeschakeld"
+
+msgid "Instant (always clear when panel opens)"
+msgstr "Onmiddellijk (altijd wissen bij openen paneel)"
+
+msgid "After"
+msgstr "Na"
+
+msgid "seconds"
+msgstr "seconden"
+
+msgid "minutes"
+msgstr "minuten"
 
 msgid ""
 "Internal scheme for API keys has been migrated. If your key is now missing "
@@ -2466,6 +2485,28 @@ msgstr "Geen modellen gecached. Gebruik **Modellen ophalen** in instellingen."
 msgid "Switched to model: **%1**"
 msgstr "Overgeschakeld naar model: **%1**"
 
+msgid "Thinking effort is not supported for the current model."
+msgstr "Denkinspanning wordt niet ondersteund voor het huidige model."
+
+msgid ""
+"Current thinking effort: **%1**\n"
+"\n"
+"Available levels: %2\n"
+"\n"
+"Type `/thinking <level>` to change."
+msgstr ""
+"Huidige denkinspanning: **%1**\n"
+"\n"
+"Beschikbare niveaus: %2\n"
+"\n"
+"Typ `/thinking <level>` om te wijzigen."
+
+msgid "Unsupported thinking level `%1`. Available: %2"
+msgstr "Niet-ondersteund denkniveau `%1`. Beschikbaar: %2"
+
+msgid "Thinking effort set to: **%1**"
+msgstr "Denkinspanning ingesteld op: **%1**"
+
 msgid "No tasks configured. Add tasks in Settings."
 msgstr "Geen taken geconfigureerd. Voeg taken toe in Instellingen."
 
@@ -2571,6 +2612,15 @@ msgstr "Hulpmiddelen"
 
 msgid "Custom Tools"
 msgstr "Aangepaste tools"
+
+#~ msgid "Low"
+#~ msgstr "Laag"
+
+#~ msgid "Medium"
+#~ msgstr "Gemiddeld"
+
+#~ msgid "High"
+#~ msgstr "Hoog"
 
 #~ msgid ""
 #~ "Some gateways (for example Hermes Agent) read reasoning from "

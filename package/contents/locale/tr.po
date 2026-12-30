@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PlasmaLLM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:41-0500\n"
+"POT-Creation-Date: 2026-12-29 19:14-0500\n"
 "PO-Revision-Date: 2026-04-07 00:00+0000\n"
 "Last-Translator: Claude <noreply@anthropic.com>\n"
 "Language-Team: Turkish\n"
@@ -16,14 +16,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Color button"
-msgstr "Renk düğmesi"
-
-msgid "Current color is %1. This button will open a color chooser dialog."
-msgstr "Geçerli renk %1. Bu düğme bir renk seçici iletişim kutusu açacaktır."
-
-msgid "Current color is %1."
-msgstr "Geçerli renk %1."
+msgid ""
+"Decisions models cannot generate chat text. Use it as your active profile "
+"for single-shot evaluations, or select it as the Command Validator profile "
+"in Tools settings."
+msgstr ""
+"Decisions modelleri sohbet metni oluşturamaz. Tek seferlik değerlendirmeler "
+"için etkin profiliniz olarak kullanın veya Araçlar ayarlarında Komut "
+"Doğrulayıcı profili olarak seçin."
 
 msgid "Request timed out after 30 seconds"
 msgstr "İstek 30 saniye sonra zaman aşımına uğradı"
@@ -31,20 +31,8 @@ msgstr "İstek 30 saniye sonra zaman aşımına uğradı"
 msgid "Failed to parse models: %1"
 msgstr "Modeller ayrıştırılamadı: %1"
 
-msgid "Failed to fetch models"
-msgstr "Modeller getirilemedi"
-
-msgid "Authentication failed — check your API key (HTTP 400): %1"
-msgstr ""
-"Kimlik doğrulama başarısız oldu — API anahtarınızı kontrol edin (HTTP 400): "
-"%1"
-
-msgid "Authentication failed (HTTP %1) — check your API key: %2"
-msgstr ""
-"Kimlik doğrulama başarısız oldu (HTTP %1) — API anahtarınızı kontrol edin: %2"
-
-msgid "no response — check your endpoint URL"
-msgstr "yanıt yok — uç nokta URL'nizi kontrol edin"
+msgid "Failed to fetch models: HTTP %1"
+msgstr "Modeller getirilemedi: HTTP %1"
 
 msgid "Invalid response format"
 msgstr "Geçersiz yanıt biçimi"
@@ -54,21 +42,6 @@ msgstr "Yanıt ayrıştırılamadı: %1"
 
 msgid "Request timed out"
 msgstr "İstek zaman aşımına uğradı"
-
-msgid "Request failed"
-msgstr "İstek başarısız oldu"
-
-msgid ""
-"This model version does not support combining Native tools (Search/Code) "
-"with custom commands. Please select a newer model (e.g., Gemini 3+) or "
-"disable Native features in Settings."
-msgstr ""
-"Bu model sürümü, yerel araçları (Arama/Kod) özel komutlarla birleştirmeyi "
-"desteklemiyor. Lütfen daha yeni bir model seçin (örn. Gemini 3+) veya "
-"Ayarlar'da yerel özellikleri devre dışı bırakın."
-
-msgid "Failed to fetch models: HTTP %1"
-msgstr "Modeller getirilemedi: HTTP %1"
 
 msgid "Authentication failed (HTTP %1) — check your API key"
 msgstr "Kimlik doğrulama başarısız (HTTP %1) — API anahtarınızı kontrol edin"
@@ -87,14 +60,32 @@ msgstr "API hatası %1"
 msgid "Request failed (no response) — check your endpoint URL"
 msgstr "İstek başarısız oldu (yanıt yok) — uç nokta URL'nizi kontrol edin"
 
-msgid ""
-"Decisions models cannot generate chat text. Use it as your active profile "
-"for single-shot evaluations, or select it as the Command Validator profile "
-"in Tools settings."
+msgid "Failed to fetch models"
+msgstr "Modeller getirilemedi"
+
+msgid "Authentication failed — check your API key (HTTP 400): %1"
 msgstr ""
-"Decisions modelleri sohbet metni oluşturamaz. Tek seferlik değerlendirmeler "
-"için etkin profiliniz olarak kullanın veya Araçlar ayarlarında Komut "
-"Doğrulayıcı profili olarak seçin."
+"Kimlik doğrulama başarısız oldu — API anahtarınızı kontrol edin (HTTP 400): "
+"%1"
+
+msgid "Authentication failed (HTTP %1) — check your API key: %2"
+msgstr ""
+"Kimlik doğrulama başarısız oldu (HTTP %1) — API anahtarınızı kontrol edin: %2"
+
+msgid "no response — check your endpoint URL"
+msgstr "yanıt yok — uç nokta URL'nizi kontrol edin"
+
+msgid "Request failed"
+msgstr "İstek başarısız oldu"
+
+msgid ""
+"This model version does not support combining Native tools (Search/Code) "
+"with custom commands. Please select a newer model (e.g., Gemini 3+) or "
+"disable Native features in Settings."
+msgstr ""
+"Bu model sürümü, yerel araçları (Arama/Kod) özel komutlarla birleştirmeyi "
+"desteklemiyor. Lütfen daha yeni bir model seçin (örn. Gemini 3+) veya "
+"Ayarlar'da yerel özellikleri devre dışı bırakın."
 
 msgid "Ask before running"
 msgstr "Çalıştırmadan önce sor"
@@ -107,6 +98,9 @@ msgstr ""
 "Bu araç, birincil asistanın alıntılanan ileti aralıklarından orijinal "
 "dökümleri almasını sağlar. Bağlam Sıkıştırma etkin olduğunda izin istemeden "
 "otomatik olarak çalışır."
+
+msgid "Manage and discover skills in the Skills settings page."
+msgstr "Beceriler ayarları sayfasında becerileri yönetin ve keşfedin."
 
 msgid "Ollama API"
 msgstr "Ollama API"
@@ -180,9 +174,6 @@ msgid "Enables LLM-triggered web searches via Ollama's search API"
 msgstr ""
 "Ollama'nın arama API'si aracılığıyla LLM tarafından tetiklenen web "
 "aramalarını etkinleştirir"
-
-msgid "Manage and discover skills in the Skills settings page."
-msgstr "Beceriler ayarları sayfasında becerileri yönetin ve keşfedin."
 
 msgid ""
 "Runs a .sh file inside a skill folder. Per-run approval is skipped only when "
@@ -385,45 +376,6 @@ msgstr "Arama sağlayıcısı %1 desteklenmiyor"
 msgid "Searching the web for: %1…"
 msgstr "Web'de aranıyor: %1…"
 
-msgid "Microphone recording failed"
-msgstr "Mikrofon kaydı başarısız oldu"
-
-msgid "No microphone found"
-msgstr "Mikrofon bulunamadı"
-
-msgid "No microphone available"
-msgstr "Kullanılabilir mikrofon yok"
-
-msgid "Recording…"
-msgstr "Kaydediliyor…"
-
-msgid "Could not start recording: %1"
-msgstr "Kayıt başlatılamadı: %1"
-
-msgid "Could not start shell audio recorder (install pw-record or ffmpeg)"
-msgstr "Kabuk ses kaydedicisi başlatılamadı (pw-record veya ffmpeg yükleyin)"
-
-msgid "Processing…"
-msgstr "İşleniyor…"
-
-msgid "Failed to stop recording"
-msgstr "Kayıt durdurulamadı"
-
-msgid "Shell recorder stop is not configured"
-msgstr "Kabuk kaydedici durdurma yapılandırılmadı"
-
-msgid "Shell recording failed"
-msgstr "Kabuk kaydı başarısız oldu"
-
-msgid "Recording stopped unexpectedly"
-msgstr "Kayıt beklenmedik şekilde durdu"
-
-msgid "Recording produced no file"
-msgstr "Kayıt dosya oluşturmadı"
-
-msgid "Recording failed"
-msgstr "Kayıt başarısız oldu"
-
 msgid "No audio file to transcribe"
 msgstr "Dönüştürülecek ses dosyası yok"
 
@@ -477,6 +429,98 @@ msgstr "STT başarısız oldu (HTTP %1)"
 msgid "STT request failed: %1"
 msgstr "STT isteği başarısız oldu: %1"
 
+msgid "No tasks configured. Add a task to create reusable prompt shortcuts."
+msgstr ""
+"Görev yapılandırılmadı. Yeniden kullanılabilir istem kısayolları oluşturmak "
+"için bir görev ekleyin."
+
+msgid "AUTO"
+msgstr "OTO"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Add Task"
+msgstr "Görev Ekle"
+
+msgid "Task name"
+msgstr "Görev adı"
+
+msgid "Prompt to send"
+msgstr "Gönderilecek istem"
+
+msgid "Skip approvals"
+msgstr "Onayları atla"
+
+msgid "Auto-submit task prompt to chat"
+msgstr "Görev istemini sohbete otomatik gönder"
+
+msgid "Update Task"
+msgstr "Görevi Güncelle"
+
+msgid "Save Task"
+msgstr "Görevi Kaydet"
+
+msgid "A task named \"%1\" already exists."
+msgstr "\"%1\" adlı bir görev zaten mevcut."
+
+msgid ""
+"Tasks are reusable prompt shortcuts. Use /task <name> in chat or the toolbar "
+"button to run them. Tasks with skip approvals enabled will run tools "
+"automatically."
+msgstr ""
+"Görevler yeniden kullanılabilir istem kısayollarıdır. Bunları çalıştırmak "
+"için sohbette /task <ad> kullanın veya araç çubuğu düğmesine tıklayın. "
+"Onayları atla etkin olan görevler araçları otomatik olarak çalıştırır."
+
+msgid "Color button"
+msgstr "Renk düğmesi"
+
+msgid "Current color is %1. This button will open a color chooser dialog."
+msgstr "Geçerli renk %1. Bu düğme bir renk seçici iletişim kutusu açacaktır."
+
+msgid "Current color is %1."
+msgstr "Geçerli renk %1."
+
+msgid "Microphone recording failed"
+msgstr "Mikrofon kaydı başarısız oldu"
+
+msgid "No microphone found"
+msgstr "Mikrofon bulunamadı"
+
+msgid "No microphone available"
+msgstr "Kullanılabilir mikrofon yok"
+
+msgid "Recording…"
+msgstr "Kaydediliyor…"
+
+msgid "Could not start recording: %1"
+msgstr "Kayıt başlatılamadı: %1"
+
+msgid "Could not start shell audio recorder (install pw-record or ffmpeg)"
+msgstr "Kabuk ses kaydedicisi başlatılamadı (pw-record veya ffmpeg yükleyin)"
+
+msgid "Processing…"
+msgstr "İşleniyor…"
+
+msgid "Failed to stop recording"
+msgstr "Kayıt durdurulamadı"
+
+msgid "Shell recorder stop is not configured"
+msgstr "Kabuk kaydedici durdurma yapılandırılmadı"
+
+msgid "Shell recording failed"
+msgstr "Kabuk kaydı başarısız oldu"
+
+msgid "Recording stopped unexpectedly"
+msgstr "Kayıt beklenmedik şekilde durdu"
+
+msgid "Recording produced no file"
+msgstr "Kayıt dosya oluşturmadı"
+
+msgid "Recording failed"
+msgstr "Kayıt başarısız oldu"
+
 msgid "Refresh model list"
 msgstr "Model listesini yenile"
 
@@ -495,317 +539,12 @@ msgstr "Use \"%1\""
 msgid "Fetching…"
 msgstr "Alınıyor…"
 
-msgid "Speech-to-text is not configured"
-msgstr "Konuşmayı metne dönüştürme yapılandırılmadı"
-
-msgid "Unknown STT backend: %1"
-msgstr "Bilinmeyen STT arka ucu: %1"
-
-msgid "Whisper CLI runner is not available"
-msgstr "Whisper CLI çalıştırıcısı kullanılamıyor"
-
-msgid "Could not build Whisper command"
-msgstr "Whisper komutu oluşturulamadı"
-
-msgid "STT backend does not support model listing"
-msgstr "STT arka ucu model listelemeyi desteklemiyor"
-
-msgid "New chat"
-msgstr "Yeni sohbet"
-
-msgid "Today"
-msgstr "Bugün"
-
-msgid "Yesterday"
-msgstr "Dün"
-
-msgid "Previous 7 days"
-msgstr "Son 7 gün"
-
-msgid "Older"
-msgstr "Daha eski"
-
-msgid "No recent chats"
-msgstr "Son sohbet yok"
-
-msgid "Open history folder..."
-msgstr "Geçmiş klasörünü aç..."
-
-msgid "Clear all history..."
-msgstr "Tüm geçmişi temizle..."
-
-msgid "Tool Request: %1"
-msgstr "Araç İsteği: %1"
-
-msgid "Validating command against its justification…"
-msgstr "Komut gerekçesine göre doğrulanıyor…"
-
-msgid " (by %1)"
-msgstr " (%1 tarafından)"
-
-msgid " confidence %1"
-msgstr " güven %1"
-
-#, javascript-format
-msgid "Validated: matches justification%1%2"
-msgstr "Doğrulandı: gerekçeyle eşleşiyor%1%2"
-
-msgid "Command does not match its justification."
-msgstr "Komut gerekçesiyle eşleşmiyor."
-
-msgid "Justification: %1"
-msgstr "Gerekçe: %1"
-
-msgid "Deny"
-msgstr "Reddet"
-
-msgid "Approve"
-msgstr "Onayla"
-
-msgid ""
-"Execute a shell command on the user's system and return its output. "
-"Guidelines:\n"
-"- Use `pkexec` instead of `sudo` for any command requiring superuser "
-"privileges.\n"
-"- Chain steps with `&&`.\n"
-"- Commands run non-interactively. Never use commands that wait for user "
-"input (like `read`).\n"
-"- Use `kdialog` if you need to prompt the user for input or show a message "
-"box (e.g., `kdialog --inputbox \"Prompt\"`).\n"
-"- NEVER install packages, modify system configuration, reboot, or take any "
-"action that alters the system or disrupts the user without explicit "
-"permission.\n"
-"- When permission is needed, ask the user in plain text first.\n"
-"- For auto-run tools: Be conservative and prefer read-only commands. If an "
-"action is potentially disruptive, describe it in plain text and wait for "
-"explicit user approval before calling the tool.\n"
-"- You MUST prefer other, more specific tools (like plm_read_file, "
-"plm_write_file, plm_search_files, etc.) if they can accomplish the task. "
-"Only use this tool if no other tool is suitable."
-msgstr ""
-"Kullanıcının sisteminde bir kabuk komutu yürütür ve çıktısını döndürür. "
-"Yönergeler:\n"
-"- Süper kullanıcı ayrıcalıkları gerektiren tüm komutlar için `sudo` yerine "
-"`pkexec` kullanın.\n"
-"- Adımları `&&` ile zincirleyin.\n"
-"- Komutlar etkileşimsiz olarak çalışır. Asla kullanıcı girişini bekleyen "
-"komutlar (`read` gibi) kullanmayın.\n"
-"- Kullanıcıdan giriş istemeniz veya bir mesaj kutusu göstermeniz gerekiyorsa "
-"`kdialog` kullanın (örn. `kdialog --inputbox \"İstem\"`).\n"
-"- Açık izin olmadan ASLA paket yüklemeyin, sistem yapılandırmasını "
-"değiştirmeyin, yeniden başlatmayın veya sistemi değiştiren veya kullanıcıyı "
-"rahatsız eden herhangi bir işlem yapmayın.\n"
-"- İzin gerektiğinde, önce kullanıcıya düz metin olarak sorun.\n"
-"- Otomatik çalışan araçlar için: Muhafazakar olun ve salt okunur komutları "
-"tercih edin. Bir eylem potansiyel olarak kesintiye neden olabilecekse, düz "
-"metin olarak açıklayın ve aracı çağırmadan önce kullanıcının açık onayını "
-"bekleyin.\n"
-"- Görevi gerçekleştirebileceklerse diğer, daha özel araçları (plm_read_file, "
-"plm_write_file, plm_search_files vb.) MUTLAKA tercih etmelisiniz. Bu aracı "
-"yalnızca başka hiçbir araç uygun değilse kullanın."
-
-msgid ""
-"Read the contents of a file at the specified path. Access is restricted to "
-"allowed directories."
-msgstr ""
-"Belirtilen yoldaki bir dosyanın içeriğini okur. Erişim izin verilen "
-"dizinlerle sınırlandırılmıştır."
-
-msgid ""
-"Write content to a file at the specified path. Access is restricted to "
-"allowed directories."
-msgstr ""
-"Belirtilen yoldaki bir dosyaya içerik yazar. Erişim izin verilen dizinlerle "
-"sınırlandırılmıştır."
-
-msgid ""
-"List the contents of a directory. Access is restricted to allowed "
-"directories."
-msgstr ""
-"Bir dizinin içeriğini listeler. Erişim izin verilen dizinlerle "
-"sınırlandırılmıştır."
-
-msgid "Search for a pattern within files in a directory (recursive)."
-msgstr "Bir dizindeki dosyalar içinde bir desen arar (özyinelemeli)."
-
-msgid "Perform an HTTP GET request to a URL and return the response content."
-msgstr "Bir URL'ye HTTP GET isteği yürütür ve yanıt içeriğini döndürür."
-
-msgid "Perform an HTTP request (POST, PUT, etc.) to a URL."
-msgstr "Bir URL'ye bir HTTP isteği (POST, PUT vb.) yürütür."
-
-msgid "Get the current content of the system clipboard."
-msgstr "Sistem panosunun geçerli içeriğini alır."
-
-msgid "Set the content of the system clipboard."
-msgstr "Sistem panosunun içeriğini ayarlar."
-
-msgid "Show a system notification."
-msgstr "Bir sistem bildirimi gösterir."
-
-msgid "Open a URL in the default application (e.g., web browser)."
-msgstr "Bir URL'yi varsayılan uygulamada (örn. web tarayıcısı) açar."
-
-msgid ""
-"Perform a web search to find current information, news, or specific facts."
-msgstr ""
-"Güncel bilgileri, haberleri veya belirli gerçekleri bulmak için bir web "
-"araması yapar."
-
-msgid ""
-"Restore the full verbatim text and tool outputs of previously compacted "
-"messages by specifying the start and end message IDs from a cited message "
-"range."
-msgstr ""
-"Alıntılanan ileti aralığından başlangıç ve bitiş ileti kimliklerini "
-"belirterek daha önce sıkıştırılmış iletilerin tam metnini ve araç "
-"çıktılarını geri yükleyin."
-
-msgid ""
-"Your justification is verified against the command before it runs, and the "
-"command is checked for shell syntax errors; commands that fail either check "
-"are rejected."
-msgstr ""
-"Gerekçeniz, komut çalıştırılmadan önce komutla karşılaştırılarak doğrulanır "
-"ve komut kabuk söz dizimi hataları açısından kontrol edilir; her iki "
-"kontrolden birinde başarısız olan komutlar reddedilir."
-
-msgid "Profile Header:"
-msgstr "Profil Başlığı:"
-
-msgid "Show provider and model in profile header"
-msgstr "Profil başlığında sağlayıcı ve modeli göster"
-
-msgid "Chat Spacing: %1px"
-msgstr "Sohbet Aralığı: %1px"
-
-msgid "Compact"
-msgstr "Kompakt"
-
-msgid "Spacious"
-msgstr "Geniş"
-
-msgid "Chat Labels:"
-msgstr "Sohbet Etiketleri:"
-
-msgid "User label:"
-msgstr "Kullanıcı etiketi:"
-
-msgid "You"
-msgstr "Siz"
-
-msgid "Assistant label:"
-msgstr "Asistan etiketi:"
-
-msgid "Assistant"
-msgstr "Asistan"
-
-msgid "Use model name as assistant label"
-msgstr "Asistan etiketi olarak model adını kullan"
-
-msgid "Chat Colors:"
-msgstr "Sohbet Renkleri:"
-
-msgid "Use custom user color"
-msgstr "Özel kullanıcı rengi kullan"
-
-msgid "Use custom assistant color"
-msgstr "Özel asistan rengi kullan"
-
-msgid "UI Font:"
-msgstr "Arayüz Yazı Tipi:"
-
-msgid "Use custom UI font"
-msgstr "Özel arayüz yazı tipi kullan"
-
-msgid "Code Font:"
-msgstr "Kod Yazı Tipi:"
-
-msgid "Use custom code font"
-msgstr "Özel kod yazı tipi kullan"
-
-msgid "Thoughts Font:"
-msgstr "Düşünce Yazı Tipi:"
-
-msgid "Use custom thoughts font"
-msgstr "Özel düşünce yazı tipi kullan"
-
-msgid "LaTeX Rendering:"
-msgstr "LaTeX Oluşturma:"
-
-msgid "Leave as TeX"
-msgstr "TeX olarak bırak"
-
-msgid "Replace with Unicode (Default)"
-msgstr "Unicode ile değiştir (Varsayılan)"
-
-msgid "Mathtext"
-msgstr "Mathtext"
-
-msgid "Mathtext (python3-matplotlib missing)"
-msgstr "Mathtext (python3-matplotlib eksik)"
-
-msgid "Header Icons:"
-msgstr "Başlık Simgeleri:"
-
-msgid "Profile Header"
-msgstr "Profil Başlığı"
-
-msgid "Always show Tasks"
-msgstr "Görevleri her zaman göster"
-
-msgid "Always show Auto Toggle"
-msgstr "Otomatik geçişi her zaman göster"
-
-msgid "Show History"
-msgstr "Geçmişi göster"
-
-msgid "History placement:"
-msgstr "Geçmiş konumu:"
-
-msgid "Auto"
-msgstr "Otomatik"
-
-msgid "Header button"
-msgstr "Başlık düğmesi"
-
-msgid "Sidebar"
-msgstr "Kenar çubuğu"
-
-msgid ""
-"Auto shows the sidebar when it fits beside the chat. Sidebar always shows it "
-"and widens the minimum size to fit both."
-msgstr ""
-"Otomatik, kenar çubuğunu sohbetin yanına sığdığında gösterir. Kenar çubuğu "
-"onu her zaman gösterir ve ikisinin de sığması için en küçük boyutu büyütür."
-
-msgid "Show Copy conversation"
-msgstr "Konuşmayı kopyalamayı göster"
-
-msgid "Show Context compaction summary"
-msgstr "Bağlam sıkıştırma özetini göster"
-
-msgid "Show New chat"
-msgstr "Yeni sohbeti göster"
-
-msgid "Show Settings"
-msgstr "Ayarları göster"
-
-msgid "Show Pin"
-msgstr "Sabitlemeyi göster"
-
 msgid ""
 "No custom tools configured. Add a custom tool to expose your own commands to "
 "the LLM."
 msgstr ""
 "Hiç özel araç yapılandırılmadı. LLM'ye kendi komutlarınızı sunmak için özel "
 "bir araç ekleyin."
-
-msgid "AUTO"
-msgstr "OTO"
-
-msgid "Cancel"
-msgstr "İptal"
 
 msgid "Add Custom Tool"
 msgstr "Özel araç ekle"
@@ -1047,43 +786,304 @@ msgstr "Varsayılan Şablona Sıfırla"
 msgid "Preview:"
 msgstr "Önizleme:"
 
-msgid "No tasks configured. Add a task to create reusable prompt shortcuts."
-msgstr ""
-"Görev yapılandırılmadı. Yeniden kullanılabilir istem kısayolları oluşturmak "
-"için bir görev ekleyin."
+msgid "Speech-to-text is not configured"
+msgstr "Konuşmayı metne dönüştürme yapılandırılmadı"
 
-msgid "Add Task"
-msgstr "Görev Ekle"
+msgid "Unknown STT backend: %1"
+msgstr "Bilinmeyen STT arka ucu: %1"
 
-msgid "Task name"
-msgstr "Görev adı"
+msgid "Whisper CLI runner is not available"
+msgstr "Whisper CLI çalıştırıcısı kullanılamıyor"
 
-msgid "Prompt to send"
-msgstr "Gönderilecek istem"
+msgid "Could not build Whisper command"
+msgstr "Whisper komutu oluşturulamadı"
 
-msgid "Skip approvals"
-msgstr "Onayları atla"
+msgid "STT backend does not support model listing"
+msgstr "STT arka ucu model listelemeyi desteklemiyor"
 
-msgid "Auto-submit task prompt to chat"
-msgstr "Görev istemini sohbete otomatik gönder"
+msgid "Profile Header:"
+msgstr "Profil Başlığı:"
 
-msgid "Update Task"
-msgstr "Görevi Güncelle"
+msgid "Show provider and model in profile header"
+msgstr "Profil başlığında sağlayıcı ve modeli göster"
 
-msgid "Save Task"
-msgstr "Görevi Kaydet"
+msgid "Chat Spacing: %1px"
+msgstr "Sohbet Aralığı: %1px"
 
-msgid "A task named \"%1\" already exists."
-msgstr "\"%1\" adlı bir görev zaten mevcut."
+msgid "Compact"
+msgstr "Kompakt"
+
+msgid "Spacious"
+msgstr "Geniş"
+
+msgid "Chat Labels:"
+msgstr "Sohbet Etiketleri:"
+
+msgid "User label:"
+msgstr "Kullanıcı etiketi:"
+
+msgid "You"
+msgstr "Siz"
+
+msgid "Assistant label:"
+msgstr "Asistan etiketi:"
+
+msgid "Assistant"
+msgstr "Asistan"
+
+msgid "Use model name as assistant label"
+msgstr "Asistan etiketi olarak model adını kullan"
+
+msgid "Chat Colors:"
+msgstr "Sohbet Renkleri:"
+
+msgid "Use custom user color"
+msgstr "Özel kullanıcı rengi kullan"
+
+msgid "Use custom assistant color"
+msgstr "Özel asistan rengi kullan"
+
+msgid "UI Font:"
+msgstr "Arayüz Yazı Tipi:"
+
+msgid "Use custom UI font"
+msgstr "Özel arayüz yazı tipi kullan"
+
+msgid "Code Font:"
+msgstr "Kod Yazı Tipi:"
+
+msgid "Use custom code font"
+msgstr "Özel kod yazı tipi kullan"
+
+msgid "Thoughts Font:"
+msgstr "Düşünce Yazı Tipi:"
+
+msgid "Use custom thoughts font"
+msgstr "Özel düşünce yazı tipi kullan"
+
+msgid "LaTeX Rendering:"
+msgstr "LaTeX Oluşturma:"
+
+msgid "Leave as TeX"
+msgstr "TeX olarak bırak"
+
+msgid "Replace with Unicode (Default)"
+msgstr "Unicode ile değiştir (Varsayılan)"
+
+msgid "Mathtext"
+msgstr "Mathtext"
+
+msgid "Mathtext (python3-matplotlib missing)"
+msgstr "Mathtext (python3-matplotlib eksik)"
+
+msgid "Header Icons:"
+msgstr "Başlık Simgeleri:"
+
+msgid "Profile Header"
+msgstr "Profil Başlığı"
+
+msgid "Always show Tasks"
+msgstr "Görevleri her zaman göster"
+
+msgid "Always show Auto Toggle"
+msgstr "Otomatik geçişi her zaman göster"
+
+msgid "Show History"
+msgstr "Geçmişi göster"
+
+msgid "History placement:"
+msgstr "Geçmiş konumu:"
+
+msgid "Auto"
+msgstr "Otomatik"
+
+msgid "Header button"
+msgstr "Başlık düğmesi"
+
+msgid "Sidebar"
+msgstr "Kenar çubuğu"
 
 msgid ""
-"Tasks are reusable prompt shortcuts. Use /task <name> in chat or the toolbar "
-"button to run them. Tasks with skip approvals enabled will run tools "
-"automatically."
+"Auto shows the sidebar when it fits beside the chat. Sidebar always shows it "
+"and widens the minimum size to fit both."
 msgstr ""
-"Görevler yeniden kullanılabilir istem kısayollarıdır. Bunları çalıştırmak "
-"için sohbette /task <ad> kullanın veya araç çubuğu düğmesine tıklayın. "
-"Onayları atla etkin olan görevler araçları otomatik olarak çalıştırır."
+"Otomatik, kenar çubuğunu sohbetin yanına sığdığında gösterir. Kenar çubuğu "
+"onu her zaman gösterir ve ikisinin de sığması için en küçük boyutu büyütür."
+
+msgid "Show Copy conversation"
+msgstr "Konuşmayı kopyalamayı göster"
+
+msgid "Show Context compaction summary"
+msgstr "Bağlam sıkıştırma özetini göster"
+
+msgid "Show New chat"
+msgstr "Yeni sohbeti göster"
+
+msgid "Show Settings"
+msgstr "Ayarları göster"
+
+msgid "Show Pin"
+msgstr "Sabitlemeyi göster"
+
+msgid "New chat"
+msgstr "Yeni sohbet"
+
+msgid "Today"
+msgstr "Bugün"
+
+msgid "Yesterday"
+msgstr "Dün"
+
+msgid "Previous 7 days"
+msgstr "Son 7 gün"
+
+msgid "Older"
+msgstr "Daha eski"
+
+msgid "No recent chats"
+msgstr "Son sohbet yok"
+
+msgid "Open history folder..."
+msgstr "Geçmiş klasörünü aç..."
+
+msgid "Clear all history..."
+msgstr "Tüm geçmişi temizle..."
+
+msgid "Tool Request: %1"
+msgstr "Araç İsteği: %1"
+
+msgid "Validating command against its justification…"
+msgstr "Komut gerekçesine göre doğrulanıyor…"
+
+msgid " (by %1)"
+msgstr " (%1 tarafından)"
+
+msgid " confidence %1"
+msgstr " güven %1"
+
+#, javascript-format
+msgid "Validated: matches justification%1%2"
+msgstr "Doğrulandı: gerekçeyle eşleşiyor%1%2"
+
+msgid "Command does not match its justification."
+msgstr "Komut gerekçesiyle eşleşmiyor."
+
+msgid "Justification: %1"
+msgstr "Gerekçe: %1"
+
+msgid "Deny"
+msgstr "Reddet"
+
+msgid "Approve"
+msgstr "Onayla"
+
+msgid ""
+"Execute a shell command on the user's system and return its output. "
+"Guidelines:\n"
+"- Use `pkexec` instead of `sudo` for any command requiring superuser "
+"privileges.\n"
+"- Chain steps with `&&`.\n"
+"- Commands run non-interactively. Never use commands that wait for user "
+"input (like `read`).\n"
+"- Use `kdialog` if you need to prompt the user for input or show a message "
+"box (e.g., `kdialog --inputbox \"Prompt\"`).\n"
+"- NEVER install packages, modify system configuration, reboot, or take any "
+"action that alters the system or disrupts the user without explicit "
+"permission.\n"
+"- When permission is needed, ask the user in plain text first.\n"
+"- For auto-run tools: Be conservative and prefer read-only commands. If an "
+"action is potentially disruptive, describe it in plain text and wait for "
+"explicit user approval before calling the tool.\n"
+"- You MUST prefer other, more specific tools (like plm_read_file, "
+"plm_write_file, plm_search_files, etc.) if they can accomplish the task. "
+"Only use this tool if no other tool is suitable."
+msgstr ""
+"Kullanıcının sisteminde bir kabuk komutu yürütür ve çıktısını döndürür. "
+"Yönergeler:\n"
+"- Süper kullanıcı ayrıcalıkları gerektiren tüm komutlar için `sudo` yerine "
+"`pkexec` kullanın.\n"
+"- Adımları `&&` ile zincirleyin.\n"
+"- Komutlar etkileşimsiz olarak çalışır. Asla kullanıcı girişini bekleyen "
+"komutlar (`read` gibi) kullanmayın.\n"
+"- Kullanıcıdan giriş istemeniz veya bir mesaj kutusu göstermeniz gerekiyorsa "
+"`kdialog` kullanın (örn. `kdialog --inputbox \"İstem\"`).\n"
+"- Açık izin olmadan ASLA paket yüklemeyin, sistem yapılandırmasını "
+"değiştirmeyin, yeniden başlatmayın veya sistemi değiştiren veya kullanıcıyı "
+"rahatsız eden herhangi bir işlem yapmayın.\n"
+"- İzin gerektiğinde, önce kullanıcıya düz metin olarak sorun.\n"
+"- Otomatik çalışan araçlar için: Muhafazakar olun ve salt okunur komutları "
+"tercih edin. Bir eylem potansiyel olarak kesintiye neden olabilecekse, düz "
+"metin olarak açıklayın ve aracı çağırmadan önce kullanıcının açık onayını "
+"bekleyin.\n"
+"- Görevi gerçekleştirebileceklerse diğer, daha özel araçları (plm_read_file, "
+"plm_write_file, plm_search_files vb.) MUTLAKA tercih etmelisiniz. Bu aracı "
+"yalnızca başka hiçbir araç uygun değilse kullanın."
+
+msgid ""
+"Read the contents of a file at the specified path. Access is restricted to "
+"allowed directories."
+msgstr ""
+"Belirtilen yoldaki bir dosyanın içeriğini okur. Erişim izin verilen "
+"dizinlerle sınırlandırılmıştır."
+
+msgid ""
+"Write content to a file at the specified path. Access is restricted to "
+"allowed directories."
+msgstr ""
+"Belirtilen yoldaki bir dosyaya içerik yazar. Erişim izin verilen dizinlerle "
+"sınırlandırılmıştır."
+
+msgid ""
+"List the contents of a directory. Access is restricted to allowed "
+"directories."
+msgstr ""
+"Bir dizinin içeriğini listeler. Erişim izin verilen dizinlerle "
+"sınırlandırılmıştır."
+
+msgid "Search for a pattern within files in a directory (recursive)."
+msgstr "Bir dizindeki dosyalar içinde bir desen arar (özyinelemeli)."
+
+msgid "Perform an HTTP GET request to a URL and return the response content."
+msgstr "Bir URL'ye HTTP GET isteği yürütür ve yanıt içeriğini döndürür."
+
+msgid "Perform an HTTP request (POST, PUT, etc.) to a URL."
+msgstr "Bir URL'ye bir HTTP isteği (POST, PUT vb.) yürütür."
+
+msgid "Get the current content of the system clipboard."
+msgstr "Sistem panosunun geçerli içeriğini alır."
+
+msgid "Set the content of the system clipboard."
+msgstr "Sistem panosunun içeriğini ayarlar."
+
+msgid "Show a system notification."
+msgstr "Bir sistem bildirimi gösterir."
+
+msgid "Open a URL in the default application (e.g., web browser)."
+msgstr "Bir URL'yi varsayılan uygulamada (örn. web tarayıcısı) açar."
+
+msgid ""
+"Perform a web search to find current information, news, or specific facts."
+msgstr ""
+"Güncel bilgileri, haberleri veya belirli gerçekleri bulmak için bir web "
+"araması yapar."
+
+msgid ""
+"Restore the full verbatim text and tool outputs of previously compacted "
+"messages by specifying the start and end message IDs from a cited message "
+"range."
+msgstr ""
+"Alıntılanan ileti aralığından başlangıç ve bitiş ileti kimliklerini "
+"belirterek daha önce sıkıştırılmış iletilerin tam metnini ve araç "
+"çıktılarını geri yükleyin."
+
+msgid ""
+"Your justification is verified against the command before it runs, and the "
+"command is checked for shell syntax errors; commands that fail either check "
+"are rejected."
+msgstr ""
+"Gerekçeniz, komut çalıştırılmadan önce komutla karşılaştırılarak doğrulanır "
+"ve komut kabuk söz dizimi hataları açısından kontrol edilir; her iki "
+"kontrolden birinde başarısız olan komutlar reddedilir."
 
 msgid "Loaded %1 skill"
 msgstr "%1 becerisi yüklendi"
@@ -1160,15 +1160,6 @@ msgstr "Sesli oku"
 msgid "The model loaded this skill's instructions into context before acting."
 msgstr "Model, işlem yapmadan önce bu becerinin yönergelerini bağlama yükledi."
 
-msgid "Code"
-msgstr "Kod"
-
-msgid "Copied"
-msgstr "Kopyalandı"
-
-msgid "Copy code"
-msgstr "Kodu kopyala"
-
 msgid "Stop command"
 msgstr "Komutu durdur"
 
@@ -1180,6 +1171,15 @@ msgstr "Sonucu daralt"
 
 msgid "Copy output"
 msgstr "Çıktıyı kopyala"
+
+msgid "Code"
+msgstr "Kod"
+
+msgid "Copied"
+msgstr "Kopyalandı"
+
+msgid "Copy code"
+msgstr "Kodu kopyala"
 
 msgid "Context Compaction"
 msgstr "Bağlam Sıkıştırma"
@@ -1305,284 +1305,6 @@ msgstr "Sıkıştırma Bağlantısını Test Et"
 msgid "Model Summary Response:"
 msgstr "Model Özet Yanıtı:"
 
-msgid "Failed to fetch gcloud token (exit %1): %2"
-msgstr "gcloud token alınamadı (çıkış %1): %2"
-
-msgid "New Profile"
-msgstr "Yeni Profil"
-
-msgid "%1 (Copy)"
-msgstr "%1 (Kopya)"
-
-msgid "Profile:"
-msgstr "Profil:"
-
-msgid "Rename Profile"
-msgstr "Profili yeniden adlandır"
-
-msgid "Duplicate Profile"
-msgstr "Profili çoğalt"
-
-msgid "Delete Profile"
-msgstr "Profili sil"
-
-msgid "Profile Name"
-msgstr "Profil Adı"
-
-msgid "Rename"
-msgstr "Yeniden adlandır"
-
-msgid "Adapter:"
-msgstr "Adaptör:"
-
-msgid "Exa does not support tool use"
-msgstr "Exa araç kullanımını desteklemiyor"
-
-msgid ""
-"Decisions profiles evaluate each message once and reply with a verdict and "
-"confidence. They have no conversation memory, system prompt, or tools. They "
-"can also be selected as the Command Validator in Tools settings."
-msgstr ""
-"Decisions profilleri her mesajı bir kez değerlendirir ve bir karar ile güven "
-"değeriyle yanıtlar. Konuşma belleği, sistem istemi veya araçları yoktur. "
-"Araçlar ayarlarında Komut Doğrulayıcı olarak da seçilebilirler."
-
-msgid "Platform:"
-msgstr "Platform:"
-
-msgid "Google AI Studio"
-msgstr "Google AI Studio"
-
-msgid "Google Cloud Agent Platform (Vertex AI)"
-msgstr "Google Cloud Agent Platform (Vertex AI)"
-
-msgid "Authentication:"
-msgstr "Kimlik Doğrulama:"
-
-msgid "API Key (Express Mode)"
-msgstr "API Anahtarı (Ekspres Mod)"
-
-msgid "Google Cloud CLI (gcloud)"
-msgstr "Google Cloud CLI (gcloud)"
-
-msgid ""
-"gcloud CLI not found. Please install it to use this authentication method."
-msgstr ""
-"gcloud CLI bulunamadı. Bu kimlik doğrulama yöntemini kullanmak için lütfen "
-"yükleyin."
-
-msgid "API Variant:"
-msgstr "API Varyantı:"
-
-msgid "Legacy (generateContent)"
-msgstr "Eski (generateContent)"
-
-msgid "Interactions API (Stateful)"
-msgstr "Interactions API (Durumlu)"
-
-msgid "Project ID:"
-msgstr "Proje Kimliği:"
-
-msgid "Location:"
-msgstr "Konum:"
-
-msgid "Provider:"
-msgstr "Sağlayıcı:"
-
-msgid "API Endpoint:"
-msgstr "API Uç Noktası:"
-
-msgid "Model:"
-msgstr "Model:"
-
-msgid "API Key:"
-msgstr "API Anahtarı:"
-
-msgid "Paste short-lived access token"
-msgstr "Kısa ömürlü erişim belirtecini yapıştır"
-
-msgid "Paste OpenCode API key"
-msgstr "OpenCode API anahtarını yapıştır"
-
-msgid "Optional - for OpenAI, etc."
-msgstr "İsteğe bağlı - OpenAI vb. için."
-
-msgid "Stored in KDE Wallet"
-msgstr "KDE Cüzdanında Saklandı"
-
-msgid "KDE Wallet unavailable — key stored in config file"
-msgstr "KDE Cüzdanı kullanılamıyor — anahtar yapılandırma dosyasında saklandı"
-
-#, javascript-format
-msgid "Temperature: %1%"
-msgstr "Sıcaklık: %1%"
-
-msgid "Precise"
-msgstr "Kesin"
-
-msgid "Creative"
-msgstr "Yaratıcı"
-
-msgid "Max Tokens:"
-msgstr "Maks. Token:"
-
-msgid "Thinking:"
-msgstr "Düşünme:"
-
-msgid "Off"
-msgstr "Kapalı"
-
-msgid "Low"
-msgstr "Düşük"
-
-msgid "Medium"
-msgstr "Orta"
-
-msgid "High"
-msgstr "Yüksek"
-
-msgid "Send reasoning via model_options"
-msgstr "Akıl yürütmeyi model_options üzerinden gönder"
-
-msgid ""
-"Send reasoning_effort inside model_options instead of at the top level. Only "
-"enable for gateways that require it."
-msgstr "reasoning_effort değerini üst düzey yerine model_options içinde gönder. Yalnızca bunu gerektiren ağ geçitleri için etkinleştirin."
-
-msgid "Thinking budget:"
-msgstr "Düşünme bütçesi:"
-
-msgid "Show thoughts in chat (collapsible)"
-msgstr "Düşünceleri sohbette göster (daraltılabilir)"
-
-msgid ""
-"When enabled, the model's reasoning is shown above each reply with a "
-"collapsible header. Round-trip of signed thoughts to the API still happens "
-"regardless of this setting."
-msgstr ""
-"Etkinleştirildiğinde, modelin akıl yürütmesi her yanıtın üzerinde "
-"daraltılabilir bir başlıkla gösterilir. İmzalı düşüncelerin API'ye gidiş-"
-"dönüşü bu ayardan bağımsız olarak gerçekleşir."
-
-msgid "Use Responses API"
-msgstr "Responses API kullan"
-
-msgid ""
-"Use /v1/responses instead of /v1/chat/completions. Auto-set for presets that "
-"use it."
-msgstr "/v1/chat/completions yerine /v1/responses kullan. Bunu kullanan ön ayarlar için otomatik olarak ayarlanır."
-
-msgid "Attribute requests to PlasmaLLM"
-msgstr "İstekleri PlasmaLLM'ye atfet"
-
-msgid ""
-"Sends only the PlasmaLLM app name and URL to supported providers. No "
-"conversation data is shared."
-msgstr "Desteklenen sağlayıcılara yalnızca PlasmaLLM uygulama adını ve URL'sini gönderir. Hiçbir konuşma verisi paylaşılmaz."
-
-msgid ""
-"Sends only the app name and URL to supported providers. Nothing about your "
-"conversations is shared."
-msgstr "Desteklenen sağlayıcılara yalnızca uygulama adını ve URL'sini gönderir. Konuşmalarınızla ilgili hiçbir şey paylaşılmaz."
-
-msgid "Attachments:"
-msgstr "Ekler:"
-
-msgid "Resize image attachments"
-msgstr "Görsel eklerini yeniden boyutlandır"
-
-msgid ""
-"Resizes large image attachments to fit within 800x600 before sending, "
-"reducing upload size and context tokens."
-msgstr ""
-"Büyük görsel eklerini göndermeden önce 800x600 boyutuna sığacak şekilde "
-"yeniden boyutlandırarak yükleme boyutunu ve bağlam belirteçlerini (token) "
-"azaltır."
-
-msgid "Chat History:"
-msgstr "Sohbet Geçmişi:"
-
-msgid "Auto-save chat history"
-msgstr "Sohbet geçmişini otomatik kaydet"
-
-msgid "Saves to ~/.local/share/plasmallm/chats/"
-msgstr "~/.local/share/plasmallm/chats/ konumuna kaydeder"
-
-msgid "Notifications:"
-msgstr "Bildirimler:"
-
-msgid "Show notifications when minimized"
-msgstr "Küçültüldüğünde bildirimleri göster"
-
-msgid ""
-"Show system notifications for incoming messages and tool calls when the chat "
-"window is minimized or closed."
-msgstr ""
-"Sohbet penceresi küçültüldüğünde veya kapatıldığında gelen mesajlar ve araç "
-"çağrıları için sistem bildirimleri göster."
-
-msgid "Save format:"
-msgstr "Kaydetme biçimi:"
-
-msgid "Plain text (.txt)"
-msgstr "Düz metin (.txt)"
-
-msgid "Structured (.jsonl)"
-msgstr "Yapılandırılmış (.jsonl)"
-
-msgid "Open the folder where chat histories are saved"
-msgstr "Sohbet geçmişlerinin kaydedildiği klasörü aç"
-
-msgid "Summarize chats:"
-msgstr "Sohbetleri özetle:"
-
-msgid "First message only"
-msgstr "Yalnızca ilk mesaj"
-
-msgid "Re-summarize as the chat grows"
-msgstr "Sohbet büyüdükçe yeniden özetle"
-
-msgid "Re-summarize every:"
-msgstr "Yeniden özetleme aralığı:"
-
-msgid "user message (every message)"
-msgstr "kullanıcı mesajı (her mesajda)"
-
-msgid "user messages"
-msgstr "kullanıcı mesajı"
-
-msgid "Summary profile:"
-msgstr "Özet profili:"
-
-msgid ""
-"Sends the first message and the start of recent ones to the chosen profile "
-"to title chats in history."
-msgstr ""
-"Geçmişteki sohbetlere başlık vermek için ilk mesajı ve son mesajların "
-"başlangıcını seçilen profile gönderir."
-
-msgid "Needs auto-saved history in the Structured (.jsonl) format."
-msgstr ""
-"Yapılandırılmış biçimde (.jsonl) otomatik kaydedilen geçmiş gerektirir."
-
-msgid "Auto-clear:"
-msgstr "Otomatik temizle:"
-
-msgid "Disabled"
-msgstr "Devre dışı"
-
-msgid "Instant (always clear when panel opens)"
-msgstr "Anında (panel açıldığında her zaman temizle)"
-
-msgid "After"
-msgstr "Sonra"
-
-msgid "seconds"
-msgstr "saniye"
-
-msgid "minutes"
-msgstr "dakika"
-
 msgid "Speech to Text"
 msgstr "Konuşmayı Metne Dönüştürme"
 
@@ -1694,8 +1416,14 @@ msgstr "Dönüştürücü"
 msgid "STT backend:"
 msgstr "STT arka ucu:"
 
+msgid "Provider:"
+msgstr "Sağlayıcı:"
+
 msgid "Endpoint:"
 msgstr "Uç Noktası:"
+
+msgid "Model:"
+msgstr "Model:"
 
 msgid "Fetch STT models"
 msgstr "STT modellerini al"
@@ -1781,127 +1509,6 @@ msgstr "İsteğe bağlı, örn. tr veya en (boş = otomatik)"
 
 msgid "Max recording (seconds):"
 msgstr "Maks. kayıt süresi (saniye):"
-
-msgid "Testing command validation with '%1'…"
-msgstr "Komut doğrulaması '%1' ile test ediliyor…"
-
-msgid "Validation test failed: %1"
-msgstr "Doğrulama testi başarısız: %1"
-
-msgid "Validator rejected the sample command: %1"
-msgstr "Doğrulayıcı örnek komutu reddetti: %1"
-
-msgid "n/a"
-msgstr "yok"
-
-msgid "Validator accepted the sample command (confidence %1)."
-msgstr "Doğrulayıcı örnek komutu kabul etti (güven %1)."
-
-msgid "General Tool Settings"
-msgstr "Genel Araç Ayarları"
-
-msgid "System state:"
-msgstr "Sistem durumu:"
-
-msgid "Enable Tools"
-msgstr "Araçları etkinleştir"
-
-msgid "Master switch for all tool-calling functionality."
-msgstr "Tüm araç çağrı işlevleri için ana anahtar."
-
-msgid "Desktop Automation:"
-msgstr "Masaüstü Otomasyonu:"
-
-msgid "Allows the LLM to request a session to see and drive your desktop."
-msgstr ""
-"LLM'nin masaüstünüzü görmek ve yönetmek için bir oturum talep etmesine izin "
-"verir."
-
-msgid "Enable Desktop Automation"
-msgstr "Masaüstü Otomasyonunu Etkinleştir"
-
-msgid ""
-"Enable Desktop Automation (requires <a href=\"https://github.com/"
-"joshuaeroman/plasmallm-desktop-driver\">driver</a>)"
-msgstr ""
-"Masaüstü Otomasyonunu Etkinleştir (<a href=\"https://github.com/joshuaeroman/"
-"plasmallm-desktop-driver\">sürücü</a> gerekir)"
-
-msgid "Path whitelist:"
-msgstr "Yol beyaz listesi:"
-
-msgid "Add path, e.g. $HOME/projects, /tmp"
-msgstr "Yol ekle, örn. $HOME/projects, /tmp"
-
-msgid ""
-"Whitelist applies to file-system tools (read, write, list, search). Note: "
-"'plm_run_command' is not restricted by this list."
-msgstr ""
-"Beyaz liste dosya sistemi araçlarına uygulanır (okuma, yazma, listeleme, "
-"arama). Not: 'plm_run_command' bu listeyle kısıtlanmamıştır."
-
-msgid "Max read size:"
-msgstr "Maksimum okuma boyutu:"
-
-msgid "Max write size:"
-msgstr "Maksimum yazma boyutu:"
-
-msgid "Max HTTP response:"
-msgstr "Maksimum HTTP yanıtı:"
-
-msgid "Max tool loop depth:"
-msgstr "Maksimum araç döngü derinliği:"
-
-msgid "steps"
-msgstr "adım"
-
-msgid "Note: This limit does not apply to desktop automation sessions."
-msgstr "Not: Bu sınır masaüstü otomasyonu oturumları için geçerli değildir."
-
-msgid "Native Adapter Features"
-msgstr "Yerel Adaptör Özellikleri"
-
-msgid "Google Search:"
-msgstr "Google Arama:"
-
-msgid "Enable Native Google Search Grounding"
-msgstr "Yerel Google Arama Temellemesini Etkinleştir"
-
-msgid ""
-"Use Gemini's built-in Google Search for grounding. This overrides the "
-"standard web search tool."
-msgstr ""
-"Temellemek için Gemini'nin yerleşik Google Aramasını kullanın. Bu, standart "
-"web arama aracını geçersiz kılar."
-
-msgid "Code Execution:"
-msgstr "Kod Yürütme:"
-
-msgid "Enable Native Python Code Execution"
-msgstr "Yerel Python Kodu Yürütmesini Etkinleştir"
-
-msgid ""
-"Allow Gemini to write and execute Python code in a secure server-side "
-"sandbox."
-msgstr ""
-"Gemini'nin güvenli bir sunucu taraflı sanal alanda Python kodu yazmasına ve "
-"yürütmesine izin verin."
-
-msgid ""
-"Combining Native tools with commands requires a newer model. Your currently "
-"selected model (%1) may encounter errors."
-msgstr ""
-"Yerel araçları komutlarla birleştirmek daha yeni bir model gerektirir. Şu "
-"anda seçili model (%1) hatalarla karşılaşabilir."
-
-msgid "Individual Tools"
-msgstr "Bireysel Araçlar"
-
-msgid "Prompt Instructions:"
-msgstr "İstem Yönergeleri:"
-
-msgid "Reset"
-msgstr "Sıfırla"
 
 msgid "Text to Speech"
 msgstr "Metinden Sese"
@@ -2021,6 +1628,9 @@ msgstr "İsteğe bağlı ISO kodu, ör. en, de, fr"
 msgid "Provider preset:"
 msgstr "Sağlayıcı ön ayarı:"
 
+msgid "API Endpoint:"
+msgstr "API Uç Noktası:"
+
 msgid "Show/hide key"
 msgstr "Anahtarı göster/gizle"
 
@@ -2061,6 +1671,130 @@ msgstr ""
 
 msgid "Test Voice"
 msgstr "Sesi test et"
+
+msgid "Testing command validation with '%1'…"
+msgstr "Komut doğrulaması '%1' ile test ediliyor…"
+
+msgid "Validation test failed: %1"
+msgstr "Doğrulama testi başarısız: %1"
+
+msgid "Validator rejected the sample command: %1"
+msgstr "Doğrulayıcı örnek komutu reddetti: %1"
+
+msgid "n/a"
+msgstr "yok"
+
+msgid "Validator accepted the sample command (confidence %1)."
+msgstr "Doğrulayıcı örnek komutu kabul etti (güven %1)."
+
+msgid "General Tool Settings"
+msgstr "Genel Araç Ayarları"
+
+msgid "System state:"
+msgstr "Sistem durumu:"
+
+msgid "Enable Tools"
+msgstr "Araçları etkinleştir"
+
+msgid "Master switch for all tool-calling functionality."
+msgstr "Tüm araç çağrı işlevleri için ana anahtar."
+
+msgid "Exa does not support tool use"
+msgstr "Exa araç kullanımını desteklemiyor"
+
+msgid "Desktop Automation:"
+msgstr "Masaüstü Otomasyonu:"
+
+msgid "Allows the LLM to request a session to see and drive your desktop."
+msgstr ""
+"LLM'nin masaüstünüzü görmek ve yönetmek için bir oturum talep etmesine izin "
+"verir."
+
+msgid "Enable Desktop Automation"
+msgstr "Masaüstü Otomasyonunu Etkinleştir"
+
+msgid ""
+"Enable Desktop Automation (requires <a href=\"https://github.com/"
+"joshuaeroman/plasmallm-desktop-driver\">driver</a>)"
+msgstr ""
+"Masaüstü Otomasyonunu Etkinleştir (<a href=\"https://github.com/joshuaeroman/"
+"plasmallm-desktop-driver\">sürücü</a> gerekir)"
+
+msgid "Path whitelist:"
+msgstr "Yol beyaz listesi:"
+
+msgid "Add path, e.g. $HOME/projects, /tmp"
+msgstr "Yol ekle, örn. $HOME/projects, /tmp"
+
+msgid ""
+"Whitelist applies to file-system tools (read, write, list, search). Note: "
+"'plm_run_command' is not restricted by this list."
+msgstr ""
+"Beyaz liste dosya sistemi araçlarına uygulanır (okuma, yazma, listeleme, "
+"arama). Not: 'plm_run_command' bu listeyle kısıtlanmamıştır."
+
+msgid "Max read size:"
+msgstr "Maksimum okuma boyutu:"
+
+msgid "Max write size:"
+msgstr "Maksimum yazma boyutu:"
+
+msgid "Max HTTP response:"
+msgstr "Maksimum HTTP yanıtı:"
+
+msgid "Max tool loop depth:"
+msgstr "Maksimum araç döngü derinliği:"
+
+msgid "steps"
+msgstr "adım"
+
+msgid "Note: This limit does not apply to desktop automation sessions."
+msgstr "Not: Bu sınır masaüstü otomasyonu oturumları için geçerli değildir."
+
+msgid "Native Adapter Features"
+msgstr "Yerel Adaptör Özellikleri"
+
+msgid "Google Search:"
+msgstr "Google Arama:"
+
+msgid "Enable Native Google Search Grounding"
+msgstr "Yerel Google Arama Temellemesini Etkinleştir"
+
+msgid ""
+"Use Gemini's built-in Google Search for grounding. This overrides the "
+"standard web search tool."
+msgstr ""
+"Temellemek için Gemini'nin yerleşik Google Aramasını kullanın. Bu, standart "
+"web arama aracını geçersiz kılar."
+
+msgid "Code Execution:"
+msgstr "Kod Yürütme:"
+
+msgid "Enable Native Python Code Execution"
+msgstr "Yerel Python Kodu Yürütmesini Etkinleştir"
+
+msgid ""
+"Allow Gemini to write and execute Python code in a secure server-side "
+"sandbox."
+msgstr ""
+"Gemini'nin güvenli bir sunucu taraflı sanal alanda Python kodu yazmasına ve "
+"yürütmesine izin verin."
+
+msgid ""
+"Combining Native tools with commands requires a newer model. Your currently "
+"selected model (%1) may encounter errors."
+msgstr ""
+"Yerel araçları komutlarla birleştirmek daha yeni bir model gerektirir. Şu "
+"anda seçili model (%1) hatalarla karşılaşabilir."
+
+msgid "Individual Tools"
+msgstr "Bireysel Araçlar"
+
+msgid "Prompt Instructions:"
+msgstr "İstem Yönergeleri:"
+
+msgid "Reset"
+msgstr "Sıfırla"
 
 msgid "Approve the pending tool request"
 msgstr "Bekleyen araç isteğini onayla"
@@ -2103,6 +1837,9 @@ msgstr "Keşfedilen becerileri ve durumlarını listele"
 
 msgid "Run a saved task (/task <name>)"
 msgstr "Kaydedilmiş bir görevi çalıştır (/task <ad>)"
+
+msgid "Show or set thinking effort (/thinking <level>)"
+msgstr "Düşünme düzeyini göster veya ayarla (/thinking <düzey>)"
 
 msgid "Toggle Drive Desktop mode (starts handshake and auto mode)"
 msgstr "Drive Desktop modunu değiştir (el sıkışmayı ve otomatik modu başlatır)"
@@ -2256,6 +1993,9 @@ msgstr "Bir mesaj yazın…"
 msgid "Initializing…"
 msgstr "Başlatılıyor…"
 
+msgid "Thinking: %1"
+msgstr "Düşünme: %1"
+
 msgid "Attach file or image"
 msgstr "Dosya veya görsel ekle"
 
@@ -2294,6 +2034,285 @@ msgstr "Sesli okumayı durdur"
 
 msgid "Drop files here to attach"
 msgstr "Eklemek için dosyaları buraya bırakın"
+
+msgid "Failed to fetch gcloud token (exit %1): %2"
+msgstr "gcloud token alınamadı (çıkış %1): %2"
+
+msgid "New Profile"
+msgstr "Yeni Profil"
+
+msgid "%1 (Copy)"
+msgstr "%1 (Kopya)"
+
+msgid "Profile:"
+msgstr "Profil:"
+
+msgid "Rename Profile"
+msgstr "Profili yeniden adlandır"
+
+msgid "Duplicate Profile"
+msgstr "Profili çoğalt"
+
+msgid "Delete Profile"
+msgstr "Profili sil"
+
+msgid "Profile Name"
+msgstr "Profil Adı"
+
+msgid "Rename"
+msgstr "Yeniden adlandır"
+
+msgid "Adapter:"
+msgstr "Adaptör:"
+
+msgid ""
+"Decisions profiles evaluate each message once and reply with a verdict and "
+"confidence. They have no conversation memory, system prompt, or tools. They "
+"can also be selected as the Command Validator in Tools settings."
+msgstr ""
+"Decisions profilleri her mesajı bir kez değerlendirir ve bir karar ile güven "
+"değeriyle yanıtlar. Konuşma belleği, sistem istemi veya araçları yoktur. "
+"Araçlar ayarlarında Komut Doğrulayıcı olarak da seçilebilirler."
+
+msgid "Platform:"
+msgstr "Platform:"
+
+msgid "Google AI Studio"
+msgstr "Google AI Studio"
+
+msgid "Google Cloud Agent Platform (Vertex AI)"
+msgstr "Google Cloud Agent Platform (Vertex AI)"
+
+msgid "Authentication:"
+msgstr "Kimlik Doğrulama:"
+
+msgid "API Key (Express Mode)"
+msgstr "API Anahtarı (Ekspres Mod)"
+
+msgid "Google Cloud CLI (gcloud)"
+msgstr "Google Cloud CLI (gcloud)"
+
+msgid ""
+"gcloud CLI not found. Please install it to use this authentication method."
+msgstr ""
+"gcloud CLI bulunamadı. Bu kimlik doğrulama yöntemini kullanmak için lütfen "
+"yükleyin."
+
+msgid "API Variant:"
+msgstr "API Varyantı:"
+
+msgid "Legacy (generateContent)"
+msgstr "Eski (generateContent)"
+
+msgid "Interactions API (Stateful)"
+msgstr "Interactions API (Durumlu)"
+
+msgid "Project ID:"
+msgstr "Proje Kimliği:"
+
+msgid "Location:"
+msgstr "Konum:"
+
+msgid "API Key:"
+msgstr "API Anahtarı:"
+
+msgid "Paste short-lived access token"
+msgstr "Kısa ömürlü erişim belirtecini yapıştır"
+
+msgid "Paste OpenCode API key"
+msgstr "OpenCode API anahtarını yapıştır"
+
+msgid "Optional - for OpenAI, etc."
+msgstr "İsteğe bağlı - OpenAI vb. için."
+
+msgid "Stored in KDE Wallet"
+msgstr "KDE Cüzdanında Saklandı"
+
+msgid "KDE Wallet unavailable — key stored in config file"
+msgstr "KDE Cüzdanı kullanılamıyor — anahtar yapılandırma dosyasında saklandı"
+
+msgid "Thinking:"
+msgstr "Düşünme:"
+
+msgid "Send reasoning via model_options"
+msgstr "Akıl yürütmeyi model_options üzerinden gönder"
+
+msgid ""
+"Send reasoning_effort inside model_options instead of at the top level. Only "
+"enable for gateways that require it."
+msgstr ""
+"reasoning_effort değerini üst düzey yerine model_options içinde gönder. "
+"Yalnızca bunu gerektiren ağ geçitleri için etkinleştirin."
+
+msgid "Thinking budget:"
+msgstr "Düşünme bütçesi:"
+
+msgid "Show thoughts in chat (collapsible)"
+msgstr "Düşünceleri sohbette göster (daraltılabilir)"
+
+msgid ""
+"When enabled, the model's reasoning is shown above each reply with a "
+"collapsible header. Round-trip of signed thoughts to the API still happens "
+"regardless of this setting."
+msgstr ""
+"Etkinleştirildiğinde, modelin akıl yürütmesi her yanıtın üzerinde "
+"daraltılabilir bir başlıkla gösterilir. İmzalı düşüncelerin API'ye gidiş-"
+"dönüşü bu ayardan bağımsız olarak gerçekleşir."
+
+msgid "Attribute requests to PlasmaLLM"
+msgstr "İstekleri PlasmaLLM'ye atfet"
+
+msgid ""
+"Sends only the PlasmaLLM app name and URL to supported providers. No "
+"conversation data is shared."
+msgstr ""
+"Desteklenen sağlayıcılara yalnızca PlasmaLLM uygulama adını ve URL'sini "
+"gönderir. Hiçbir konuşma verisi paylaşılmaz."
+
+msgid ""
+"Sends only the app name and URL to supported providers. Nothing about your "
+"conversations is shared."
+msgstr ""
+"Desteklenen sağlayıcılara yalnızca uygulama adını ve URL'sini gönderir. "
+"Konuşmalarınızla ilgili hiçbir şey paylaşılmaz."
+
+msgid "Advanced"
+msgstr "Gelişmiş"
+
+#, javascript-format
+msgid "Temperature: %1%"
+msgstr "Sıcaklık: %1%"
+
+msgid "Temperature:"
+msgstr "Sıcaklık:"
+
+msgid "Override temperature"
+msgstr "Sıcaklığı geçersiz kıl"
+
+msgid ""
+"When unchecked, temperature is omitted so the provider uses its model "
+"default. Many modern reasoning models reject explicit temperature values."
+msgstr "İşaretli değilken sıcaklık gönderilmez ve sağlayıcı modelin varsayılan değerini kullanır. Birçok modern akıl yürütme modeli açık sıcaklık değerlerini reddeder."
+
+msgid "Precise"
+msgstr "Kesin"
+
+msgid "Creative"
+msgstr "Yaratıcı"
+
+msgid "Max Tokens:"
+msgstr "Maks. Token:"
+
+msgid "Use Responses API"
+msgstr "Responses API kullan"
+
+msgid ""
+"Use /v1/responses instead of /v1/chat/completions. Auto-set for presets that "
+"use it."
+msgstr ""
+"/v1/chat/completions yerine /v1/responses kullan. Bunu kullanan ön ayarlar "
+"için otomatik olarak ayarlanır."
+
+msgid "Attachments:"
+msgstr "Ekler:"
+
+msgid "Resize image attachments"
+msgstr "Görsel eklerini yeniden boyutlandır"
+
+msgid ""
+"Resizes large image attachments to fit within 800x600 before sending, "
+"reducing upload size and context tokens."
+msgstr ""
+"Büyük görsel eklerini göndermeden önce 800x600 boyutuna sığacak şekilde "
+"yeniden boyutlandırarak yükleme boyutunu ve bağlam belirteçlerini (token) "
+"azaltır."
+
+msgid "Chat History:"
+msgstr "Sohbet Geçmişi:"
+
+msgid "Auto-save chat history"
+msgstr "Sohbet geçmişini otomatik kaydet"
+
+msgid "Saves to ~/.local/share/plasmallm/chats/"
+msgstr "~/.local/share/plasmallm/chats/ konumuna kaydeder"
+
+msgid "Notifications:"
+msgstr "Bildirimler:"
+
+msgid "Show notifications when minimized"
+msgstr "Küçültüldüğünde bildirimleri göster"
+
+msgid ""
+"Show system notifications for incoming messages and tool calls when the chat "
+"window is minimized or closed."
+msgstr ""
+"Sohbet penceresi küçültüldüğünde veya kapatıldığında gelen mesajlar ve araç "
+"çağrıları için sistem bildirimleri göster."
+
+msgid "Save format:"
+msgstr "Kaydetme biçimi:"
+
+msgid "Plain text (.txt)"
+msgstr "Düz metin (.txt)"
+
+msgid "Structured (.jsonl)"
+msgstr "Yapılandırılmış (.jsonl)"
+
+msgid "Open the folder where chat histories are saved"
+msgstr "Sohbet geçmişlerinin kaydedildiği klasörü aç"
+
+msgid "Summarize chats:"
+msgstr "Sohbetleri özetle:"
+
+msgid "Off"
+msgstr "Kapalı"
+
+msgid "First message only"
+msgstr "Yalnızca ilk mesaj"
+
+msgid "Re-summarize as the chat grows"
+msgstr "Sohbet büyüdükçe yeniden özetle"
+
+msgid "Re-summarize every:"
+msgstr "Yeniden özetleme aralığı:"
+
+msgid "user message (every message)"
+msgstr "kullanıcı mesajı (her mesajda)"
+
+msgid "user messages"
+msgstr "kullanıcı mesajı"
+
+msgid "Summary profile:"
+msgstr "Özet profili:"
+
+msgid ""
+"Sends the first message and the start of recent ones to the chosen profile "
+"to title chats in history."
+msgstr ""
+"Geçmişteki sohbetlere başlık vermek için ilk mesajı ve son mesajların "
+"başlangıcını seçilen profile gönderir."
+
+msgid "Needs auto-saved history in the Structured (.jsonl) format."
+msgstr ""
+"Yapılandırılmış biçimde (.jsonl) otomatik kaydedilen geçmiş gerektirir."
+
+msgid "Auto-clear:"
+msgstr "Otomatik temizle:"
+
+msgid "Disabled"
+msgstr "Devre dışı"
+
+msgid "Instant (always clear when panel opens)"
+msgstr "Anında (panel açıldığında her zaman temizle)"
+
+msgid "After"
+msgstr "Sonra"
+
+msgid "seconds"
+msgstr "saniye"
+
+msgid "minutes"
+msgstr "dakika"
 
 msgid ""
 "Internal scheme for API keys has been migrated. If your key is now missing "
@@ -2455,6 +2474,28 @@ msgstr ""
 msgid "Switched to model: **%1**"
 msgstr "Modele geçildi: **%1**"
 
+msgid "Thinking effort is not supported for the current model."
+msgstr "Düşünme düzeyi mevcut model tarafından desteklenmiyor."
+
+msgid ""
+"Current thinking effort: **%1**\n"
+"\n"
+"Available levels: %2\n"
+"\n"
+"Type `/thinking <level>` to change."
+msgstr ""
+"Mevcut düşünme düzeyi: **%1**\n"
+"\n"
+"Kullanılabilir düzeyler: %2\n"
+"\n"
+"Değiştirmek için `/thinking <level>` yazın."
+
+msgid "Unsupported thinking level `%1`. Available: %2"
+msgstr "Desteklenmeyen düşünme düzeyi `%1`. Kullanılabilir: %2"
+
+msgid "Thinking effort set to: **%1**"
+msgstr "Düşünme düzeyi ayarlandı: **%1**"
+
 msgid "No tasks configured. Add tasks in Settings."
 msgstr "Görev yapılandırılmadı. Ayarlar'da görev ekleyin."
 
@@ -2557,6 +2598,15 @@ msgstr "Araçlar"
 
 msgid "Custom Tools"
 msgstr "Özel Araçlar"
+
+#~ msgid "Low"
+#~ msgstr "Düşük"
+
+#~ msgid "Medium"
+#~ msgstr "Orta"
+
+#~ msgid "High"
+#~ msgstr "Yüksek"
 
 #~ msgid ""
 #~ "Some gateways (for example Hermes Agent) read reasoning from "

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PlasmaLLM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:41-0500\n"
+"POT-Creation-Date: 2026-12-29 19:14-0500\n"
 "PO-Revision-Date: 2026-04-28 12:00-0400\n"
 "Last-Translator: Claude (machine translation)\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -15,14 +15,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid "Color button"
-msgstr "颜色按钮"
-
-msgid "Current color is %1. This button will open a color chooser dialog."
-msgstr "当前颜色为 %1。点击此按钮将打开颜色选择器。"
-
-msgid "Current color is %1."
-msgstr "当前颜色为 %1。"
+msgid ""
+"Decisions models cannot generate chat text. Use it as your active profile "
+"for single-shot evaluations, or select it as the Command Validator profile "
+"in Tools settings."
+msgstr ""
+"Decisions 模型无法生成聊天文本。您可以将其用作活动配置文件进行单次评估，或在"
+"“工具”设置中将其选为命令验证器配置文件。"
 
 msgid "Request timed out after 30 seconds"
 msgstr "请求在 30 秒后超时"
@@ -30,17 +29,8 @@ msgstr "请求在 30 秒后超时"
 msgid "Failed to parse models: %1"
 msgstr "解析模型失败: %1"
 
-msgid "Failed to fetch models"
-msgstr "获取模型失败..."
-
-msgid "Authentication failed — check your API key (HTTP 400): %1"
-msgstr "身份验证失败 — 请检查您的 API 密钥 (HTTP 400): %1"
-
-msgid "Authentication failed (HTTP %1) — check your API key: %2"
-msgstr "身份验证失败 (HTTP %1) — 请检查您的 API 密钥: %2"
-
-msgid "no response — check your endpoint URL"
-msgstr "无响应 — 请检查您的端点 URL..."
+msgid "Failed to fetch models: HTTP %1"
+msgstr "获取模型失败: HTTP %1"
 
 msgid "Invalid response format"
 msgstr "无效的响应格式"
@@ -50,20 +40,6 @@ msgstr "解析响应失败: %1"
 
 msgid "Request timed out"
 msgstr "请求超时"
-
-msgid "Request failed"
-msgstr "请求失败..."
-
-msgid ""
-"This model version does not support combining Native tools (Search/Code) "
-"with custom commands. Please select a newer model (e.g., Gemini 3+) or "
-"disable Native features in Settings."
-msgstr ""
-"此模型版本不支持将原生工具（搜索/代码）与自定义命令结合使用。请选择更新的模型"
-"（例如 Gemini 3+）或在设置中禁用原生功能。"
-
-msgid "Failed to fetch models: HTTP %1"
-msgstr "获取模型失败: HTTP %1"
 
 msgid "Authentication failed (HTTP %1) — check your API key"
 msgstr "身份验证失败 (HTTP %1) — 请检查您的 API 密钥"
@@ -80,13 +56,28 @@ msgstr "API 错误 %1"
 msgid "Request failed (no response) — check your endpoint URL"
 msgstr "请求失败（无响应） — 请检查您的端点 URL..."
 
+msgid "Failed to fetch models"
+msgstr "获取模型失败..."
+
+msgid "Authentication failed — check your API key (HTTP 400): %1"
+msgstr "身份验证失败 — 请检查您的 API 密钥 (HTTP 400): %1"
+
+msgid "Authentication failed (HTTP %1) — check your API key: %2"
+msgstr "身份验证失败 (HTTP %1) — 请检查您的 API 密钥: %2"
+
+msgid "no response — check your endpoint URL"
+msgstr "无响应 — 请检查您的端点 URL..."
+
+msgid "Request failed"
+msgstr "请求失败..."
+
 msgid ""
-"Decisions models cannot generate chat text. Use it as your active profile "
-"for single-shot evaluations, or select it as the Command Validator profile "
-"in Tools settings."
+"This model version does not support combining Native tools (Search/Code) "
+"with custom commands. Please select a newer model (e.g., Gemini 3+) or "
+"disable Native features in Settings."
 msgstr ""
-"Decisions 模型无法生成聊天文本。您可以将其用作活动配置文件进行单次评估，或在"
-"“工具”设置中将其选为命令验证器配置文件。"
+"此模型版本不支持将原生工具（搜索/代码）与自定义命令结合使用。请选择更新的模型"
+"（例如 Gemini 3+）或在设置中禁用原生功能。"
 
 msgid "Ask before running"
 msgstr "运行前询问"
@@ -98,6 +89,9 @@ msgid ""
 msgstr ""
 "此工具允许主助手从引用的消息范围中检索原始记录。当上下文压缩处于活动状态时，"
 "它会自动运行而无需请求权限。"
+
+msgid "Manage and discover skills in the Skills settings page."
+msgstr "在“技能”设置页面中管理和发现技能。"
 
 msgid "Ollama API"
 msgstr "Ollama API"
@@ -167,9 +161,6 @@ msgstr "通过 Exa API 启用 LLM 触发的神经网络搜索。"
 
 msgid "Enables LLM-triggered web searches via Ollama's search API"
 msgstr "通过Ollama的搜索API启用LLM触发的网络搜索"
-
-msgid "Manage and discover skills in the Skills settings page."
-msgstr "在“技能”设置页面中管理和发现技能。"
 
 msgid ""
 "Runs a .sh file inside a skill folder. Per-run approval is skipped only when "
@@ -358,45 +349,6 @@ msgstr "不支持的搜索提供商 %1"
 msgid "Searching the web for: %1…"
 msgstr "正在网络搜索：%1…"
 
-msgid "Microphone recording failed"
-msgstr "麦克风录音失败"
-
-msgid "No microphone found"
-msgstr "未找到麦克风"
-
-msgid "No microphone available"
-msgstr "无可用麦克风"
-
-msgid "Recording…"
-msgstr "正在录音…"
-
-msgid "Could not start recording: %1"
-msgstr "无法开始录音：%1"
-
-msgid "Could not start shell audio recorder (install pw-record or ffmpeg)"
-msgstr "无法启动 Shell 录音器（请安装 pw-record 或 ffmpeg）"
-
-msgid "Processing…"
-msgstr "正在处理…"
-
-msgid "Failed to stop recording"
-msgstr "停止录音失败"
-
-msgid "Shell recorder stop is not configured"
-msgstr "未配置 Shell 录音停止操作"
-
-msgid "Shell recording failed"
-msgstr "Shell 录音失败"
-
-msgid "Recording stopped unexpectedly"
-msgstr "录音意外停止"
-
-msgid "Recording produced no file"
-msgstr "录音未生成文件"
-
-msgid "Recording failed"
-msgstr "录音失败"
-
 msgid "No audio file to transcribe"
 msgstr "没有要转录的音频文件"
 
@@ -448,6 +400,95 @@ msgstr "STT 失败 (HTTP %1)"
 msgid "STT request failed: %1"
 msgstr "STT 请求失败：%1"
 
+msgid "No tasks configured. Add a task to create reusable prompt shortcuts."
+msgstr "未配置任务。添加任务以创建可重用的提示快捷方式。"
+
+msgid "AUTO"
+msgstr "自动"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Add Task"
+msgstr "添加任务"
+
+msgid "Task name"
+msgstr "任务名称"
+
+msgid "Prompt to send"
+msgstr "要发送的提示"
+
+msgid "Skip approvals"
+msgstr "跳过审批"
+
+msgid "Auto-submit task prompt to chat"
+msgstr "自动将任务提示发送到聊天"
+
+msgid "Update Task"
+msgstr "更新任务"
+
+msgid "Save Task"
+msgstr "保存任务"
+
+msgid "A task named \"%1\" already exists."
+msgstr "名为\"%1\"的任务已存在。"
+
+msgid ""
+"Tasks are reusable prompt shortcuts. Use /task <name> in chat or the toolbar "
+"button to run them. Tasks with skip approvals enabled will run tools "
+"automatically."
+msgstr ""
+"任务是可重用的提示快捷方式。在聊天中使用 /task <名称> 或工具栏按钮来运行它"
+"们。启用了跳过审批的任务将自动运行工具。"
+
+msgid "Color button"
+msgstr "颜色按钮"
+
+msgid "Current color is %1. This button will open a color chooser dialog."
+msgstr "当前颜色为 %1。点击此按钮将打开颜色选择器。"
+
+msgid "Current color is %1."
+msgstr "当前颜色为 %1。"
+
+msgid "Microphone recording failed"
+msgstr "麦克风录音失败"
+
+msgid "No microphone found"
+msgstr "未找到麦克风"
+
+msgid "No microphone available"
+msgstr "无可用麦克风"
+
+msgid "Recording…"
+msgstr "正在录音…"
+
+msgid "Could not start recording: %1"
+msgstr "无法开始录音：%1"
+
+msgid "Could not start shell audio recorder (install pw-record or ffmpeg)"
+msgstr "无法启动 Shell 录音器（请安装 pw-record 或 ffmpeg）"
+
+msgid "Processing…"
+msgstr "正在处理…"
+
+msgid "Failed to stop recording"
+msgstr "停止录音失败"
+
+msgid "Shell recorder stop is not configured"
+msgstr "未配置 Shell 录音停止操作"
+
+msgid "Shell recording failed"
+msgstr "Shell 录音失败"
+
+msgid "Recording stopped unexpectedly"
+msgstr "录音意外停止"
+
+msgid "Recording produced no file"
+msgstr "录音未生成文件"
+
+msgid "Recording failed"
+msgstr "录音失败"
+
 msgid "Refresh model list"
 msgstr "刷新模型列表"
 
@@ -466,298 +507,10 @@ msgstr "使用 \"%1\""
 msgid "Fetching…"
 msgstr "正在获取…"
 
-msgid "Speech-to-text is not configured"
-msgstr "未配置语音转文字"
-
-msgid "Unknown STT backend: %1"
-msgstr "未知的 STT 后端：%1"
-
-msgid "Whisper CLI runner is not available"
-msgstr "Whisper CLI 运行器不可用"
-
-msgid "Could not build Whisper command"
-msgstr "无法构建 Whisper 命令"
-
-msgid "STT backend does not support model listing"
-msgstr "STT 后端不支持列出模型"
-
-msgid "New chat"
-msgstr "新建聊天"
-
-msgid "Today"
-msgstr "今天"
-
-msgid "Yesterday"
-msgstr "昨天"
-
-msgid "Previous 7 days"
-msgstr "过去 7 天"
-
-msgid "Older"
-msgstr "更早"
-
-msgid "No recent chats"
-msgstr "最近没有聊天"
-
-msgid "Open history folder..."
-msgstr "打开历史记录文件夹..."
-
-msgid "Clear all history..."
-msgstr "清除所有历史记录..."
-
-msgid "Tool Request: %1"
-msgstr "工具请求：%1"
-
-msgid "Validating command against its justification…"
-msgstr "正在根据理由验证命令…"
-
-msgid " (by %1)"
-msgstr "（由 %1）"
-
-msgid " confidence %1"
-msgstr " 置信度 %1"
-
-#, javascript-format
-msgid "Validated: matches justification%1%2"
-msgstr "已验证：与理由匹配%1%2"
-
-msgid "Command does not match its justification."
-msgstr "命令与其理由不匹配。"
-
-msgid "Justification: %1"
-msgstr "理由：%1"
-
-msgid "Deny"
-msgstr "拒绝"
-
-msgid "Approve"
-msgstr "批准"
-
-msgid ""
-"Execute a shell command on the user's system and return its output. "
-"Guidelines:\n"
-"- Use `pkexec` instead of `sudo` for any command requiring superuser "
-"privileges.\n"
-"- Chain steps with `&&`.\n"
-"- Commands run non-interactively. Never use commands that wait for user "
-"input (like `read`).\n"
-"- Use `kdialog` if you need to prompt the user for input or show a message "
-"box (e.g., `kdialog --inputbox \"Prompt\"`).\n"
-"- NEVER install packages, modify system configuration, reboot, or take any "
-"action that alters the system or disrupts the user without explicit "
-"permission.\n"
-"- When permission is needed, ask the user in plain text first.\n"
-"- For auto-run tools: Be conservative and prefer read-only commands. If an "
-"action is potentially disruptive, describe it in plain text and wait for "
-"explicit user approval before calling the tool.\n"
-"- You MUST prefer other, more specific tools (like plm_read_file, "
-"plm_write_file, plm_search_files, etc.) if they can accomplish the task. "
-"Only use this tool if no other tool is suitable."
-msgstr ""
-"在用户的系统上执行 Shell 命令并返回其输出。准则：\n"
-"- 对于需要超级用户权限的任何命令，使用 `pkexec` 代替 `sudo`。\n"
-"- 使用 `&&` 链接步骤。\n"
-"- 命令以非交互方式运行。切勿使用等待用户输入的命令（如 `read`）。\n"
-"- 如果需要提示用户输入或显示消息框，使用 `kdialog`（例如 `kdialog --inputbox "
-"\"提示\"`）。\n"
-"- 未经明确许可，切勿安装软件包、修改系统配置、重启或采取任何更改系统或干扰用"
-"户的操作。\n"
-"- 需要许可时，先用纯文本询问用户。\n"
-"- 对于自动运行的工具：保持谨慎并优先使用只读命令。如果某项操作具有潜在破坏"
-"性，请以纯文本形式进行描述，并在调用该工具之前等待用户的明确批准。\n"
-"- 如果其他更具体的工具（如 plm_read_file、plm_write_file、plm_search_files "
-"等）可以完成任务，则必须首选这些工具。仅在没有其他合适工具时才使用此工具。"
-
-msgid ""
-"Read the contents of a file at the specified path. Access is restricted to "
-"allowed directories."
-msgstr "读取指定路径的文件内容。访问受限于允许的目录。"
-
-msgid ""
-"Write content to a file at the specified path. Access is restricted to "
-"allowed directories."
-msgstr "将内容写入指定路径的文件。访问受限于允许的目录。"
-
-msgid ""
-"List the contents of a directory. Access is restricted to allowed "
-"directories."
-msgstr "列出目录的内容。访问受限于允许的目录。"
-
-msgid "Search for a pattern within files in a directory (recursive)."
-msgstr "在目录中的文件内搜索模式（递归）。"
-
-msgid "Perform an HTTP GET request to a URL and return the response content."
-msgstr "向 URL 执行 HTTP GET 请求并返回响应内容。"
-
-msgid "Perform an HTTP request (POST, PUT, etc.) to a URL."
-msgstr "向 URL 执行 HTTP 请求（POST、PUT 等）。"
-
-msgid "Get the current content of the system clipboard."
-msgstr "获取系统剪贴板的当前内容。"
-
-msgid "Set the content of the system clipboard."
-msgstr "设置系统剪贴板的内容。"
-
-msgid "Show a system notification."
-msgstr "显示系统通知。"
-
-msgid "Open a URL in the default application (e.g., web browser)."
-msgstr "在默认应用程序（例如 Web 浏览器）中打开 URL。"
-
-msgid ""
-"Perform a web search to find current information, news, or specific facts."
-msgstr "执行网络搜索以查找最新信息、新闻或具体事实。"
-
-msgid ""
-"Restore the full verbatim text and tool outputs of previously compacted "
-"messages by specifying the start and end message IDs from a cited message "
-"range."
-msgstr ""
-"通过指定引用消息范围中的起始和结束消息 ID，恢复先前压缩消息的完整逐字文本和工"
-"具输出。"
-
-msgid ""
-"Your justification is verified against the command before it runs, and the "
-"command is checked for shell syntax errors; commands that fail either check "
-"are rejected."
-msgstr ""
-"您的理由会在命令运行前与命令进行核对，并且会检查命令的 shell 语法错误；未通过"
-"任一检查的命令将被拒绝。"
-
-msgid "Profile Header:"
-msgstr "配置文件标头："
-
-msgid "Show provider and model in profile header"
-msgstr "在配置文件标头中显示提供商和模型"
-
-msgid "Chat Spacing: %1px"
-msgstr "聊天间距：%1px"
-
-msgid "Compact"
-msgstr "紧凑"
-
-msgid "Spacious"
-msgstr "宽敞"
-
-msgid "Chat Labels:"
-msgstr "聊天标签："
-
-msgid "User label:"
-msgstr "用户标签："
-
-msgid "You"
-msgstr "你"
-
-msgid "Assistant label:"
-msgstr "助手标签："
-
-msgid "Assistant"
-msgstr "助手"
-
-msgid "Use model name as assistant label"
-msgstr "使用模型名称作为助手标签"
-
-msgid "Chat Colors:"
-msgstr "聊天颜色："
-
-msgid "Use custom user color"
-msgstr "使用自定义用户颜色"
-
-msgid "Use custom assistant color"
-msgstr "使用自定义助手颜色"
-
-msgid "UI Font:"
-msgstr "界面字体："
-
-msgid "Use custom UI font"
-msgstr "使用自定义界面字体"
-
-msgid "Code Font:"
-msgstr "代码字体："
-
-msgid "Use custom code font"
-msgstr "使用自定义代码字体"
-
-msgid "Thoughts Font:"
-msgstr "思维字体："
-
-msgid "Use custom thoughts font"
-msgstr "使用自定义思维字体"
-
-msgid "LaTeX Rendering:"
-msgstr "LaTeX 渲染："
-
-msgid "Leave as TeX"
-msgstr "保留为 TeX"
-
-msgid "Replace with Unicode (Default)"
-msgstr "替换为 Unicode（默认）"
-
-msgid "Mathtext"
-msgstr "Mathtext"
-
-msgid "Mathtext (python3-matplotlib missing)"
-msgstr "Mathtext（缺少 python3-matplotlib）"
-
-msgid "Header Icons:"
-msgstr "标头图标："
-
-msgid "Profile Header"
-msgstr "配置文件标头"
-
-msgid "Always show Tasks"
-msgstr "始终显示任务"
-
-msgid "Always show Auto Toggle"
-msgstr "始终显示自动切换"
-
-msgid "Show History"
-msgstr "显示历史记录"
-
-msgid "History placement:"
-msgstr "历史记录位置："
-
-msgid "Auto"
-msgstr "自动"
-
-msgid "Header button"
-msgstr "标题栏按钮"
-
-msgid "Sidebar"
-msgstr "侧边栏"
-
-msgid ""
-"Auto shows the sidebar when it fits beside the chat. Sidebar always shows it "
-"and widens the minimum size to fit both."
-msgstr ""
-"自动：侧边栏能放在聊天旁边时显示。侧边栏：始终显示，并增大最小尺寸以容纳两"
-"者。"
-
-msgid "Show Copy conversation"
-msgstr "显示复制对话"
-
-msgid "Show Context compaction summary"
-msgstr "显示上下文压缩摘要"
-
-msgid "Show New chat"
-msgstr "显示新建聊天"
-
-msgid "Show Settings"
-msgstr "显示设置"
-
-msgid "Show Pin"
-msgstr "显示固定"
-
 msgid ""
 "No custom tools configured. Add a custom tool to expose your own commands to "
 "the LLM."
 msgstr "未配置自定义工具。添加自定义工具以将您自己的命令公开给 LLM。"
-
-msgid "AUTO"
-msgstr "自动"
-
-msgid "Cancel"
-msgstr "取消"
 
 msgid "Add Custom Tool"
 msgstr "添加自定义工具"
@@ -984,40 +737,287 @@ msgstr "重置为默认模板"
 msgid "Preview:"
 msgstr "预览："
 
-msgid "No tasks configured. Add a task to create reusable prompt shortcuts."
-msgstr "未配置任务。添加任务以创建可重用的提示快捷方式。"
+msgid "Speech-to-text is not configured"
+msgstr "未配置语音转文字"
 
-msgid "Add Task"
-msgstr "添加任务"
+msgid "Unknown STT backend: %1"
+msgstr "未知的 STT 后端：%1"
 
-msgid "Task name"
-msgstr "任务名称"
+msgid "Whisper CLI runner is not available"
+msgstr "Whisper CLI 运行器不可用"
 
-msgid "Prompt to send"
-msgstr "要发送的提示"
+msgid "Could not build Whisper command"
+msgstr "无法构建 Whisper 命令"
 
-msgid "Skip approvals"
-msgstr "跳过审批"
+msgid "STT backend does not support model listing"
+msgstr "STT 后端不支持列出模型"
 
-msgid "Auto-submit task prompt to chat"
-msgstr "自动将任务提示发送到聊天"
+msgid "Profile Header:"
+msgstr "配置文件标头："
 
-msgid "Update Task"
-msgstr "更新任务"
+msgid "Show provider and model in profile header"
+msgstr "在配置文件标头中显示提供商和模型"
 
-msgid "Save Task"
-msgstr "保存任务"
+msgid "Chat Spacing: %1px"
+msgstr "聊天间距：%1px"
 
-msgid "A task named \"%1\" already exists."
-msgstr "名为\"%1\"的任务已存在。"
+msgid "Compact"
+msgstr "紧凑"
+
+msgid "Spacious"
+msgstr "宽敞"
+
+msgid "Chat Labels:"
+msgstr "聊天标签："
+
+msgid "User label:"
+msgstr "用户标签："
+
+msgid "You"
+msgstr "你"
+
+msgid "Assistant label:"
+msgstr "助手标签："
+
+msgid "Assistant"
+msgstr "助手"
+
+msgid "Use model name as assistant label"
+msgstr "使用模型名称作为助手标签"
+
+msgid "Chat Colors:"
+msgstr "聊天颜色："
+
+msgid "Use custom user color"
+msgstr "使用自定义用户颜色"
+
+msgid "Use custom assistant color"
+msgstr "使用自定义助手颜色"
+
+msgid "UI Font:"
+msgstr "界面字体："
+
+msgid "Use custom UI font"
+msgstr "使用自定义界面字体"
+
+msgid "Code Font:"
+msgstr "代码字体："
+
+msgid "Use custom code font"
+msgstr "使用自定义代码字体"
+
+msgid "Thoughts Font:"
+msgstr "思维字体："
+
+msgid "Use custom thoughts font"
+msgstr "使用自定义思维字体"
+
+msgid "LaTeX Rendering:"
+msgstr "LaTeX 渲染："
+
+msgid "Leave as TeX"
+msgstr "保留为 TeX"
+
+msgid "Replace with Unicode (Default)"
+msgstr "替换为 Unicode（默认）"
+
+msgid "Mathtext"
+msgstr "Mathtext"
+
+msgid "Mathtext (python3-matplotlib missing)"
+msgstr "Mathtext（缺少 python3-matplotlib）"
+
+msgid "Header Icons:"
+msgstr "标头图标："
+
+msgid "Profile Header"
+msgstr "配置文件标头"
+
+msgid "Always show Tasks"
+msgstr "始终显示任务"
+
+msgid "Always show Auto Toggle"
+msgstr "始终显示自动切换"
+
+msgid "Show History"
+msgstr "显示历史记录"
+
+msgid "History placement:"
+msgstr "历史记录位置："
+
+msgid "Auto"
+msgstr "自动"
+
+msgid "Header button"
+msgstr "标题栏按钮"
+
+msgid "Sidebar"
+msgstr "侧边栏"
 
 msgid ""
-"Tasks are reusable prompt shortcuts. Use /task <name> in chat or the toolbar "
-"button to run them. Tasks with skip approvals enabled will run tools "
-"automatically."
+"Auto shows the sidebar when it fits beside the chat. Sidebar always shows it "
+"and widens the minimum size to fit both."
 msgstr ""
-"任务是可重用的提示快捷方式。在聊天中使用 /task <名称> 或工具栏按钮来运行它"
-"们。启用了跳过审批的任务将自动运行工具。"
+"自动：侧边栏能放在聊天旁边时显示。侧边栏：始终显示，并增大最小尺寸以容纳两"
+"者。"
+
+msgid "Show Copy conversation"
+msgstr "显示复制对话"
+
+msgid "Show Context compaction summary"
+msgstr "显示上下文压缩摘要"
+
+msgid "Show New chat"
+msgstr "显示新建聊天"
+
+msgid "Show Settings"
+msgstr "显示设置"
+
+msgid "Show Pin"
+msgstr "显示固定"
+
+msgid "New chat"
+msgstr "新建聊天"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Yesterday"
+msgstr "昨天"
+
+msgid "Previous 7 days"
+msgstr "过去 7 天"
+
+msgid "Older"
+msgstr "更早"
+
+msgid "No recent chats"
+msgstr "最近没有聊天"
+
+msgid "Open history folder..."
+msgstr "打开历史记录文件夹..."
+
+msgid "Clear all history..."
+msgstr "清除所有历史记录..."
+
+msgid "Tool Request: %1"
+msgstr "工具请求：%1"
+
+msgid "Validating command against its justification…"
+msgstr "正在根据理由验证命令…"
+
+msgid " (by %1)"
+msgstr "（由 %1）"
+
+msgid " confidence %1"
+msgstr " 置信度 %1"
+
+#, javascript-format
+msgid "Validated: matches justification%1%2"
+msgstr "已验证：与理由匹配%1%2"
+
+msgid "Command does not match its justification."
+msgstr "命令与其理由不匹配。"
+
+msgid "Justification: %1"
+msgstr "理由：%1"
+
+msgid "Deny"
+msgstr "拒绝"
+
+msgid "Approve"
+msgstr "批准"
+
+msgid ""
+"Execute a shell command on the user's system and return its output. "
+"Guidelines:\n"
+"- Use `pkexec` instead of `sudo` for any command requiring superuser "
+"privileges.\n"
+"- Chain steps with `&&`.\n"
+"- Commands run non-interactively. Never use commands that wait for user "
+"input (like `read`).\n"
+"- Use `kdialog` if you need to prompt the user for input or show a message "
+"box (e.g., `kdialog --inputbox \"Prompt\"`).\n"
+"- NEVER install packages, modify system configuration, reboot, or take any "
+"action that alters the system or disrupts the user without explicit "
+"permission.\n"
+"- When permission is needed, ask the user in plain text first.\n"
+"- For auto-run tools: Be conservative and prefer read-only commands. If an "
+"action is potentially disruptive, describe it in plain text and wait for "
+"explicit user approval before calling the tool.\n"
+"- You MUST prefer other, more specific tools (like plm_read_file, "
+"plm_write_file, plm_search_files, etc.) if they can accomplish the task. "
+"Only use this tool if no other tool is suitable."
+msgstr ""
+"在用户的系统上执行 Shell 命令并返回其输出。准则：\n"
+"- 对于需要超级用户权限的任何命令，使用 `pkexec` 代替 `sudo`。\n"
+"- 使用 `&&` 链接步骤。\n"
+"- 命令以非交互方式运行。切勿使用等待用户输入的命令（如 `read`）。\n"
+"- 如果需要提示用户输入或显示消息框，使用 `kdialog`（例如 `kdialog --inputbox "
+"\"提示\"`）。\n"
+"- 未经明确许可，切勿安装软件包、修改系统配置、重启或采取任何更改系统或干扰用"
+"户的操作。\n"
+"- 需要许可时，先用纯文本询问用户。\n"
+"- 对于自动运行的工具：保持谨慎并优先使用只读命令。如果某项操作具有潜在破坏"
+"性，请以纯文本形式进行描述，并在调用该工具之前等待用户的明确批准。\n"
+"- 如果其他更具体的工具（如 plm_read_file、plm_write_file、plm_search_files "
+"等）可以完成任务，则必须首选这些工具。仅在没有其他合适工具时才使用此工具。"
+
+msgid ""
+"Read the contents of a file at the specified path. Access is restricted to "
+"allowed directories."
+msgstr "读取指定路径的文件内容。访问受限于允许的目录。"
+
+msgid ""
+"Write content to a file at the specified path. Access is restricted to "
+"allowed directories."
+msgstr "将内容写入指定路径的文件。访问受限于允许的目录。"
+
+msgid ""
+"List the contents of a directory. Access is restricted to allowed "
+"directories."
+msgstr "列出目录的内容。访问受限于允许的目录。"
+
+msgid "Search for a pattern within files in a directory (recursive)."
+msgstr "在目录中的文件内搜索模式（递归）。"
+
+msgid "Perform an HTTP GET request to a URL and return the response content."
+msgstr "向 URL 执行 HTTP GET 请求并返回响应内容。"
+
+msgid "Perform an HTTP request (POST, PUT, etc.) to a URL."
+msgstr "向 URL 执行 HTTP 请求（POST、PUT 等）。"
+
+msgid "Get the current content of the system clipboard."
+msgstr "获取系统剪贴板的当前内容。"
+
+msgid "Set the content of the system clipboard."
+msgstr "设置系统剪贴板的内容。"
+
+msgid "Show a system notification."
+msgstr "显示系统通知。"
+
+msgid "Open a URL in the default application (e.g., web browser)."
+msgstr "在默认应用程序（例如 Web 浏览器）中打开 URL。"
+
+msgid ""
+"Perform a web search to find current information, news, or specific facts."
+msgstr "执行网络搜索以查找最新信息、新闻或具体事实。"
+
+msgid ""
+"Restore the full verbatim text and tool outputs of previously compacted "
+"messages by specifying the start and end message IDs from a cited message "
+"range."
+msgstr ""
+"通过指定引用消息范围中的起始和结束消息 ID，恢复先前压缩消息的完整逐字文本和工"
+"具输出。"
+
+msgid ""
+"Your justification is verified against the command before it runs, and the "
+"command is checked for shell syntax errors; commands that fail either check "
+"are rejected."
+msgstr ""
+"您的理由会在命令运行前与命令进行核对，并且会检查命令的 shell 语法错误；未通过"
+"任一检查的命令将被拒绝。"
 
 msgid "Loaded %1 skill"
 msgstr "已加载 %1 技能"
@@ -1092,15 +1092,6 @@ msgstr "朗读"
 msgid "The model loaded this skill's instructions into context before acting."
 msgstr "模型在执行操作前已将此技能的指令加载到上下文中。"
 
-msgid "Code"
-msgstr "代码"
-
-msgid "Copied"
-msgstr "已复制"
-
-msgid "Copy code"
-msgstr "复制代码"
-
 msgid "Stop command"
 msgstr "停止命令"
 
@@ -1112,6 +1103,15 @@ msgstr "折叠结果"
 
 msgid "Copy output"
 msgstr "复制输出"
+
+msgid "Code"
+msgstr "代码"
+
+msgid "Copied"
+msgstr "已复制"
+
+msgid "Copy code"
+msgstr "复制代码"
 
 msgid "Context Compaction"
 msgstr "上下文压缩"
@@ -1233,274 +1233,6 @@ msgstr "测试压缩连接"
 msgid "Model Summary Response:"
 msgstr "模型摘要响应："
 
-msgid "Failed to fetch gcloud token (exit %1): %2"
-msgstr "无法获取 gcloud 令牌（退出 %1）：%2"
-
-msgid "New Profile"
-msgstr "新建配置文件"
-
-msgid "%1 (Copy)"
-msgstr "%1（副本）"
-
-msgid "Profile:"
-msgstr "配置文件："
-
-msgid "Rename Profile"
-msgstr "重命名配置文件"
-
-msgid "Duplicate Profile"
-msgstr "复制配置文件"
-
-msgid "Delete Profile"
-msgstr "删除配置文件"
-
-msgid "Profile Name"
-msgstr "配置文件名称"
-
-msgid "Rename"
-msgstr "重命名"
-
-msgid "Adapter:"
-msgstr "适配器："
-
-msgid "Exa does not support tool use"
-msgstr "Exa 不支持工具使用"
-
-msgid ""
-"Decisions profiles evaluate each message once and reply with a verdict and "
-"confidence. They have no conversation memory, system prompt, or tools. They "
-"can also be selected as the Command Validator in Tools settings."
-msgstr ""
-"Decisions 配置文件会对每条消息进行一次评估，并回复裁决和置信度。它们没有对话"
-"记忆、系统提示或工具。它们也可以在“工具”设置中被选为命令验证器。"
-
-msgid "Platform:"
-msgstr "平台："
-
-msgid "Google AI Studio"
-msgstr "Google AI Studio"
-
-msgid "Google Cloud Agent Platform (Vertex AI)"
-msgstr "Google Cloud Agent Platform (Vertex AI)"
-
-msgid "Authentication:"
-msgstr "身份验证："
-
-msgid "API Key (Express Mode)"
-msgstr "API 密钥（快速模式）"
-
-msgid "Google Cloud CLI (gcloud)"
-msgstr "Google Cloud CLI (gcloud)"
-
-msgid ""
-"gcloud CLI not found. Please install it to use this authentication method."
-msgstr "未找到 gcloud CLI。请安装它以使用此身份验证方法。"
-
-msgid "API Variant:"
-msgstr "API 变体："
-
-msgid "Legacy (generateContent)"
-msgstr "旧版 (generateContent)"
-
-msgid "Interactions API (Stateful)"
-msgstr "Interactions API（有状态）"
-
-msgid "Project ID:"
-msgstr "项目 ID："
-
-msgid "Location:"
-msgstr "位置："
-
-msgid "Provider:"
-msgstr "提供商："
-
-msgid "API Endpoint:"
-msgstr "API端点："
-
-msgid "Model:"
-msgstr "模型："
-
-msgid "API Key:"
-msgstr "API密钥："
-
-msgid "Paste short-lived access token"
-msgstr "粘贴短期访问令牌"
-
-msgid "Paste OpenCode API key"
-msgstr "粘贴OpenCode API密钥"
-
-msgid "Optional - for OpenAI, etc."
-msgstr "可选 - 用于OpenAI等"
-
-msgid "Stored in KDE Wallet"
-msgstr "已存储在KDE钱包中"
-
-msgid "KDE Wallet unavailable — key stored in config file"
-msgstr "KDE钱包不可用——密钥已存储在配置文件中"
-
-#, javascript-format
-msgid "Temperature: %1%"
-msgstr "温度：%1%"
-
-msgid "Precise"
-msgstr "精确"
-
-msgid "Creative"
-msgstr "创意"
-
-msgid "Max Tokens:"
-msgstr "最大令牌数："
-
-msgid "Thinking:"
-msgstr "思考："
-
-msgid "Off"
-msgstr "关闭"
-
-msgid "Low"
-msgstr "低"
-
-msgid "Medium"
-msgstr "中"
-
-msgid "High"
-msgstr "高"
-
-msgid "Send reasoning via model_options"
-msgstr "通过 model_options 发送推理"
-
-msgid ""
-"Send reasoning_effort inside model_options instead of at the top level. Only "
-"enable for gateways that require it."
-msgstr "在 model_options 中发送 reasoning_effort，而不是放在顶层。仅对需要此项的网关启用。"
-
-msgid "Thinking budget:"
-msgstr "思考预算："
-
-msgid "Show thoughts in chat (collapsible)"
-msgstr "在聊天中显示思考（可折叠）"
-
-msgid ""
-"When enabled, the model's reasoning is shown above each reply with a "
-"collapsible header. Round-trip of signed thoughts to the API still happens "
-"regardless of this setting."
-msgstr ""
-"启用后，模型的推理会以可折叠标题的形式显示在每条回复上方。无论此设置如何，签"
-"名思考的API往返仍会进行。"
-
-msgid "Use Responses API"
-msgstr "使用Responses API"
-
-msgid ""
-"Use /v1/responses instead of /v1/chat/completions. Auto-set for presets that "
-"use it."
-msgstr "使用 /v1/responses 而不是 /v1/chat/completions。对于使用它的预设会自动设置。"
-
-msgid "Attribute requests to PlasmaLLM"
-msgstr "将请求归属于 PlasmaLLM"
-
-msgid ""
-"Sends only the PlasmaLLM app name and URL to supported providers. No "
-"conversation data is shared."
-msgstr "仅向受支持的提供商发送 PlasmaLLM 应用名称和 URL。不会共享任何对话数据。"
-
-msgid ""
-"Sends only the app name and URL to supported providers. Nothing about your "
-"conversations is shared."
-msgstr "仅向受支持的提供商发送应用名称和 URL。不会共享任何与您的对话相关的内容。"
-
-msgid "Attachments:"
-msgstr "附件："
-
-msgid "Resize image attachments"
-msgstr "调整图片附件大小"
-
-msgid ""
-"Resizes large image attachments to fit within 800x600 before sending, "
-"reducing upload size and context tokens."
-msgstr ""
-"发送前将大图片附件的大小调整到 800x600 以内，以减少上传大小和上下文 Token。"
-
-msgid "Chat History:"
-msgstr "聊天记录："
-
-msgid "Auto-save chat history"
-msgstr "自动保存聊天记录"
-
-msgid "Saves to ~/.local/share/plasmallm/chats/"
-msgstr "保存到 ~/.local/share/plasmallm/chats/"
-
-msgid "Notifications:"
-msgstr "通知："
-
-msgid "Show notifications when minimized"
-msgstr "最小化时显示通知"
-
-msgid ""
-"Show system notifications for incoming messages and tool calls when the chat "
-"window is minimized or closed."
-msgstr "当聊天窗口最小化或关闭时，为传入的消息和工具调用显示系统通知。"
-
-msgid "Save format:"
-msgstr "保存格式："
-
-msgid "Plain text (.txt)"
-msgstr "纯文本 (.txt)"
-
-msgid "Structured (.jsonl)"
-msgstr "结构化 (.jsonl)"
-
-msgid "Open the folder where chat histories are saved"
-msgstr "打开保存聊天记录的文件夹"
-
-msgid "Summarize chats:"
-msgstr "总结聊天："
-
-msgid "First message only"
-msgstr "仅第一条消息"
-
-msgid "Re-summarize as the chat grows"
-msgstr "随聊天进行重新总结"
-
-msgid "Re-summarize every:"
-msgstr "重新总结间隔："
-
-msgid "user message (every message)"
-msgstr "条用户消息（每条消息）"
-
-msgid "user messages"
-msgstr "条用户消息"
-
-msgid "Summary profile:"
-msgstr "总结使用的配置："
-
-msgid ""
-"Sends the first message and the start of recent ones to the chosen profile "
-"to title chats in history."
-msgstr ""
-"将第一条消息和最近消息的开头发送给所选配置，为历史记录中的聊天生成标题。"
-
-msgid "Needs auto-saved history in the Structured (.jsonl) format."
-msgstr "需要以结构化格式 (.jsonl) 自动保存历史记录。"
-
-msgid "Auto-clear:"
-msgstr "自动清除："
-
-msgid "Disabled"
-msgstr "已禁用"
-
-msgid "Instant (always clear when panel opens)"
-msgstr "即时（每次打开面板时清除）"
-
-msgid "After"
-msgstr "之后"
-
-msgid "seconds"
-msgstr "秒"
-
-msgid "minutes"
-msgstr "分钟"
-
 msgid "Speech to Text"
 msgstr "语音转文字"
 
@@ -1606,8 +1338,14 @@ msgstr "转录器"
 msgid "STT backend:"
 msgstr "STT 后端："
 
+msgid "Provider:"
+msgstr "提供商："
+
 msgid "Endpoint:"
 msgstr "端点："
+
+msgid "Model:"
+msgstr "模型："
 
 msgid "Fetch STT models"
 msgstr "获取 STT 模型"
@@ -1688,120 +1426,6 @@ msgstr "可选，例如 zh 或 en（留空 = 自动）"
 
 msgid "Max recording (seconds):"
 msgstr "最大录音时长（秒）："
-
-msgid "Testing command validation with '%1'…"
-msgstr "正在使用“%1”测试命令验证…"
-
-msgid "Validation test failed: %1"
-msgstr "验证测试失败：%1"
-
-msgid "Validator rejected the sample command: %1"
-msgstr "验证器拒绝了示例命令：%1"
-
-msgid "n/a"
-msgstr "不适用"
-
-msgid "Validator accepted the sample command (confidence %1)."
-msgstr "验证器已接受示例命令（置信度 %1）。"
-
-msgid "General Tool Settings"
-msgstr "常规工具设置"
-
-msgid "System state:"
-msgstr "系统状态："
-
-msgid "Enable Tools"
-msgstr "启用工具"
-
-msgid "Master switch for all tool-calling functionality."
-msgstr "所有工具调用功能的主开关。"
-
-msgid "Desktop Automation:"
-msgstr "桌面自动化："
-
-msgid "Allows the LLM to request a session to see and drive your desktop."
-msgstr "允许 LLM 请求会话以查看和操作您的桌面。"
-
-msgid "Enable Desktop Automation"
-msgstr "启用桌面自动化"
-
-msgid ""
-"Enable Desktop Automation (requires <a href=\"https://github.com/"
-"joshuaeroman/plasmallm-desktop-driver\">driver</a>)"
-msgstr ""
-"启用桌面自动化（需要<a href=\"https://github.com/joshuaeroman/plasmallm-"
-"desktop-driver\">驱动程序</a>）"
-
-msgid "Path whitelist:"
-msgstr "路径白名单："
-
-msgid "Add path, e.g. $HOME/projects, /tmp"
-msgstr "添加路径，例如 $HOME/projects，/tmp"
-
-msgid ""
-"Whitelist applies to file-system tools (read, write, list, search). Note: "
-"'plm_run_command' is not restricted by this list."
-msgstr ""
-"白名单适用于文件系统工具（读取、写入、列出、搜索）。注意：'plm_run_command' "
-"不受此列表限制。"
-
-msgid "Max read size:"
-msgstr "最大读取大小："
-
-msgid "Max write size:"
-msgstr "最大写入大小："
-
-msgid "Max HTTP response:"
-msgstr "最大 HTTP 响应："
-
-msgid "Max tool loop depth:"
-msgstr "最大工具循环深度："
-
-msgid "steps"
-msgstr "步"
-
-msgid "Note: This limit does not apply to desktop automation sessions."
-msgstr "注意：此限制不适用于桌面自动化会话。"
-
-msgid "Native Adapter Features"
-msgstr "原生适配器功能"
-
-msgid "Google Search:"
-msgstr "Google 搜索："
-
-msgid "Enable Native Google Search Grounding"
-msgstr "启用原生 Google 搜索基础"
-
-msgid ""
-"Use Gemini's built-in Google Search for grounding. This overrides the "
-"standard web search tool."
-msgstr "使用 Gemini 内置的 Google 搜索进行基础。这会覆盖标准的网络搜索工具。"
-
-msgid "Code Execution:"
-msgstr "代码执行："
-
-msgid "Enable Native Python Code Execution"
-msgstr "启用原生 Python 代码执行"
-
-msgid ""
-"Allow Gemini to write and execute Python code in a secure server-side "
-"sandbox."
-msgstr "允许 Gemini 在安全的服务器端沙盒中编写和执行 Python 代码。"
-
-msgid ""
-"Combining Native tools with commands requires a newer model. Your currently "
-"selected model (%1) may encounter errors."
-msgstr ""
-"将原生工具与命令结合使用需要更新的模型。当前选定的模型 (%1) 可能会遇到错误。"
-
-msgid "Individual Tools"
-msgstr "单个工具"
-
-msgid "Prompt Instructions:"
-msgstr "提示词指令："
-
-msgid "Reset"
-msgstr "重置"
 
 msgid "Text to Speech"
 msgstr "文字转语音"
@@ -1915,6 +1539,9 @@ msgstr "可选的 ISO 代码，例如 en、de、fr"
 msgid "Provider preset:"
 msgstr "提供商预设："
 
+msgid "API Endpoint:"
+msgstr "API端点："
+
 msgid "Show/hide key"
 msgstr "显示/隐藏密钥"
 
@@ -1955,6 +1582,123 @@ msgstr ""
 
 msgid "Test Voice"
 msgstr "测试语音"
+
+msgid "Testing command validation with '%1'…"
+msgstr "正在使用“%1”测试命令验证…"
+
+msgid "Validation test failed: %1"
+msgstr "验证测试失败：%1"
+
+msgid "Validator rejected the sample command: %1"
+msgstr "验证器拒绝了示例命令：%1"
+
+msgid "n/a"
+msgstr "不适用"
+
+msgid "Validator accepted the sample command (confidence %1)."
+msgstr "验证器已接受示例命令（置信度 %1）。"
+
+msgid "General Tool Settings"
+msgstr "常规工具设置"
+
+msgid "System state:"
+msgstr "系统状态："
+
+msgid "Enable Tools"
+msgstr "启用工具"
+
+msgid "Master switch for all tool-calling functionality."
+msgstr "所有工具调用功能的主开关。"
+
+msgid "Exa does not support tool use"
+msgstr "Exa 不支持工具使用"
+
+msgid "Desktop Automation:"
+msgstr "桌面自动化："
+
+msgid "Allows the LLM to request a session to see and drive your desktop."
+msgstr "允许 LLM 请求会话以查看和操作您的桌面。"
+
+msgid "Enable Desktop Automation"
+msgstr "启用桌面自动化"
+
+msgid ""
+"Enable Desktop Automation (requires <a href=\"https://github.com/"
+"joshuaeroman/plasmallm-desktop-driver\">driver</a>)"
+msgstr ""
+"启用桌面自动化（需要<a href=\"https://github.com/joshuaeroman/plasmallm-"
+"desktop-driver\">驱动程序</a>）"
+
+msgid "Path whitelist:"
+msgstr "路径白名单："
+
+msgid "Add path, e.g. $HOME/projects, /tmp"
+msgstr "添加路径，例如 $HOME/projects，/tmp"
+
+msgid ""
+"Whitelist applies to file-system tools (read, write, list, search). Note: "
+"'plm_run_command' is not restricted by this list."
+msgstr ""
+"白名单适用于文件系统工具（读取、写入、列出、搜索）。注意：'plm_run_command' "
+"不受此列表限制。"
+
+msgid "Max read size:"
+msgstr "最大读取大小："
+
+msgid "Max write size:"
+msgstr "最大写入大小："
+
+msgid "Max HTTP response:"
+msgstr "最大 HTTP 响应："
+
+msgid "Max tool loop depth:"
+msgstr "最大工具循环深度："
+
+msgid "steps"
+msgstr "步"
+
+msgid "Note: This limit does not apply to desktop automation sessions."
+msgstr "注意：此限制不适用于桌面自动化会话。"
+
+msgid "Native Adapter Features"
+msgstr "原生适配器功能"
+
+msgid "Google Search:"
+msgstr "Google 搜索："
+
+msgid "Enable Native Google Search Grounding"
+msgstr "启用原生 Google 搜索基础"
+
+msgid ""
+"Use Gemini's built-in Google Search for grounding. This overrides the "
+"standard web search tool."
+msgstr "使用 Gemini 内置的 Google 搜索进行基础。这会覆盖标准的网络搜索工具。"
+
+msgid "Code Execution:"
+msgstr "代码执行："
+
+msgid "Enable Native Python Code Execution"
+msgstr "启用原生 Python 代码执行"
+
+msgid ""
+"Allow Gemini to write and execute Python code in a secure server-side "
+"sandbox."
+msgstr "允许 Gemini 在安全的服务器端沙盒中编写和执行 Python 代码。"
+
+msgid ""
+"Combining Native tools with commands requires a newer model. Your currently "
+"selected model (%1) may encounter errors."
+msgstr ""
+"将原生工具与命令结合使用需要更新的模型。当前选定的模型 (%1) 可能会遇到错误。"
+
+msgid "Individual Tools"
+msgstr "单个工具"
+
+msgid "Prompt Instructions:"
+msgstr "提示词指令："
+
+msgid "Reset"
+msgstr "重置"
 
 msgid "Approve the pending tool request"
 msgstr "批准待处理的工具请求"
@@ -1997,6 +1741,9 @@ msgstr "列出已发现的技能及其状态"
 
 msgid "Run a saved task (/task <name>)"
 msgstr "运行已保存的任务 (/task <name>)"
+
+msgid "Show or set thinking effort (/thinking <level>)"
+msgstr "显示或设置思考深度 (/thinking <level>)"
 
 msgid "Toggle Drive Desktop mode (starts handshake and auto mode)"
 msgstr "切换 Drive Desktop 模式（启动握手和自动模式）"
@@ -2142,6 +1889,9 @@ msgstr "输入消息…"
 msgid "Initializing…"
 msgstr "初始化中…"
 
+msgid "Thinking: %1"
+msgstr "思考：%1"
+
 msgid "Attach file or image"
 msgstr "附加文件或图片"
 
@@ -2180,6 +1930,272 @@ msgstr "停止朗读"
 
 msgid "Drop files here to attach"
 msgstr "将文件拖放到此处以添加附件"
+
+msgid "Failed to fetch gcloud token (exit %1): %2"
+msgstr "无法获取 gcloud 令牌（退出 %1）：%2"
+
+msgid "New Profile"
+msgstr "新建配置文件"
+
+msgid "%1 (Copy)"
+msgstr "%1（副本）"
+
+msgid "Profile:"
+msgstr "配置文件："
+
+msgid "Rename Profile"
+msgstr "重命名配置文件"
+
+msgid "Duplicate Profile"
+msgstr "复制配置文件"
+
+msgid "Delete Profile"
+msgstr "删除配置文件"
+
+msgid "Profile Name"
+msgstr "配置文件名称"
+
+msgid "Rename"
+msgstr "重命名"
+
+msgid "Adapter:"
+msgstr "适配器："
+
+msgid ""
+"Decisions profiles evaluate each message once and reply with a verdict and "
+"confidence. They have no conversation memory, system prompt, or tools. They "
+"can also be selected as the Command Validator in Tools settings."
+msgstr ""
+"Decisions 配置文件会对每条消息进行一次评估，并回复裁决和置信度。它们没有对话"
+"记忆、系统提示或工具。它们也可以在“工具”设置中被选为命令验证器。"
+
+msgid "Platform:"
+msgstr "平台："
+
+msgid "Google AI Studio"
+msgstr "Google AI Studio"
+
+msgid "Google Cloud Agent Platform (Vertex AI)"
+msgstr "Google Cloud Agent Platform (Vertex AI)"
+
+msgid "Authentication:"
+msgstr "身份验证："
+
+msgid "API Key (Express Mode)"
+msgstr "API 密钥（快速模式）"
+
+msgid "Google Cloud CLI (gcloud)"
+msgstr "Google Cloud CLI (gcloud)"
+
+msgid ""
+"gcloud CLI not found. Please install it to use this authentication method."
+msgstr "未找到 gcloud CLI。请安装它以使用此身份验证方法。"
+
+msgid "API Variant:"
+msgstr "API 变体："
+
+msgid "Legacy (generateContent)"
+msgstr "旧版 (generateContent)"
+
+msgid "Interactions API (Stateful)"
+msgstr "Interactions API（有状态）"
+
+msgid "Project ID:"
+msgstr "项目 ID："
+
+msgid "Location:"
+msgstr "位置："
+
+msgid "API Key:"
+msgstr "API密钥："
+
+msgid "Paste short-lived access token"
+msgstr "粘贴短期访问令牌"
+
+msgid "Paste OpenCode API key"
+msgstr "粘贴OpenCode API密钥"
+
+msgid "Optional - for OpenAI, etc."
+msgstr "可选 - 用于OpenAI等"
+
+msgid "Stored in KDE Wallet"
+msgstr "已存储在KDE钱包中"
+
+msgid "KDE Wallet unavailable — key stored in config file"
+msgstr "KDE钱包不可用——密钥已存储在配置文件中"
+
+msgid "Thinking:"
+msgstr "思考："
+
+msgid "Send reasoning via model_options"
+msgstr "通过 model_options 发送推理"
+
+msgid ""
+"Send reasoning_effort inside model_options instead of at the top level. Only "
+"enable for gateways that require it."
+msgstr ""
+"在 model_options 中发送 reasoning_effort，而不是放在顶层。仅对需要此项的网关"
+"启用。"
+
+msgid "Thinking budget:"
+msgstr "思考预算："
+
+msgid "Show thoughts in chat (collapsible)"
+msgstr "在聊天中显示思考（可折叠）"
+
+msgid ""
+"When enabled, the model's reasoning is shown above each reply with a "
+"collapsible header. Round-trip of signed thoughts to the API still happens "
+"regardless of this setting."
+msgstr ""
+"启用后，模型的推理会以可折叠标题的形式显示在每条回复上方。无论此设置如何，签"
+"名思考的API往返仍会进行。"
+
+msgid "Attribute requests to PlasmaLLM"
+msgstr "将请求归属于 PlasmaLLM"
+
+msgid ""
+"Sends only the PlasmaLLM app name and URL to supported providers. No "
+"conversation data is shared."
+msgstr ""
+"仅向受支持的提供商发送 PlasmaLLM 应用名称和 URL。不会共享任何对话数据。"
+
+msgid ""
+"Sends only the app name and URL to supported providers. Nothing about your "
+"conversations is shared."
+msgstr ""
+"仅向受支持的提供商发送应用名称和 URL。不会共享任何与您的对话相关的内容。"
+
+msgid "Advanced"
+msgstr "高级"
+
+#, javascript-format
+msgid "Temperature: %1%"
+msgstr "温度：%1%"
+
+msgid "Temperature:"
+msgstr "温度："
+
+msgid "Override temperature"
+msgstr "覆盖温度"
+
+msgid ""
+"When unchecked, temperature is omitted so the provider uses its model "
+"default. Many modern reasoning models reject explicit temperature values."
+msgstr "取消勾选后将省略温度参数，由提供商使用模型默认值。许多现代推理模型会拒绝显式温度值。"
+
+msgid "Precise"
+msgstr "精确"
+
+msgid "Creative"
+msgstr "创意"
+
+msgid "Max Tokens:"
+msgstr "最大令牌数："
+
+msgid "Use Responses API"
+msgstr "使用Responses API"
+
+msgid ""
+"Use /v1/responses instead of /v1/chat/completions. Auto-set for presets that "
+"use it."
+msgstr ""
+"使用 /v1/responses 而不是 /v1/chat/completions。对于使用它的预设会自动设置。"
+
+msgid "Attachments:"
+msgstr "附件："
+
+msgid "Resize image attachments"
+msgstr "调整图片附件大小"
+
+msgid ""
+"Resizes large image attachments to fit within 800x600 before sending, "
+"reducing upload size and context tokens."
+msgstr ""
+"发送前将大图片附件的大小调整到 800x600 以内，以减少上传大小和上下文 Token。"
+
+msgid "Chat History:"
+msgstr "聊天记录："
+
+msgid "Auto-save chat history"
+msgstr "自动保存聊天记录"
+
+msgid "Saves to ~/.local/share/plasmallm/chats/"
+msgstr "保存到 ~/.local/share/plasmallm/chats/"
+
+msgid "Notifications:"
+msgstr "通知："
+
+msgid "Show notifications when minimized"
+msgstr "最小化时显示通知"
+
+msgid ""
+"Show system notifications for incoming messages and tool calls when the chat "
+"window is minimized or closed."
+msgstr "当聊天窗口最小化或关闭时，为传入的消息和工具调用显示系统通知。"
+
+msgid "Save format:"
+msgstr "保存格式："
+
+msgid "Plain text (.txt)"
+msgstr "纯文本 (.txt)"
+
+msgid "Structured (.jsonl)"
+msgstr "结构化 (.jsonl)"
+
+msgid "Open the folder where chat histories are saved"
+msgstr "打开保存聊天记录的文件夹"
+
+msgid "Summarize chats:"
+msgstr "总结聊天："
+
+msgid "Off"
+msgstr "关闭"
+
+msgid "First message only"
+msgstr "仅第一条消息"
+
+msgid "Re-summarize as the chat grows"
+msgstr "随聊天进行重新总结"
+
+msgid "Re-summarize every:"
+msgstr "重新总结间隔："
+
+msgid "user message (every message)"
+msgstr "条用户消息（每条消息）"
+
+msgid "user messages"
+msgstr "条用户消息"
+
+msgid "Summary profile:"
+msgstr "总结使用的配置："
+
+msgid ""
+"Sends the first message and the start of recent ones to the chosen profile "
+"to title chats in history."
+msgstr ""
+"将第一条消息和最近消息的开头发送给所选配置，为历史记录中的聊天生成标题。"
+
+msgid "Needs auto-saved history in the Structured (.jsonl) format."
+msgstr "需要以结构化格式 (.jsonl) 自动保存历史记录。"
+
+msgid "Auto-clear:"
+msgstr "自动清除："
+
+msgid "Disabled"
+msgstr "已禁用"
+
+msgid "Instant (always clear when panel opens)"
+msgstr "即时（每次打开面板时清除）"
+
+msgid "After"
+msgstr "之后"
+
+msgid "seconds"
+msgstr "秒"
+
+msgid "minutes"
+msgstr "分钟"
 
 msgid ""
 "Internal scheme for API keys has been migrated. If your key is now missing "
@@ -2329,6 +2345,28 @@ msgstr "没有缓存的模型。请在设置中使用**获取模型**。"
 msgid "Switched to model: **%1**"
 msgstr "已切换到模型：**%1**"
 
+msgid "Thinking effort is not supported for the current model."
+msgstr "当前模型不支持思考深度。"
+
+msgid ""
+"Current thinking effort: **%1**\n"
+"\n"
+"Available levels: %2\n"
+"\n"
+"Type `/thinking <level>` to change."
+msgstr ""
+"当前思考深度：**%1**\n"
+"\n"
+"可用级别：%2\n"
+"\n"
+"输入 `/thinking <level>` 以更改。"
+
+msgid "Unsupported thinking level `%1`. Available: %2"
+msgstr "不支持的思考级别 `%1`。可用：%2"
+
+msgid "Thinking effort set to: **%1**"
+msgstr "思考深度已设置为：**%1**"
+
 msgid "No tasks configured. Add tasks in Settings."
 msgstr "未配置任务。请在设置中添加任务。"
 
@@ -2430,6 +2468,15 @@ msgstr "工具"
 
 msgid "Custom Tools"
 msgstr "自定义工具"
+
+#~ msgid "Low"
+#~ msgstr "低"
+
+#~ msgid "Medium"
+#~ msgstr "中"
+
+#~ msgid "High"
+#~ msgstr "高"
 
 #~ msgid ""
 #~ "Some gateways (for example Hermes Agent) read reasoning from "
