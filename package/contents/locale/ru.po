@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PlasmaLLM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:41-0500\n"
+"POT-Creation-Date: 2026-12-29 19:14-0500\n"
 "PO-Revision-Date: 2026-05-04 00:00+0300\n"
 "Last-Translator: Matvel007\n"
 "Language-Team: Russian <ru@li.org>\n"
@@ -18,14 +18,14 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-msgid "Color button"
-msgstr "Кнопка цвета"
-
-msgid "Current color is %1. This button will open a color chooser dialog."
-msgstr "Текущий цвет: %1. Эта кнопка откроет диалог выбора цвета."
-
-msgid "Current color is %1."
-msgstr "Текущий цвет: %1."
+msgid ""
+"Decisions models cannot generate chat text. Use it as your active profile "
+"for single-shot evaluations, or select it as the Command Validator profile "
+"in Tools settings."
+msgstr ""
+"Модели Decisions не могут генерировать текст чата. Используйте её как "
+"активный профиль для разовых оценок или выберите её в качестве профиля "
+"валидатора команд в настройках инструментов."
 
 msgid "Request timed out after 30 seconds"
 msgstr "Тайм-аут запроса через 30 секунд"
@@ -33,17 +33,8 @@ msgstr "Тайм-аут запроса через 30 секунд"
 msgid "Failed to parse models: %1"
 msgstr "Не удалось разобрать модели: %1"
 
-msgid "Failed to fetch models"
-msgstr "Не удалось получить модели"
-
-msgid "Authentication failed — check your API key (HTTP 400): %1"
-msgstr "Ошибка аутентификации — проверьте API-ключ (HTTP 400): %1"
-
-msgid "Authentication failed (HTTP %1) — check your API key: %2"
-msgstr "Ошибка аутентификации (HTTP %1) — проверьте API-ключ: %2"
-
-msgid "no response — check your endpoint URL"
-msgstr "нет ответа — проверьте URL эндпоинта"
+msgid "Failed to fetch models: HTTP %1"
+msgstr "Не удалось получить модели: HTTP %1"
 
 msgid "Invalid response format"
 msgstr "Неверный формат ответа"
@@ -53,21 +44,6 @@ msgstr "Не удалось разобрать ответ: %1"
 
 msgid "Request timed out"
 msgstr "Тайм-аут запроса"
-
-msgid "Request failed"
-msgstr "Запрос не удался"
-
-msgid ""
-"This model version does not support combining Native tools (Search/Code) "
-"with custom commands. Please select a newer model (e.g., Gemini 3+) or "
-"disable Native features in Settings."
-msgstr ""
-"Эта версия модели не поддерживает сочетание встроенных инструментов (Поиск/"
-"Код) с пользовательскими командами. Выберите более новую модель (например, "
-"Gemini 3+) или отключите встроенные функции в Настройках."
-
-msgid "Failed to fetch models: HTTP %1"
-msgstr "Не удалось получить модели: HTTP %1"
 
 msgid "Authentication failed (HTTP %1) — check your API key"
 msgstr "Ошибка аутентификации (HTTP %1) — проверьте ваш API-ключ"
@@ -85,14 +61,29 @@ msgstr "Ошибка API %1"
 msgid "Request failed (no response) — check your endpoint URL"
 msgstr "Запрос не удался (нет ответа) — проверьте URL эндпоинта"
 
+msgid "Failed to fetch models"
+msgstr "Не удалось получить модели"
+
+msgid "Authentication failed — check your API key (HTTP 400): %1"
+msgstr "Ошибка аутентификации — проверьте API-ключ (HTTP 400): %1"
+
+msgid "Authentication failed (HTTP %1) — check your API key: %2"
+msgstr "Ошибка аутентификации (HTTP %1) — проверьте API-ключ: %2"
+
+msgid "no response — check your endpoint URL"
+msgstr "нет ответа — проверьте URL эндпоинта"
+
+msgid "Request failed"
+msgstr "Запрос не удался"
+
 msgid ""
-"Decisions models cannot generate chat text. Use it as your active profile "
-"for single-shot evaluations, or select it as the Command Validator profile "
-"in Tools settings."
+"This model version does not support combining Native tools (Search/Code) "
+"with custom commands. Please select a newer model (e.g., Gemini 3+) or "
+"disable Native features in Settings."
 msgstr ""
-"Модели Decisions не могут генерировать текст чата. Используйте её как "
-"активный профиль для разовых оценок или выберите её в качестве профиля "
-"валидатора команд в настройках инструментов."
+"Эта версия модели не поддерживает сочетание встроенных инструментов (Поиск/"
+"Код) с пользовательскими командами. Выберите более новую модель (например, "
+"Gemini 3+) или отключите встроенные функции в Настройках."
 
 msgid "Ask before running"
 msgstr "Спрашивать перед запуском"
@@ -105,6 +96,9 @@ msgstr ""
 "Этот инструмент позволяет основному ассистенту получать исходные стенограммы "
 "из цитируемых диапазонов сообщений. Он выполняется автоматически без запроса "
 "разрешения, когда включено сжатие контекста."
+
+msgid "Manage and discover skills in the Skills settings page."
+msgstr "Управление навыками и их поиск на странице настроек «Навыки»."
 
 msgid "Ollama API"
 msgstr "Ollama API"
@@ -174,9 +168,6 @@ msgstr "Включает нейронный веб-поиск от LLM чере�
 
 msgid "Enables LLM-triggered web searches via Ollama's search API"
 msgstr "Включает веб-поиск от LLM через поисковый API Ollama"
-
-msgid "Manage and discover skills in the Skills settings page."
-msgstr "Управление навыками и их поиск на странице настроек «Навыки»."
 
 msgid ""
 "Runs a .sh file inside a skill folder. Per-run approval is skipped only when "
@@ -381,46 +372,6 @@ msgstr "Поисковый провайдер %1 не поддерживаетс
 msgid "Searching the web for: %1…"
 msgstr "Поиск в интернете: %1…"
 
-msgid "Microphone recording failed"
-msgstr "Ошибка записи с микрофона"
-
-msgid "No microphone found"
-msgstr "Микрофон не найден"
-
-msgid "No microphone available"
-msgstr "Нет доступного микрофона"
-
-msgid "Recording…"
-msgstr "Запись…"
-
-msgid "Could not start recording: %1"
-msgstr "Не удалось начать запись: %1"
-
-msgid "Could not start shell audio recorder (install pw-record or ffmpeg)"
-msgstr ""
-"Не удалось запустить средство записи звука (установите pw-record или ffmpeg)"
-
-msgid "Processing…"
-msgstr "Обработка…"
-
-msgid "Failed to stop recording"
-msgstr "Не удалось остановить запись"
-
-msgid "Shell recorder stop is not configured"
-msgstr "Остановка средства записи не настроена"
-
-msgid "Shell recording failed"
-msgstr "Ошибка записи звука"
-
-msgid "Recording stopped unexpectedly"
-msgstr "Запись неожиданно остановилась"
-
-msgid "Recording produced no file"
-msgstr "Запись не создала файл"
-
-msgid "Recording failed"
-msgstr "Ошибка записи"
-
 msgid "No audio file to transcribe"
 msgstr "Нет аудиофайла для распознавания"
 
@@ -474,6 +425,99 @@ msgstr "Ошибка STT (HTTP %1)"
 msgid "STT request failed: %1"
 msgstr "Запрос STT не удался: %1"
 
+msgid "No tasks configured. Add a task to create reusable prompt shortcuts."
+msgstr ""
+"Нет настроенных задач. Добавьте задачу, чтобы создать многоразовые ярлыки "
+"промптов."
+
+msgid "AUTO"
+msgstr "АВТО"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Add Task"
+msgstr "Добавить задачу"
+
+msgid "Task name"
+msgstr "Название задачи"
+
+msgid "Prompt to send"
+msgstr "Промпт для отправки"
+
+msgid "Skip approvals"
+msgstr "Пропустить подтверждения"
+
+msgid "Auto-submit task prompt to chat"
+msgstr "Автоматически отправлять промпт задачи в чат"
+
+msgid "Update Task"
+msgstr "Обновить задачу"
+
+msgid "Save Task"
+msgstr "Сохранить задачу"
+
+msgid "A task named \"%1\" already exists."
+msgstr "Задача с именем \"%1\" уже существует."
+
+msgid ""
+"Tasks are reusable prompt shortcuts. Use /task <name> in chat or the toolbar "
+"button to run them. Tasks with skip approvals enabled will run tools "
+"automatically."
+msgstr ""
+"Задачи — это многоразовые ярлыки подсказок. Используйте /task <имя> в чате "
+"или кнопку на панели инструментов для их запуска. Задачи с включённым "
+"пропуском подтверждений будут запускать инструменты автоматически."
+
+msgid "Color button"
+msgstr "Кнопка цвета"
+
+msgid "Current color is %1. This button will open a color chooser dialog."
+msgstr "Текущий цвет: %1. Эта кнопка откроет диалог выбора цвета."
+
+msgid "Current color is %1."
+msgstr "Текущий цвет: %1."
+
+msgid "Microphone recording failed"
+msgstr "Ошибка записи с микрофона"
+
+msgid "No microphone found"
+msgstr "Микрофон не найден"
+
+msgid "No microphone available"
+msgstr "Нет доступного микрофона"
+
+msgid "Recording…"
+msgstr "Запись…"
+
+msgid "Could not start recording: %1"
+msgstr "Не удалось начать запись: %1"
+
+msgid "Could not start shell audio recorder (install pw-record or ffmpeg)"
+msgstr ""
+"Не удалось запустить средство записи звука (установите pw-record или ffmpeg)"
+
+msgid "Processing…"
+msgstr "Обработка…"
+
+msgid "Failed to stop recording"
+msgstr "Не удалось остановить запись"
+
+msgid "Shell recorder stop is not configured"
+msgstr "Остановка средства записи не настроена"
+
+msgid "Shell recording failed"
+msgstr "Ошибка записи звука"
+
+msgid "Recording stopped unexpectedly"
+msgstr "Запись неожиданно остановилась"
+
+msgid "Recording produced no file"
+msgstr "Запись не создала файл"
+
+msgid "Recording failed"
+msgstr "Ошибка записи"
+
 msgid "Refresh model list"
 msgstr "Обновить список моделей"
 
@@ -492,321 +536,12 @@ msgstr "Использовать \"%1\""
 msgid "Fetching…"
 msgstr "Получение…"
 
-msgid "Speech-to-text is not configured"
-msgstr "Распознавание речи не настроено"
-
-msgid "Unknown STT backend: %1"
-msgstr "Неизвестный бэкенд STT: %1"
-
-msgid "Whisper CLI runner is not available"
-msgstr "Модуль запуска Whisper CLI недоступен"
-
-msgid "Could not build Whisper command"
-msgstr "Не удалось сформировать команду Whisper"
-
-msgid "STT backend does not support model listing"
-msgstr "Бэкенд STT не поддерживает получение списка моделей"
-
-msgid "New chat"
-msgstr "Новый чат"
-
-msgid "Today"
-msgstr "Сегодня"
-
-msgid "Yesterday"
-msgstr "Вчера"
-
-msgid "Previous 7 days"
-msgstr "Последние 7 дней"
-
-msgid "Older"
-msgstr "Ранее"
-
-msgid "No recent chats"
-msgstr "Нет недавних чатов"
-
-msgid "Open history folder..."
-msgstr "Открыть папку истории…"
-
-msgid "Clear all history..."
-msgstr "Очистить всю историю…"
-
-msgid "Tool Request: %1"
-msgstr "Запрос инструмента: %1"
-
-msgid "Validating command against its justification…"
-msgstr "Проверка команды на соответствие обоснованию…"
-
-msgid " (by %1)"
-msgstr " (от %1)"
-
-msgid " confidence %1"
-msgstr " уверенность %1"
-
-#, javascript-format
-msgid "Validated: matches justification%1%2"
-msgstr "Проверено: соответствует обоснованию%1%2"
-
-msgid "Command does not match its justification."
-msgstr "Команда не соответствует своему обоснованию."
-
-msgid "Justification: %1"
-msgstr "Обоснование: %1"
-
-msgid "Deny"
-msgstr "Отклонить"
-
-msgid "Approve"
-msgstr "Одобрить"
-
-msgid ""
-"Execute a shell command on the user's system and return its output. "
-"Guidelines:\n"
-"- Use `pkexec` instead of `sudo` for any command requiring superuser "
-"privileges.\n"
-"- Chain steps with `&&`.\n"
-"- Commands run non-interactively. Never use commands that wait for user "
-"input (like `read`).\n"
-"- Use `kdialog` if you need to prompt the user for input or show a message "
-"box (e.g., `kdialog --inputbox \"Prompt\"`).\n"
-"- NEVER install packages, modify system configuration, reboot, or take any "
-"action that alters the system or disrupts the user without explicit "
-"permission.\n"
-"- When permission is needed, ask the user in plain text first.\n"
-"- For auto-run tools: Be conservative and prefer read-only commands. If an "
-"action is potentially disruptive, describe it in plain text and wait for "
-"explicit user approval before calling the tool.\n"
-"- You MUST prefer other, more specific tools (like plm_read_file, "
-"plm_write_file, plm_search_files, etc.) if they can accomplish the task. "
-"Only use this tool if no other tool is suitable."
-msgstr ""
-"Выполняет команду оболочки в системе пользователя и возвращает ее вывод. "
-"Рекомендации:\n"
-"- Используйте `pkexec` вместо `sudo` для любых команд, требующих прав "
-"суперпользователя.\n"
-"- Объединяйте шаги с помощью `&&`.\n"
-"- Команды выполняются неинтерактивно. Никогда не используйте команды, "
-"ожидающие ввода данных пользователем (например, `read`).\n"
-"- Используйте `kdialog`, если вам нужно запросить ввод данных у пользователя "
-"или показать диалоговое окно (например, `kdialog --inputbox \"Запрос\"`).\n"
-"- НИКОГДА не устанавливайте пакеты, не изменяйте конфигурацию системы, не "
-"перезагружайте компьютер и не предпринимайте никаких действий, изменяющих "
-"систему или мешающих работе пользователя, без явного разрешения.\n"
-"- Когда требуется разрешение, сначала спросите пользователя простым "
-"текстом.\n"
-"- Для автоматически запускаемых инструментов: Будьте осторожны и отдавайте "
-"предпочтение командам только для чтения. Если действие потенциально "
-"деструктивно, опишите его простым текстом и дождитесь явного одобрения "
-"пользователя перед вызовом инструмента.\n"
-"- Вы ДОЛЖНЫ отдавать предпочтение другим, более специализированным "
-"инструментам (таким как plm_read_file, plm_write_file, plm_search_files и т. "
-"д.), если они могут выполнить задачу. Используйте этот инструмент только в "
-"том случае, если ни один другой не подходит."
-
-msgid ""
-"Read the contents of a file at the specified path. Access is restricted to "
-"allowed directories."
-msgstr ""
-"Считывает содержимое файла по указанному пути. Доступ ограничен разрешенными "
-"каталогами."
-
-msgid ""
-"Write content to a file at the specified path. Access is restricted to "
-"allowed directories."
-msgstr ""
-"Записывает содержимое в файл по указанному пути. Доступ ограничен "
-"разрешенными каталогами."
-
-msgid ""
-"List the contents of a directory. Access is restricted to allowed "
-"directories."
-msgstr ""
-"Отображает список содержимого каталога. Доступ ограничен разрешенными "
-"каталогами."
-
-msgid "Search for a pattern within files in a directory (recursive)."
-msgstr "Ищет шаблон внутри файлов в каталоге (рекурсивно)."
-
-msgid "Perform an HTTP GET request to a URL and return the response content."
-msgstr "Выполняет HTTP-запрос GET к URL-адресу и возвращает содержимое ответа."
-
-msgid "Perform an HTTP request (POST, PUT, etc.) to a URL."
-msgstr "Выполняет HTTP-запрос (POST, PUT и т. д.) к URL-адресу."
-
-msgid "Get the current content of the system clipboard."
-msgstr "Получает текущее содержимое системного буфера обмена."
-
-msgid "Set the content of the system clipboard."
-msgstr "Задает содержимое системного буфера обмена."
-
-msgid "Show a system notification."
-msgstr "Показывает системное уведомление."
-
-msgid "Open a URL in the default application (e.g., web browser)."
-msgstr ""
-"Открывает URL-адрес в приложении по умолчанию (например, в веб-браузере)."
-
-msgid ""
-"Perform a web search to find current information, news, or specific facts."
-msgstr ""
-"Выполняет поиск в Интернете для поиска актуальной информации, новостей или "
-"конкретных фактов."
-
-msgid ""
-"Restore the full verbatim text and tool outputs of previously compacted "
-"messages by specifying the start and end message IDs from a cited message "
-"range."
-msgstr ""
-"Восстановить полный дословный текст и результаты работы инструментов ранее "
-"сжатых сообщений, указав начальный и конечный ID сообщений из цитируемого "
-"диапазона сообщений."
-
-msgid ""
-"Your justification is verified against the command before it runs, and the "
-"command is checked for shell syntax errors; commands that fail either check "
-"are rejected."
-msgstr ""
-"Ваше обоснование проверяется на соответствие команде перед её запуском, а "
-"команда проверяется на синтаксические ошибки shell; команды, не прошедшие "
-"любую из проверок, отклоняются."
-
-msgid "Profile Header:"
-msgstr "Заголовок профиля:"
-
-msgid "Show provider and model in profile header"
-msgstr "Показывать провайдера и модель в заголовке профиля"
-
-msgid "Chat Spacing: %1px"
-msgstr "Отступы чата: %1px"
-
-msgid "Compact"
-msgstr "Компактный"
-
-msgid "Spacious"
-msgstr "Просторный"
-
-msgid "Chat Labels:"
-msgstr "Ярлыки чата:"
-
-msgid "User label:"
-msgstr "Ярлык пользователя:"
-
-msgid "You"
-msgstr "Вы"
-
-msgid "Assistant label:"
-msgstr "Ярлык помощника:"
-
-msgid "Assistant"
-msgstr "Ассистент"
-
-msgid "Use model name as assistant label"
-msgstr "Использовать имя модели в качестве ярлыка помощника"
-
-msgid "Chat Colors:"
-msgstr "Цвета чата:"
-
-msgid "Use custom user color"
-msgstr "Использовать пользовательский цвет"
-
-msgid "Use custom assistant color"
-msgstr "Использовать цвет помощника"
-
-msgid "UI Font:"
-msgstr "Шрифт интерфейса:"
-
-msgid "Use custom UI font"
-msgstr "Использовать пользовательский шрифт интерфейса"
-
-msgid "Code Font:"
-msgstr "Шрифт кода:"
-
-msgid "Use custom code font"
-msgstr "Использовать пользовательский шрифт кода"
-
-msgid "Thoughts Font:"
-msgstr "Шрифт размышлений:"
-
-msgid "Use custom thoughts font"
-msgstr "Использовать пользовательский шрифт размышлений"
-
-msgid "LaTeX Rendering:"
-msgstr "Рендеринг LaTeX:"
-
-msgid "Leave as TeX"
-msgstr "Оставить как TeX"
-
-msgid "Replace with Unicode (Default)"
-msgstr "Заменить на Unicode (по умолчанию)"
-
-msgid "Mathtext"
-msgstr "Mathtext"
-
-msgid "Mathtext (python3-matplotlib missing)"
-msgstr "Mathtext (отсутствует python3-matplotlib)"
-
-msgid "Header Icons:"
-msgstr "Иконки заголовка:"
-
-msgid "Profile Header"
-msgstr "Заголовок профиля"
-
-msgid "Always show Tasks"
-msgstr "Всегда показывать Задачи"
-
-msgid "Always show Auto Toggle"
-msgstr "Всегда показывать переключатель Авто"
-
-msgid "Show History"
-msgstr "Показать историю"
-
-msgid "History placement:"
-msgstr "Расположение истории:"
-
-msgid "Auto"
-msgstr "Авто"
-
-msgid "Header button"
-msgstr "Кнопка в заголовке"
-
-msgid "Sidebar"
-msgstr "Боковая панель"
-
-msgid ""
-"Auto shows the sidebar when it fits beside the chat. Sidebar always shows it "
-"and widens the minimum size to fit both."
-msgstr ""
-"«Авто» показывает боковую панель, если она помещается рядом с чатом. "
-"«Боковая панель» показывает её всегда и увеличивает минимальный размер, "
-"чтобы поместилось и то, и другое."
-
-msgid "Show Copy conversation"
-msgstr "Показать Копировать разговор"
-
-msgid "Show Context compaction summary"
-msgstr "Показать сводку сжатия контекста"
-
-msgid "Show New chat"
-msgstr "Показать Новый чат"
-
-msgid "Show Settings"
-msgstr "Показать Настройки"
-
-msgid "Show Pin"
-msgstr "Показать закрепление"
-
 msgid ""
 "No custom tools configured. Add a custom tool to expose your own commands to "
 "the LLM."
 msgstr ""
 "Пользовательские инструменты не настроены. Добавьте пользовательский "
 "инструмент, чтобы предоставить LLM доступ к вашим командам."
-
-msgid "AUTO"
-msgstr "АВТО"
-
-msgid "Cancel"
-msgstr "Отмена"
 
 msgid "Add Custom Tool"
 msgstr "Добавить пользовательский инструмент"
@@ -1051,43 +786,308 @@ msgstr "Сбросить на шаблон по умолчанию"
 msgid "Preview:"
 msgstr "Предпросмотр:"
 
-msgid "No tasks configured. Add a task to create reusable prompt shortcuts."
-msgstr ""
-"Нет настроенных задач. Добавьте задачу, чтобы создать многоразовые ярлыки "
-"промптов."
+msgid "Speech-to-text is not configured"
+msgstr "Распознавание речи не настроено"
 
-msgid "Add Task"
-msgstr "Добавить задачу"
+msgid "Unknown STT backend: %1"
+msgstr "Неизвестный бэкенд STT: %1"
 
-msgid "Task name"
-msgstr "Название задачи"
+msgid "Whisper CLI runner is not available"
+msgstr "Модуль запуска Whisper CLI недоступен"
 
-msgid "Prompt to send"
-msgstr "Промпт для отправки"
+msgid "Could not build Whisper command"
+msgstr "Не удалось сформировать команду Whisper"
 
-msgid "Skip approvals"
-msgstr "Пропустить подтверждения"
+msgid "STT backend does not support model listing"
+msgstr "Бэкенд STT не поддерживает получение списка моделей"
 
-msgid "Auto-submit task prompt to chat"
-msgstr "Автоматически отправлять промпт задачи в чат"
+msgid "Profile Header:"
+msgstr "Заголовок профиля:"
 
-msgid "Update Task"
-msgstr "Обновить задачу"
+msgid "Show provider and model in profile header"
+msgstr "Показывать провайдера и модель в заголовке профиля"
 
-msgid "Save Task"
-msgstr "Сохранить задачу"
+msgid "Chat Spacing: %1px"
+msgstr "Отступы чата: %1px"
 
-msgid "A task named \"%1\" already exists."
-msgstr "Задача с именем \"%1\" уже существует."
+msgid "Compact"
+msgstr "Компактный"
+
+msgid "Spacious"
+msgstr "Просторный"
+
+msgid "Chat Labels:"
+msgstr "Ярлыки чата:"
+
+msgid "User label:"
+msgstr "Ярлык пользователя:"
+
+msgid "You"
+msgstr "Вы"
+
+msgid "Assistant label:"
+msgstr "Ярлык помощника:"
+
+msgid "Assistant"
+msgstr "Ассистент"
+
+msgid "Use model name as assistant label"
+msgstr "Использовать имя модели в качестве ярлыка помощника"
+
+msgid "Chat Colors:"
+msgstr "Цвета чата:"
+
+msgid "Use custom user color"
+msgstr "Использовать пользовательский цвет"
+
+msgid "Use custom assistant color"
+msgstr "Использовать цвет помощника"
+
+msgid "UI Font:"
+msgstr "Шрифт интерфейса:"
+
+msgid "Use custom UI font"
+msgstr "Использовать пользовательский шрифт интерфейса"
+
+msgid "Code Font:"
+msgstr "Шрифт кода:"
+
+msgid "Use custom code font"
+msgstr "Использовать пользовательский шрифт кода"
+
+msgid "Thoughts Font:"
+msgstr "Шрифт размышлений:"
+
+msgid "Use custom thoughts font"
+msgstr "Использовать пользовательский шрифт размышлений"
+
+msgid "LaTeX Rendering:"
+msgstr "Рендеринг LaTeX:"
+
+msgid "Leave as TeX"
+msgstr "Оставить как TeX"
+
+msgid "Replace with Unicode (Default)"
+msgstr "Заменить на Unicode (по умолчанию)"
+
+msgid "Mathtext"
+msgstr "Mathtext"
+
+msgid "Mathtext (python3-matplotlib missing)"
+msgstr "Mathtext (отсутствует python3-matplotlib)"
+
+msgid "Header Icons:"
+msgstr "Иконки заголовка:"
+
+msgid "Profile Header"
+msgstr "Заголовок профиля"
+
+msgid "Always show Tasks"
+msgstr "Всегда показывать Задачи"
+
+msgid "Always show Auto Toggle"
+msgstr "Всегда показывать переключатель Авто"
+
+msgid "Show History"
+msgstr "Показать историю"
+
+msgid "History placement:"
+msgstr "Расположение истории:"
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "Header button"
+msgstr "Кнопка в заголовке"
+
+msgid "Sidebar"
+msgstr "Боковая панель"
 
 msgid ""
-"Tasks are reusable prompt shortcuts. Use /task <name> in chat or the toolbar "
-"button to run them. Tasks with skip approvals enabled will run tools "
-"automatically."
+"Auto shows the sidebar when it fits beside the chat. Sidebar always shows it "
+"and widens the minimum size to fit both."
 msgstr ""
-"Задачи — это многоразовые ярлыки подсказок. Используйте /task <имя> в чате "
-"или кнопку на панели инструментов для их запуска. Задачи с включённым "
-"пропуском подтверждений будут запускать инструменты автоматически."
+"«Авто» показывает боковую панель, если она помещается рядом с чатом. "
+"«Боковая панель» показывает её всегда и увеличивает минимальный размер, "
+"чтобы поместилось и то, и другое."
+
+msgid "Show Copy conversation"
+msgstr "Показать Копировать разговор"
+
+msgid "Show Context compaction summary"
+msgstr "Показать сводку сжатия контекста"
+
+msgid "Show New chat"
+msgstr "Показать Новый чат"
+
+msgid "Show Settings"
+msgstr "Показать Настройки"
+
+msgid "Show Pin"
+msgstr "Показать закрепление"
+
+msgid "New chat"
+msgstr "Новый чат"
+
+msgid "Today"
+msgstr "Сегодня"
+
+msgid "Yesterday"
+msgstr "Вчера"
+
+msgid "Previous 7 days"
+msgstr "Последние 7 дней"
+
+msgid "Older"
+msgstr "Ранее"
+
+msgid "No recent chats"
+msgstr "Нет недавних чатов"
+
+msgid "Open history folder..."
+msgstr "Открыть папку истории…"
+
+msgid "Clear all history..."
+msgstr "Очистить всю историю…"
+
+msgid "Tool Request: %1"
+msgstr "Запрос инструмента: %1"
+
+msgid "Validating command against its justification…"
+msgstr "Проверка команды на соответствие обоснованию…"
+
+msgid " (by %1)"
+msgstr " (от %1)"
+
+msgid " confidence %1"
+msgstr " уверенность %1"
+
+#, javascript-format
+msgid "Validated: matches justification%1%2"
+msgstr "Проверено: соответствует обоснованию%1%2"
+
+msgid "Command does not match its justification."
+msgstr "Команда не соответствует своему обоснованию."
+
+msgid "Justification: %1"
+msgstr "Обоснование: %1"
+
+msgid "Deny"
+msgstr "Отклонить"
+
+msgid "Approve"
+msgstr "Одобрить"
+
+msgid ""
+"Execute a shell command on the user's system and return its output. "
+"Guidelines:\n"
+"- Use `pkexec` instead of `sudo` for any command requiring superuser "
+"privileges.\n"
+"- Chain steps with `&&`.\n"
+"- Commands run non-interactively. Never use commands that wait for user "
+"input (like `read`).\n"
+"- Use `kdialog` if you need to prompt the user for input or show a message "
+"box (e.g., `kdialog --inputbox \"Prompt\"`).\n"
+"- NEVER install packages, modify system configuration, reboot, or take any "
+"action that alters the system or disrupts the user without explicit "
+"permission.\n"
+"- When permission is needed, ask the user in plain text first.\n"
+"- For auto-run tools: Be conservative and prefer read-only commands. If an "
+"action is potentially disruptive, describe it in plain text and wait for "
+"explicit user approval before calling the tool.\n"
+"- You MUST prefer other, more specific tools (like plm_read_file, "
+"plm_write_file, plm_search_files, etc.) if they can accomplish the task. "
+"Only use this tool if no other tool is suitable."
+msgstr ""
+"Выполняет команду оболочки в системе пользователя и возвращает ее вывод. "
+"Рекомендации:\n"
+"- Используйте `pkexec` вместо `sudo` для любых команд, требующих прав "
+"суперпользователя.\n"
+"- Объединяйте шаги с помощью `&&`.\n"
+"- Команды выполняются неинтерактивно. Никогда не используйте команды, "
+"ожидающие ввода данных пользователем (например, `read`).\n"
+"- Используйте `kdialog`, если вам нужно запросить ввод данных у пользователя "
+"или показать диалоговое окно (например, `kdialog --inputbox \"Запрос\"`).\n"
+"- НИКОГДА не устанавливайте пакеты, не изменяйте конфигурацию системы, не "
+"перезагружайте компьютер и не предпринимайте никаких действий, изменяющих "
+"систему или мешающих работе пользователя, без явного разрешения.\n"
+"- Когда требуется разрешение, сначала спросите пользователя простым "
+"текстом.\n"
+"- Для автоматически запускаемых инструментов: Будьте осторожны и отдавайте "
+"предпочтение командам только для чтения. Если действие потенциально "
+"деструктивно, опишите его простым текстом и дождитесь явного одобрения "
+"пользователя перед вызовом инструмента.\n"
+"- Вы ДОЛЖНЫ отдавать предпочтение другим, более специализированным "
+"инструментам (таким как plm_read_file, plm_write_file, plm_search_files и т. "
+"д.), если они могут выполнить задачу. Используйте этот инструмент только в "
+"том случае, если ни один другой не подходит."
+
+msgid ""
+"Read the contents of a file at the specified path. Access is restricted to "
+"allowed directories."
+msgstr ""
+"Считывает содержимое файла по указанному пути. Доступ ограничен разрешенными "
+"каталогами."
+
+msgid ""
+"Write content to a file at the specified path. Access is restricted to "
+"allowed directories."
+msgstr ""
+"Записывает содержимое в файл по указанному пути. Доступ ограничен "
+"разрешенными каталогами."
+
+msgid ""
+"List the contents of a directory. Access is restricted to allowed "
+"directories."
+msgstr ""
+"Отображает список содержимого каталога. Доступ ограничен разрешенными "
+"каталогами."
+
+msgid "Search for a pattern within files in a directory (recursive)."
+msgstr "Ищет шаблон внутри файлов в каталоге (рекурсивно)."
+
+msgid "Perform an HTTP GET request to a URL and return the response content."
+msgstr "Выполняет HTTP-запрос GET к URL-адресу и возвращает содержимое ответа."
+
+msgid "Perform an HTTP request (POST, PUT, etc.) to a URL."
+msgstr "Выполняет HTTP-запрос (POST, PUT и т. д.) к URL-адресу."
+
+msgid "Get the current content of the system clipboard."
+msgstr "Получает текущее содержимое системного буфера обмена."
+
+msgid "Set the content of the system clipboard."
+msgstr "Задает содержимое системного буфера обмена."
+
+msgid "Show a system notification."
+msgstr "Показывает системное уведомление."
+
+msgid "Open a URL in the default application (e.g., web browser)."
+msgstr ""
+"Открывает URL-адрес в приложении по умолчанию (например, в веб-браузере)."
+
+msgid ""
+"Perform a web search to find current information, news, or specific facts."
+msgstr ""
+"Выполняет поиск в Интернете для поиска актуальной информации, новостей или "
+"конкретных фактов."
+
+msgid ""
+"Restore the full verbatim text and tool outputs of previously compacted "
+"messages by specifying the start and end message IDs from a cited message "
+"range."
+msgstr ""
+"Восстановить полный дословный текст и результаты работы инструментов ранее "
+"сжатых сообщений, указав начальный и конечный ID сообщений из цитируемого "
+"диапазона сообщений."
+
+msgid ""
+"Your justification is verified against the command before it runs, and the "
+"command is checked for shell syntax errors; commands that fail either check "
+"are rejected."
+msgstr ""
+"Ваше обоснование проверяется на соответствие команде перед её запуском, а "
+"команда проверяется на синтаксические ошибки shell; команды, не прошедшие "
+"любую из проверок, отклоняются."
 
 msgid "Loaded %1 skill"
 msgstr "Загружен %1 навык"
@@ -1166,15 +1166,6 @@ msgstr ""
 "Модель загрузила инструкции этого навыка в контекст перед выполнением "
 "действий."
 
-msgid "Code"
-msgstr "Код"
-
-msgid "Copied"
-msgstr "Скопировано"
-
-msgid "Copy code"
-msgstr "Копировать код"
-
 msgid "Stop command"
 msgstr "Остановить команду"
 
@@ -1186,6 +1177,15 @@ msgstr "Свернуть результат"
 
 msgid "Copy output"
 msgstr "Скопировать вывод"
+
+msgid "Code"
+msgstr "Код"
+
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "Copy code"
+msgstr "Копировать код"
 
 msgid "Context Compaction"
 msgstr "Сжатие контекста"
@@ -1310,283 +1310,6 @@ msgstr "Проверить соединение для сжатия"
 msgid "Model Summary Response:"
 msgstr "Ответ модели со сводкой:"
 
-msgid "Failed to fetch gcloud token (exit %1): %2"
-msgstr "Не удалось получить токен gcloud (выход %1): %2"
-
-msgid "New Profile"
-msgstr "Новый профиль"
-
-msgid "%1 (Copy)"
-msgstr "%1 (Копия)"
-
-msgid "Profile:"
-msgstr "Профиль:"
-
-msgid "Rename Profile"
-msgstr "Переименовать профиль"
-
-msgid "Duplicate Profile"
-msgstr "Дублировать профиль"
-
-msgid "Delete Profile"
-msgstr "Удалить профиль"
-
-msgid "Profile Name"
-msgstr "Название профиля"
-
-msgid "Rename"
-msgstr "Переименовать"
-
-msgid "Adapter:"
-msgstr "Адаптер:"
-
-msgid "Exa does not support tool use"
-msgstr "Exa не поддерживает использование инструментов"
-
-msgid ""
-"Decisions profiles evaluate each message once and reply with a verdict and "
-"confidence. They have no conversation memory, system prompt, or tools. They "
-"can also be selected as the Command Validator in Tools settings."
-msgstr ""
-"Профили Decisions оценивают каждое сообщение один раз и отвечают вердиктом и "
-"уверенностью. У них нет памяти диалога, системного промпта и инструментов. "
-"Их также можно выбрать в качестве валидатора команд в настройках "
-"инструментов."
-
-msgid "Platform:"
-msgstr "Платформа:"
-
-msgid "Google AI Studio"
-msgstr "Google AI Studio"
-
-msgid "Google Cloud Agent Platform (Vertex AI)"
-msgstr "Google Cloud Agent Platform (Vertex AI)"
-
-msgid "Authentication:"
-msgstr "Аутентификация:"
-
-msgid "API Key (Express Mode)"
-msgstr "Ключ API (Экспресс-режим)"
-
-msgid "Google Cloud CLI (gcloud)"
-msgstr "Google Cloud CLI (gcloud)"
-
-msgid ""
-"gcloud CLI not found. Please install it to use this authentication method."
-msgstr ""
-"gcloud CLI не найден. Пожалуйста, установите его для использования этого "
-"метода аутентификации."
-
-msgid "API Variant:"
-msgstr "Вариант API:"
-
-msgid "Legacy (generateContent)"
-msgstr "Устаревший (generateContent)"
-
-msgid "Interactions API (Stateful)"
-msgstr "API Interactions (с состоянием)"
-
-msgid "Project ID:"
-msgstr "ID проекта:"
-
-msgid "Location:"
-msgstr "Расположение:"
-
-msgid "Provider:"
-msgstr "Провайдер:"
-
-msgid "API Endpoint:"
-msgstr "API-эндпоинт:"
-
-msgid "Model:"
-msgstr "Модель:"
-
-msgid "API Key:"
-msgstr "API-ключ:"
-
-msgid "Paste short-lived access token"
-msgstr "Вставить временный токен доступа"
-
-msgid "Paste OpenCode API key"
-msgstr "Вставить API-ключ OpenCode"
-
-msgid "Optional - for OpenAI, etc."
-msgstr "Опционально — для OpenAI и др."
-
-msgid "Stored in KDE Wallet"
-msgstr "Хранится в KDE Wallet"
-
-msgid "KDE Wallet unavailable — key stored in config file"
-msgstr "KDE Wallet недоступен — ключ сохранён в файле конфигурации"
-
-#, javascript-format
-msgid "Temperature: %1%"
-msgstr "Температура: %1%"
-
-msgid "Precise"
-msgstr "Точный"
-
-msgid "Creative"
-msgstr "Креативный"
-
-msgid "Max Tokens:"
-msgstr "Макс. токенов:"
-
-msgid "Thinking:"
-msgstr "Размышление:"
-
-msgid "Off"
-msgstr "Выкл"
-
-msgid "Low"
-msgstr "Низкий"
-
-msgid "Medium"
-msgstr "Средний"
-
-msgid "High"
-msgstr "Высокий"
-
-msgid "Send reasoning via model_options"
-msgstr "Отправлять рассуждение через model_options"
-
-msgid ""
-"Send reasoning_effort inside model_options instead of at the top level. Only "
-"enable for gateways that require it."
-msgstr "Отправлять reasoning_effort внутри model_options, а не на верхнем уровне. Включайте только для шлюзов, которые этого требуют."
-
-msgid "Thinking budget:"
-msgstr "Бюджет размышления:"
-
-msgid "Show thoughts in chat (collapsible)"
-msgstr "Показывать размышления в чате (сворачиваемые)"
-
-msgid ""
-"When enabled, the model's reasoning is shown above each reply with a "
-"collapsible header. Round-trip of signed thoughts to the API still happens "
-"regardless of this setting."
-msgstr ""
-"При включении рассуждения модели показываются над каждым ответом в "
-"сворачиваемом заголовке. Отправка подписанных размышлений в API всё равно "
-"происходит независимо от этой настройки."
-
-msgid "Use Responses API"
-msgstr "Использовать Responses API"
-
-msgid ""
-"Use /v1/responses instead of /v1/chat/completions. Auto-set for presets that "
-"use it."
-msgstr "Использовать /v1/responses вместо /v1/chat/completions. Включается автоматически для предустановок, которые его используют."
-
-msgid "Attribute requests to PlasmaLLM"
-msgstr "Указывать PlasmaLLM в запросах"
-
-msgid ""
-"Sends only the PlasmaLLM app name and URL to supported providers. No "
-"conversation data is shared."
-msgstr "Отправляет поддерживаемым провайдерам только название и URL приложения PlasmaLLM. Данные переписки не передаются."
-
-msgid ""
-"Sends only the app name and URL to supported providers. Nothing about your "
-"conversations is shared."
-msgstr "Отправляет поддерживаемым провайдерам только название и URL приложения. Никакие сведения о ваших беседах не передаются."
-
-msgid "Attachments:"
-msgstr "Вложения:"
-
-msgid "Resize image attachments"
-msgstr "Изменять размер изображений во вложениях"
-
-msgid ""
-"Resizes large image attachments to fit within 800x600 before sending, "
-"reducing upload size and context tokens."
-msgstr ""
-"Изменяет размер больших изображений во вложениях до 800x600 перед отправкой, "
-"уменьшая размер загрузки и количество токенов контекста."
-
-msgid "Chat History:"
-msgstr "История чата:"
-
-msgid "Auto-save chat history"
-msgstr "Автосохранение истории чата"
-
-msgid "Saves to ~/.local/share/plasmallm/chats/"
-msgstr "Сохраняет в ~/.local/share/plasmallm/chats/"
-
-msgid "Notifications:"
-msgstr "Уведомления:"
-
-msgid "Show notifications when minimized"
-msgstr "Показывать уведомления при сворачивании"
-
-msgid ""
-"Show system notifications for incoming messages and tool calls when the chat "
-"window is minimized or closed."
-msgstr ""
-"Показывать системные уведомления о входящих сообщениях и вызовах "
-"инструментов, когда окно чата свернуто или закрыто."
-
-msgid "Save format:"
-msgstr "Формат сохранения:"
-
-msgid "Plain text (.txt)"
-msgstr "Обычный текст (.txt)"
-
-msgid "Structured (.jsonl)"
-msgstr "Структурированный (.jsonl)"
-
-msgid "Open the folder where chat histories are saved"
-msgstr "Открыть папку, в которой сохраняется история чатов"
-
-msgid "Summarize chats:"
-msgstr "Резюмировать чаты:"
-
-msgid "First message only"
-msgstr "Только первое сообщение"
-
-msgid "Re-summarize as the chat grows"
-msgstr "Обновлять резюме по мере роста чата"
-
-msgid "Re-summarize every:"
-msgstr "Обновлять резюме каждые:"
-
-msgid "user message (every message)"
-msgstr "сообщение пользователя (каждое сообщение)"
-
-msgid "user messages"
-msgstr "сообщений пользователя"
-
-msgid "Summary profile:"
-msgstr "Профиль для резюме:"
-
-msgid ""
-"Sends the first message and the start of recent ones to the chosen profile "
-"to title chats in history."
-msgstr ""
-"Отправляет первое сообщение и начало последних сообщений выбранному профилю, "
-"чтобы дать чатам названия в истории."
-
-msgid "Needs auto-saved history in the Structured (.jsonl) format."
-msgstr "Требуется автосохранение истории в структурированном формате (.jsonl)."
-
-msgid "Auto-clear:"
-msgstr "Автоочистка:"
-
-msgid "Disabled"
-msgstr "Отключено"
-
-msgid "Instant (always clear when panel opens)"
-msgstr "Мгновенно (всегда очищать при открытии панели)"
-
-msgid "After"
-msgstr "Через"
-
-msgid "seconds"
-msgstr "секунд"
-
-msgid "minutes"
-msgstr "минут"
-
 msgid "Speech to Text"
 msgstr "Распознавание речи"
 
@@ -1696,8 +1419,14 @@ msgstr "Транскрибатор"
 msgid "STT backend:"
 msgstr "Бэкенд STT:"
 
+msgid "Provider:"
+msgstr "Провайдер:"
+
 msgid "Endpoint:"
 msgstr "Эндпоинт:"
+
+msgid "Model:"
+msgstr "Модель:"
 
 msgid "Fetch STT models"
 msgstr "Получить модели STT"
@@ -1783,129 +1512,6 @@ msgstr "Необязательно, например ru или en (пусто = 
 
 msgid "Max recording (seconds):"
 msgstr "Макс. время записи (секунды):"
-
-msgid "Testing command validation with '%1'…"
-msgstr "Проверка валидации команд с '%1'…"
-
-msgid "Validation test failed: %1"
-msgstr "Тест проверки не пройден: %1"
-
-msgid "Validator rejected the sample command: %1"
-msgstr "Валидатор отклонил образец команды: %1"
-
-msgid "n/a"
-msgstr "н/д"
-
-msgid "Validator accepted the sample command (confidence %1)."
-msgstr "Валидатор принял образец команды (уверенность %1)."
-
-msgid "General Tool Settings"
-msgstr "Общие настройки инструментов"
-
-msgid "System state:"
-msgstr "Состояние системы:"
-
-msgid "Enable Tools"
-msgstr "Включить инструменты"
-
-msgid "Master switch for all tool-calling functionality."
-msgstr "Главный переключатель для всех функций вызова инструментов."
-
-msgid "Desktop Automation:"
-msgstr "Автоматизация рабочего стола:"
-
-msgid "Allows the LLM to request a session to see and drive your desktop."
-msgstr ""
-"Позволяет LLM запрашивать сеанс для просмотра и управления вашим рабочим "
-"столом."
-
-msgid "Enable Desktop Automation"
-msgstr "Включить автоматизацию рабочего стола"
-
-msgid ""
-"Enable Desktop Automation (requires <a href=\"https://github.com/"
-"joshuaeroman/plasmallm-desktop-driver\">driver</a>)"
-msgstr ""
-"Включить автоматизацию рабочего стола (требуется <a href=\"https://"
-"github.com/joshuaeroman/plasmallm-desktop-driver\">драйвер</a>)"
-
-msgid "Path whitelist:"
-msgstr "Белый список путей:"
-
-msgid "Add path, e.g. $HOME/projects, /tmp"
-msgstr "Добавить путь, напр. $HOME/projects, /tmp"
-
-msgid ""
-"Whitelist applies to file-system tools (read, write, list, search). Note: "
-"'plm_run_command' is not restricted by this list."
-msgstr ""
-"Белый список применяется к инструментам файловой системы (чтение, запись, "
-"список, поиск). Примечание: 'plm_run_command' не ограничен этим списком."
-
-msgid "Max read size:"
-msgstr "Макс. размер чтения:"
-
-msgid "Max write size:"
-msgstr "Макс. размер записи:"
-
-msgid "Max HTTP response:"
-msgstr "Макс. HTTP-ответ:"
-
-msgid "Max tool loop depth:"
-msgstr "Максимальная глубина цикла инструментов:"
-
-msgid "steps"
-msgstr "шагов"
-
-msgid "Note: This limit does not apply to desktop automation sessions."
-msgstr ""
-"Примечание: Это ограничение не применяется к сеансам автоматизации рабочего "
-"стола."
-
-msgid "Native Adapter Features"
-msgstr "Встроенные функции адаптера"
-
-msgid "Google Search:"
-msgstr "Google Поиск:"
-
-msgid "Enable Native Google Search Grounding"
-msgstr "Включить нативную привязку Google Search"
-
-msgid ""
-"Use Gemini's built-in Google Search for grounding. This overrides the "
-"standard web search tool."
-msgstr ""
-"Использовать встроенный Google Поиск Gemini для привязки. Это переопределяет "
-"стандартный инструмент веб-поиска."
-
-msgid "Code Execution:"
-msgstr "Выполнение кода:"
-
-msgid "Enable Native Python Code Execution"
-msgstr "Включить нативное выполнение кода Python"
-
-msgid ""
-"Allow Gemini to write and execute Python code in a secure server-side "
-"sandbox."
-msgstr ""
-"Разрешить Gemini писать и выполнять код Python в безопасной серверной "
-"песочнице."
-
-msgid ""
-"Combining Native tools with commands requires a newer model. Your currently "
-"selected model (%1) may encounter errors."
-msgstr ""
-"Объединение встроенных инструментов с командами требует более новой модели. "
-"Текущая выбранная модель (%1) может столкнуться с ошибками."
-
-msgid "Individual Tools"
-msgstr "Отдельные инструменты"
-
-msgid "Prompt Instructions:"
-msgstr "Инструкции промпта:"
-
-msgid "Reset"
-msgstr "Сбросить"
 
 msgid "Text to Speech"
 msgstr "Синтез речи"
@@ -2027,6 +1633,9 @@ msgstr "Необязательный код ISO, напр. en, de, fr"
 msgid "Provider preset:"
 msgstr "Предустановка провайдера:"
 
+msgid "API Endpoint:"
+msgstr "API-эндпоинт:"
+
 msgid "Show/hide key"
 msgstr "Показать/скрыть ключ"
 
@@ -2067,6 +1676,132 @@ msgstr ""
 
 msgid "Test Voice"
 msgstr "Проверить голос"
+
+msgid "Testing command validation with '%1'…"
+msgstr "Проверка валидации команд с '%1'…"
+
+msgid "Validation test failed: %1"
+msgstr "Тест проверки не пройден: %1"
+
+msgid "Validator rejected the sample command: %1"
+msgstr "Валидатор отклонил образец команды: %1"
+
+msgid "n/a"
+msgstr "н/д"
+
+msgid "Validator accepted the sample command (confidence %1)."
+msgstr "Валидатор принял образец команды (уверенность %1)."
+
+msgid "General Tool Settings"
+msgstr "Общие настройки инструментов"
+
+msgid "System state:"
+msgstr "Состояние системы:"
+
+msgid "Enable Tools"
+msgstr "Включить инструменты"
+
+msgid "Master switch for all tool-calling functionality."
+msgstr "Главный переключатель для всех функций вызова инструментов."
+
+msgid "Exa does not support tool use"
+msgstr "Exa не поддерживает использование инструментов"
+
+msgid "Desktop Automation:"
+msgstr "Автоматизация рабочего стола:"
+
+msgid "Allows the LLM to request a session to see and drive your desktop."
+msgstr ""
+"Позволяет LLM запрашивать сеанс для просмотра и управления вашим рабочим "
+"столом."
+
+msgid "Enable Desktop Automation"
+msgstr "Включить автоматизацию рабочего стола"
+
+msgid ""
+"Enable Desktop Automation (requires <a href=\"https://github.com/"
+"joshuaeroman/plasmallm-desktop-driver\">driver</a>)"
+msgstr ""
+"Включить автоматизацию рабочего стола (требуется <a href=\"https://"
+"github.com/joshuaeroman/plasmallm-desktop-driver\">драйвер</a>)"
+
+msgid "Path whitelist:"
+msgstr "Белый список путей:"
+
+msgid "Add path, e.g. $HOME/projects, /tmp"
+msgstr "Добавить путь, напр. $HOME/projects, /tmp"
+
+msgid ""
+"Whitelist applies to file-system tools (read, write, list, search). Note: "
+"'plm_run_command' is not restricted by this list."
+msgstr ""
+"Белый список применяется к инструментам файловой системы (чтение, запись, "
+"список, поиск). Примечание: 'plm_run_command' не ограничен этим списком."
+
+msgid "Max read size:"
+msgstr "Макс. размер чтения:"
+
+msgid "Max write size:"
+msgstr "Макс. размер записи:"
+
+msgid "Max HTTP response:"
+msgstr "Макс. HTTP-ответ:"
+
+msgid "Max tool loop depth:"
+msgstr "Максимальная глубина цикла инструментов:"
+
+msgid "steps"
+msgstr "шагов"
+
+msgid "Note: This limit does not apply to desktop automation sessions."
+msgstr ""
+"Примечание: Это ограничение не применяется к сеансам автоматизации рабочего "
+"стола."
+
+msgid "Native Adapter Features"
+msgstr "Встроенные функции адаптера"
+
+msgid "Google Search:"
+msgstr "Google Поиск:"
+
+msgid "Enable Native Google Search Grounding"
+msgstr "Включить нативную привязку Google Search"
+
+msgid ""
+"Use Gemini's built-in Google Search for grounding. This overrides the "
+"standard web search tool."
+msgstr ""
+"Использовать встроенный Google Поиск Gemini для привязки. Это переопределяет "
+"стандартный инструмент веб-поиска."
+
+msgid "Code Execution:"
+msgstr "Выполнение кода:"
+
+msgid "Enable Native Python Code Execution"
+msgstr "Включить нативное выполнение кода Python"
+
+msgid ""
+"Allow Gemini to write and execute Python code in a secure server-side "
+"sandbox."
+msgstr ""
+"Разрешить Gemini писать и выполнять код Python в безопасной серверной "
+"песочнице."
+
+msgid ""
+"Combining Native tools with commands requires a newer model. Your currently "
+"selected model (%1) may encounter errors."
+msgstr ""
+"Объединение встроенных инструментов с командами требует более новой модели. "
+"Текущая выбранная модель (%1) может столкнуться с ошибками."
+
+msgid "Individual Tools"
+msgstr "Отдельные инструменты"
+
+msgid "Prompt Instructions:"
+msgstr "Инструкции промпта:"
+
+msgid "Reset"
+msgstr "Сбросить"
 
 msgid "Approve the pending tool request"
 msgstr "Одобрить ожидающий запрос инструмента"
@@ -2109,6 +1844,9 @@ msgstr "Список обнаруженных навыков и их стату�
 
 msgid "Run a saved task (/task <name>)"
 msgstr "Выполнить сохранённую задачу (/task <name>)"
+
+msgid "Show or set thinking effort (/thinking <level>)"
+msgstr "Показать или задать уровень размышления (/thinking <level>)"
 
 msgid "Toggle Drive Desktop mode (starts handshake and auto mode)"
 msgstr ""
@@ -2261,6 +1999,9 @@ msgstr "Напишите сообщение…"
 msgid "Initializing…"
 msgstr "Инициализация…"
 
+msgid "Thinking: %1"
+msgstr "Размышление: %1"
+
 msgid "Attach file or image"
 msgstr "Прикрепить файл или изображение"
 
@@ -2299,6 +2040,284 @@ msgstr "Остановить чтение вслух"
 
 msgid "Drop files here to attach"
 msgstr "Перетащите файлы сюда для прикрепления"
+
+msgid "Failed to fetch gcloud token (exit %1): %2"
+msgstr "Не удалось получить токен gcloud (выход %1): %2"
+
+msgid "New Profile"
+msgstr "Новый профиль"
+
+msgid "%1 (Copy)"
+msgstr "%1 (Копия)"
+
+msgid "Profile:"
+msgstr "Профиль:"
+
+msgid "Rename Profile"
+msgstr "Переименовать профиль"
+
+msgid "Duplicate Profile"
+msgstr "Дублировать профиль"
+
+msgid "Delete Profile"
+msgstr "Удалить профиль"
+
+msgid "Profile Name"
+msgstr "Название профиля"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Adapter:"
+msgstr "Адаптер:"
+
+msgid ""
+"Decisions profiles evaluate each message once and reply with a verdict and "
+"confidence. They have no conversation memory, system prompt, or tools. They "
+"can also be selected as the Command Validator in Tools settings."
+msgstr ""
+"Профили Decisions оценивают каждое сообщение один раз и отвечают вердиктом и "
+"уверенностью. У них нет памяти диалога, системного промпта и инструментов. "
+"Их также можно выбрать в качестве валидатора команд в настройках "
+"инструментов."
+
+msgid "Platform:"
+msgstr "Платформа:"
+
+msgid "Google AI Studio"
+msgstr "Google AI Studio"
+
+msgid "Google Cloud Agent Platform (Vertex AI)"
+msgstr "Google Cloud Agent Platform (Vertex AI)"
+
+msgid "Authentication:"
+msgstr "Аутентификация:"
+
+msgid "API Key (Express Mode)"
+msgstr "Ключ API (Экспресс-режим)"
+
+msgid "Google Cloud CLI (gcloud)"
+msgstr "Google Cloud CLI (gcloud)"
+
+msgid ""
+"gcloud CLI not found. Please install it to use this authentication method."
+msgstr ""
+"gcloud CLI не найден. Пожалуйста, установите его для использования этого "
+"метода аутентификации."
+
+msgid "API Variant:"
+msgstr "Вариант API:"
+
+msgid "Legacy (generateContent)"
+msgstr "Устаревший (generateContent)"
+
+msgid "Interactions API (Stateful)"
+msgstr "API Interactions (с состоянием)"
+
+msgid "Project ID:"
+msgstr "ID проекта:"
+
+msgid "Location:"
+msgstr "Расположение:"
+
+msgid "API Key:"
+msgstr "API-ключ:"
+
+msgid "Paste short-lived access token"
+msgstr "Вставить временный токен доступа"
+
+msgid "Paste OpenCode API key"
+msgstr "Вставить API-ключ OpenCode"
+
+msgid "Optional - for OpenAI, etc."
+msgstr "Опционально — для OpenAI и др."
+
+msgid "Stored in KDE Wallet"
+msgstr "Хранится в KDE Wallet"
+
+msgid "KDE Wallet unavailable — key stored in config file"
+msgstr "KDE Wallet недоступен — ключ сохранён в файле конфигурации"
+
+msgid "Thinking:"
+msgstr "Размышление:"
+
+msgid "Send reasoning via model_options"
+msgstr "Отправлять рассуждение через model_options"
+
+msgid ""
+"Send reasoning_effort inside model_options instead of at the top level. Only "
+"enable for gateways that require it."
+msgstr ""
+"Отправлять reasoning_effort внутри model_options, а не на верхнем уровне. "
+"Включайте только для шлюзов, которые этого требуют."
+
+msgid "Thinking budget:"
+msgstr "Бюджет размышления:"
+
+msgid "Show thoughts in chat (collapsible)"
+msgstr "Показывать размышления в чате (сворачиваемые)"
+
+msgid ""
+"When enabled, the model's reasoning is shown above each reply with a "
+"collapsible header. Round-trip of signed thoughts to the API still happens "
+"regardless of this setting."
+msgstr ""
+"При включении рассуждения модели показываются над каждым ответом в "
+"сворачиваемом заголовке. Отправка подписанных размышлений в API всё равно "
+"происходит независимо от этой настройки."
+
+msgid "Attribute requests to PlasmaLLM"
+msgstr "Указывать PlasmaLLM в запросах"
+
+msgid ""
+"Sends only the PlasmaLLM app name and URL to supported providers. No "
+"conversation data is shared."
+msgstr ""
+"Отправляет поддерживаемым провайдерам только название и URL приложения "
+"PlasmaLLM. Данные переписки не передаются."
+
+msgid ""
+"Sends only the app name and URL to supported providers. Nothing about your "
+"conversations is shared."
+msgstr ""
+"Отправляет поддерживаемым провайдерам только название и URL приложения. "
+"Никакие сведения о ваших беседах не передаются."
+
+msgid "Advanced"
+msgstr "Дополнительно"
+
+#, javascript-format
+msgid "Temperature: %1%"
+msgstr "Температура: %1%"
+
+msgid "Temperature:"
+msgstr "Температура:"
+
+msgid "Override temperature"
+msgstr "Переопределить температуру"
+
+msgid ""
+"When unchecked, temperature is omitted so the provider uses its model "
+"default. Many modern reasoning models reject explicit temperature values."
+msgstr "Если флажок снят, температура не передаётся, и провайдер использует значение модели по умолчанию. Многие современные модели с рассуждением отклоняют явные значения температуры."
+
+msgid "Precise"
+msgstr "Точный"
+
+msgid "Creative"
+msgstr "Креативный"
+
+msgid "Max Tokens:"
+msgstr "Макс. токенов:"
+
+msgid "Use Responses API"
+msgstr "Использовать Responses API"
+
+msgid ""
+"Use /v1/responses instead of /v1/chat/completions. Auto-set for presets that "
+"use it."
+msgstr ""
+"Использовать /v1/responses вместо /v1/chat/completions. Включается "
+"автоматически для предустановок, которые его используют."
+
+msgid "Attachments:"
+msgstr "Вложения:"
+
+msgid "Resize image attachments"
+msgstr "Изменять размер изображений во вложениях"
+
+msgid ""
+"Resizes large image attachments to fit within 800x600 before sending, "
+"reducing upload size and context tokens."
+msgstr ""
+"Изменяет размер больших изображений во вложениях до 800x600 перед отправкой, "
+"уменьшая размер загрузки и количество токенов контекста."
+
+msgid "Chat History:"
+msgstr "История чата:"
+
+msgid "Auto-save chat history"
+msgstr "Автосохранение истории чата"
+
+msgid "Saves to ~/.local/share/plasmallm/chats/"
+msgstr "Сохраняет в ~/.local/share/plasmallm/chats/"
+
+msgid "Notifications:"
+msgstr "Уведомления:"
+
+msgid "Show notifications when minimized"
+msgstr "Показывать уведомления при сворачивании"
+
+msgid ""
+"Show system notifications for incoming messages and tool calls when the chat "
+"window is minimized or closed."
+msgstr ""
+"Показывать системные уведомления о входящих сообщениях и вызовах "
+"инструментов, когда окно чата свернуто или закрыто."
+
+msgid "Save format:"
+msgstr "Формат сохранения:"
+
+msgid "Plain text (.txt)"
+msgstr "Обычный текст (.txt)"
+
+msgid "Structured (.jsonl)"
+msgstr "Структурированный (.jsonl)"
+
+msgid "Open the folder where chat histories are saved"
+msgstr "Открыть папку, в которой сохраняется история чатов"
+
+msgid "Summarize chats:"
+msgstr "Резюмировать чаты:"
+
+msgid "Off"
+msgstr "Выкл"
+
+msgid "First message only"
+msgstr "Только первое сообщение"
+
+msgid "Re-summarize as the chat grows"
+msgstr "Обновлять резюме по мере роста чата"
+
+msgid "Re-summarize every:"
+msgstr "Обновлять резюме каждые:"
+
+msgid "user message (every message)"
+msgstr "сообщение пользователя (каждое сообщение)"
+
+msgid "user messages"
+msgstr "сообщений пользователя"
+
+msgid "Summary profile:"
+msgstr "Профиль для резюме:"
+
+msgid ""
+"Sends the first message and the start of recent ones to the chosen profile "
+"to title chats in history."
+msgstr ""
+"Отправляет первое сообщение и начало последних сообщений выбранному профилю, "
+"чтобы дать чатам названия в истории."
+
+msgid "Needs auto-saved history in the Structured (.jsonl) format."
+msgstr "Требуется автосохранение истории в структурированном формате (.jsonl)."
+
+msgid "Auto-clear:"
+msgstr "Автоочистка:"
+
+msgid "Disabled"
+msgstr "Отключено"
+
+msgid "Instant (always clear when panel opens)"
+msgstr "Мгновенно (всегда очищать при открытии панели)"
+
+msgid "After"
+msgstr "Через"
+
+msgid "seconds"
+msgstr "секунд"
+
+msgid "minutes"
+msgstr "минут"
 
 msgid ""
 "Internal scheme for API keys has been migrated. If your key is now missing "
@@ -2459,6 +2478,28 @@ msgstr "Нет кэшированных моделей. Используйте *
 msgid "Switched to model: **%1**"
 msgstr "Переключено на модель: **%1**"
 
+msgid "Thinking effort is not supported for the current model."
+msgstr "Уровень размышления не поддерживается текущей моделью."
+
+msgid ""
+"Current thinking effort: **%1**\n"
+"\n"
+"Available levels: %2\n"
+"\n"
+"Type `/thinking <level>` to change."
+msgstr ""
+"Текущий уровень размышления: **%1**\n"
+"\n"
+"Доступные уровни: %2\n"
+"\n"
+"Введите `/thinking <level>`, чтобы изменить."
+
+msgid "Unsupported thinking level `%1`. Available: %2"
+msgstr "Неподдерживаемый уровень размышления `%1`. Доступно: %2"
+
+msgid "Thinking effort set to: **%1**"
+msgstr "Уровень размышления установлен: **%1**"
+
 msgid "No tasks configured. Add tasks in Settings."
 msgstr "Нет настроенных задач. Добавьте задачи в настройках."
 
@@ -2561,6 +2602,15 @@ msgstr "Инструменты"
 
 msgid "Custom Tools"
 msgstr "Пользовательские инструменты"
+
+#~ msgid "Low"
+#~ msgstr "Низкий"
+
+#~ msgid "Medium"
+#~ msgstr "Средний"
+
+#~ msgid "High"
+#~ msgstr "Высокий"
 
 #~ msgid ""
 #~ "Some gateways (for example Hermes Agent) read reasoning from "

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PlasmaLLM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:41-0500\n"
+"POT-Creation-Date: 2026-12-29 19:14-0500\n"
 "PO-Revision-Date: 2026-04-07 21:00-0400\n"
 "Last-Translator: Claude (machine translation)\n"
 "Language-Team: Norwegian Bokmål\n"
@@ -17,14 +17,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Color button"
-msgstr "Fargeknapp"
-
-msgid "Current color is %1. This button will open a color chooser dialog."
-msgstr "Gjeldende farge er %1. Denne knappen vil åpne en fargevelgerdialog."
-
-msgid "Current color is %1."
-msgstr "Gjeldende farge er %1."
+msgid ""
+"Decisions models cannot generate chat text. Use it as your active profile "
+"for single-shot evaluations, or select it as the Command Validator profile "
+"in Tools settings."
+msgstr ""
+"Decisions-modeller kan ikke generere chattekst. Bruk den som aktiv profil "
+"for enkeltvurderinger, eller velg den som profil for kommandovalidatoren i "
+"verktøyinnstillingene."
 
 msgid "Request timed out after 30 seconds"
 msgstr "Forespørsel tidsavbrutt etter 30 sekunder"
@@ -32,17 +32,8 @@ msgstr "Forespørsel tidsavbrutt etter 30 sekunder"
 msgid "Failed to parse models: %1"
 msgstr "Klarte ikke å analysere modeller: %1"
 
-msgid "Failed to fetch models"
-msgstr "Kunne ikke hente modeller..."
-
-msgid "Authentication failed — check your API key (HTTP 400): %1"
-msgstr "Autentisering feilet — sjekk API-nøkkelen din (HTTP 400): %1"
-
-msgid "Authentication failed (HTTP %1) — check your API key: %2"
-msgstr "Autentisering feilet (HTTP %1) — sjekk API-nøkkelen din: %2"
-
-msgid "no response — check your endpoint URL"
-msgstr "ingen respons — sjekk endepunkt-URL-en din..."
+msgid "Failed to fetch models: HTTP %1"
+msgstr "Klarte ikke å hente modeller: HTTP %1"
 
 msgid "Invalid response format"
 msgstr "Ugyldig responsformat"
@@ -52,21 +43,6 @@ msgstr "Klarte ikke å analysere respons: %1"
 
 msgid "Request timed out"
 msgstr "Forespørsel tidsavbrutt"
-
-msgid "Request failed"
-msgstr "Forespørsel feilet..."
-
-msgid ""
-"This model version does not support combining Native tools (Search/Code) "
-"with custom commands. Please select a newer model (e.g., Gemini 3+) or "
-"disable Native features in Settings."
-msgstr ""
-"Denne modellversjonen støtter ikke å kombinere innebygde verktøy (Søk/Kode) "
-"med tilpassede kommandoer. Velg en nyere modell (f.eks. Gemini 3+) eller "
-"deaktiver innebygde funksjoner i innstillinger."
-
-msgid "Failed to fetch models: HTTP %1"
-msgstr "Klarte ikke å hente modeller: HTTP %1"
 
 msgid "Authentication failed (HTTP %1) — check your API key"
 msgstr "Autentisering mislyktes (HTTP %1) — kontroller din API-nøkkel"
@@ -84,14 +60,29 @@ msgid "Request failed (no response) — check your endpoint URL"
 msgstr ""
 "Forespørsel mislyktes (ingen respons) — kontroller endepunkts-URL-en..."
 
+msgid "Failed to fetch models"
+msgstr "Kunne ikke hente modeller..."
+
+msgid "Authentication failed — check your API key (HTTP 400): %1"
+msgstr "Autentisering feilet — sjekk API-nøkkelen din (HTTP 400): %1"
+
+msgid "Authentication failed (HTTP %1) — check your API key: %2"
+msgstr "Autentisering feilet (HTTP %1) — sjekk API-nøkkelen din: %2"
+
+msgid "no response — check your endpoint URL"
+msgstr "ingen respons — sjekk endepunkt-URL-en din..."
+
+msgid "Request failed"
+msgstr "Forespørsel feilet..."
+
 msgid ""
-"Decisions models cannot generate chat text. Use it as your active profile "
-"for single-shot evaluations, or select it as the Command Validator profile "
-"in Tools settings."
+"This model version does not support combining Native tools (Search/Code) "
+"with custom commands. Please select a newer model (e.g., Gemini 3+) or "
+"disable Native features in Settings."
 msgstr ""
-"Decisions-modeller kan ikke generere chattekst. Bruk den som aktiv profil "
-"for enkeltvurderinger, eller velg den som profil for kommandovalidatoren i "
-"verktøyinnstillingene."
+"Denne modellversjonen støtter ikke å kombinere innebygde verktøy (Søk/Kode) "
+"med tilpassede kommandoer. Velg en nyere modell (f.eks. Gemini 3+) eller "
+"deaktiver innebygde funksjoner i innstillinger."
 
 msgid "Ask before running"
 msgstr "Spør før kjøring"
@@ -104,6 +95,10 @@ msgstr ""
 "Dette verktøyet lar hovedassistenten hente originale utskrifter fra siterte "
 "meldingsområder. Det kjører automatisk uten å be om tillatelse når "
 "kontekstkomprimering er aktiv."
+
+msgid "Manage and discover skills in the Skills settings page."
+msgstr ""
+"Administrer og oppdag ferdigheter på innstillingssiden for ferdigheter."
 
 msgid "Ollama API"
 msgstr "Ollama API"
@@ -173,10 +168,6 @@ msgstr "Muliggjør LLM-utløste nevrale nettsøk via Exa API."
 
 msgid "Enables LLM-triggered web searches via Ollama's search API"
 msgstr "Muliggjør LLM-utløst nettsøk via Ollamas søke-API"
-
-msgid "Manage and discover skills in the Skills settings page."
-msgstr ""
-"Administrer og oppdag ferdigheter på innstillingssiden for ferdigheter."
 
 msgid ""
 "Runs a .sh file inside a skill folder. Per-run approval is skipped only when "
@@ -378,45 +369,6 @@ msgstr "Søkeleverandør %1 støttes ikke"
 msgid "Searching the web for: %1…"
 msgstr "Søker på nettet etter: %1…"
 
-msgid "Microphone recording failed"
-msgstr "Mikrofonopptak mislyktes"
-
-msgid "No microphone found"
-msgstr "Ingen mikrofon funnet"
-
-msgid "No microphone available"
-msgstr "Ingen mikrofon tilgjengelig"
-
-msgid "Recording…"
-msgstr "Tar opp…"
-
-msgid "Could not start recording: %1"
-msgstr "Kunne ikke starte opptak: %1"
-
-msgid "Could not start shell audio recorder (install pw-record or ffmpeg)"
-msgstr "Kunne ikke starte skall-lydopptaker (installer pw-record eller ffmpeg)"
-
-msgid "Processing…"
-msgstr "Behandler…"
-
-msgid "Failed to stop recording"
-msgstr "Kunne ikke stoppe opptak"
-
-msgid "Shell recorder stop is not configured"
-msgstr "Stopp av skallopptaker er ikke konfigurert"
-
-msgid "Shell recording failed"
-msgstr "Skallopptak mislyktes"
-
-msgid "Recording stopped unexpectedly"
-msgstr "Opptaket stoppet uventet"
-
-msgid "Recording produced no file"
-msgstr "Opptaket produserte ingen fil"
-
-msgid "Recording failed"
-msgstr "Opptak mislyktes"
-
 msgid "No audio file to transcribe"
 msgstr "Ingen lydfil å transkribere"
 
@@ -468,6 +420,98 @@ msgstr "STT mislyktes (HTTP %1)"
 msgid "STT request failed: %1"
 msgstr "STT-forespørsel mislyktes: %1"
 
+msgid "No tasks configured. Add a task to create reusable prompt shortcuts."
+msgstr ""
+"Ingen oppgaver konfigurert. Legg til en oppgave for å opprette gjenbrukbare "
+"hurtigtaster for ledetekst."
+
+msgid "AUTO"
+msgstr "AUTO"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Add Task"
+msgstr "Legg til oppgave"
+
+msgid "Task name"
+msgstr "Oppgavenavn"
+
+msgid "Prompt to send"
+msgstr "Ledetekst som skal sendes"
+
+msgid "Skip approvals"
+msgstr "Hopp over godkjenninger"
+
+msgid "Auto-submit task prompt to chat"
+msgstr "Send oppgaveprompt automatisk til chat"
+
+msgid "Update Task"
+msgstr "Oppdater oppgave"
+
+msgid "Save Task"
+msgstr "Lagre oppgave"
+
+msgid "A task named \"%1\" already exists."
+msgstr "En oppgave kalt \"%1\" finnes allerede."
+
+msgid ""
+"Tasks are reusable prompt shortcuts. Use /task <name> in chat or the toolbar "
+"button to run them. Tasks with skip approvals enabled will run tools "
+"automatically."
+msgstr ""
+"Oppgaver er gjenbrukbare ledetekstsnarveger. Bruk /task <navn> i chatten "
+"eller verktøylinjeknappen for å kjøre dem. Oppgaver med aktivert hopp over "
+"godkjenninger vil kjøre verktøy automatisk."
+
+msgid "Color button"
+msgstr "Fargeknapp"
+
+msgid "Current color is %1. This button will open a color chooser dialog."
+msgstr "Gjeldende farge er %1. Denne knappen vil åpne en fargevelgerdialog."
+
+msgid "Current color is %1."
+msgstr "Gjeldende farge er %1."
+
+msgid "Microphone recording failed"
+msgstr "Mikrofonopptak mislyktes"
+
+msgid "No microphone found"
+msgstr "Ingen mikrofon funnet"
+
+msgid "No microphone available"
+msgstr "Ingen mikrofon tilgjengelig"
+
+msgid "Recording…"
+msgstr "Tar opp…"
+
+msgid "Could not start recording: %1"
+msgstr "Kunne ikke starte opptak: %1"
+
+msgid "Could not start shell audio recorder (install pw-record or ffmpeg)"
+msgstr "Kunne ikke starte skall-lydopptaker (installer pw-record eller ffmpeg)"
+
+msgid "Processing…"
+msgstr "Behandler…"
+
+msgid "Failed to stop recording"
+msgstr "Kunne ikke stoppe opptak"
+
+msgid "Shell recorder stop is not configured"
+msgstr "Stopp av skallopptaker er ikke konfigurert"
+
+msgid "Shell recording failed"
+msgstr "Skallopptak mislyktes"
+
+msgid "Recording stopped unexpectedly"
+msgstr "Opptaket stoppet uventet"
+
+msgid "Recording produced no file"
+msgstr "Opptaket produserte ingen fil"
+
+msgid "Recording failed"
+msgstr "Opptak mislyktes"
+
 msgid "Refresh model list"
 msgstr "Oppdater modellliste"
 
@@ -486,316 +530,12 @@ msgstr "Bruk \"%1\""
 msgid "Fetching…"
 msgstr "Henter…"
 
-msgid "Speech-to-text is not configured"
-msgstr "Tale-til-tekst er ikke konfigurert"
-
-msgid "Unknown STT backend: %1"
-msgstr "Ukjent STT-motor: %1"
-
-msgid "Whisper CLI runner is not available"
-msgstr "Whisper-CLI-kjører er ikke tilgjengelig"
-
-msgid "Could not build Whisper command"
-msgstr "Kunne ikke bygge Whisper-kommando"
-
-msgid "STT backend does not support model listing"
-msgstr "STT-motoren støtter ikke listing av modeller"
-
-msgid "New chat"
-msgstr "Ny chat"
-
-msgid "Today"
-msgstr "I dag"
-
-msgid "Yesterday"
-msgstr "I går"
-
-msgid "Previous 7 days"
-msgstr "Siste 7 dager"
-
-msgid "Older"
-msgstr "Eldre"
-
-msgid "No recent chats"
-msgstr "Ingen nylige chatter"
-
-msgid "Open history folder..."
-msgstr "Åpne historikkmappe..."
-
-msgid "Clear all history..."
-msgstr "Tøm all historikk..."
-
-msgid "Tool Request: %1"
-msgstr "Verktøyforespørsel: %1"
-
-msgid "Validating command against its justification…"
-msgstr "Validerer kommandoen mot begrunnelsen…"
-
-msgid " (by %1)"
-msgstr " (av %1)"
-
-msgid " confidence %1"
-msgstr " konfidens %1"
-
-#, javascript-format
-msgid "Validated: matches justification%1%2"
-msgstr "Validert: samsvarer med begrunnelsen%1%2"
-
-msgid "Command does not match its justification."
-msgstr "Kommandoen samsvarer ikke med begrunnelsen."
-
-msgid "Justification: %1"
-msgstr "Begrunnelse: %1"
-
-msgid "Deny"
-msgstr "Avslå"
-
-msgid "Approve"
-msgstr "Godkjenn"
-
-msgid ""
-"Execute a shell command on the user's system and return its output. "
-"Guidelines:\n"
-"- Use `pkexec` instead of `sudo` for any command requiring superuser "
-"privileges.\n"
-"- Chain steps with `&&`.\n"
-"- Commands run non-interactively. Never use commands that wait for user "
-"input (like `read`).\n"
-"- Use `kdialog` if you need to prompt the user for input or show a message "
-"box (e.g., `kdialog --inputbox \"Prompt\"`).\n"
-"- NEVER install packages, modify system configuration, reboot, or take any "
-"action that alters the system or disrupts the user without explicit "
-"permission.\n"
-"- When permission is needed, ask the user in plain text first.\n"
-"- For auto-run tools: Be conservative and prefer read-only commands. If an "
-"action is potentially disruptive, describe it in plain text and wait for "
-"explicit user approval before calling the tool.\n"
-"- You MUST prefer other, more specific tools (like plm_read_file, "
-"plm_write_file, plm_search_files, etc.) if they can accomplish the task. "
-"Only use this tool if no other tool is suitable."
-msgstr ""
-"Kjører en skallkommando på brukerens system og returnerer utdataene. "
-"Retningslinjer:\n"
-"- Bruk `pkexec` i stedet for `sudo` for alle kommandoer som krever "
-"superbrukerrettigheter.\n"
-"- Kjed sammen trinn med `&&`.\n"
-"- Kommandoer kjøres ikke-interaktivt. Bruk aldri kommandoer som venter på "
-"brukerinndata (som `read`).\n"
-"- Bruk `kdialog` hvis du må be brukeren om inndata eller vise en "
-"meldingsboks (f.eks. `kdialog --inputbox \"Forespørsel\"`).\n"
-"- Du må ALDRI installere pakker, endre systemkonfigurasjon, starte på nytt "
-"eller utføre handlinger som endrer systemet eller forstyrrer brukeren uten "
-"eksplisitt tillatelse.\n"
-"- Når tillatelse er nødvendig, spør brukeren i ren tekst først.\n"
-"- For verktøy med automatisk kjøring: Vær konservativ og foretrekk "
-"skrivebeskyttede kommandoer. Hvis en handling er potensielt forstyrrende, "
-"beskriv den i ren tekst og vent på eksplisitt brukergodkjenning før du "
-"kaller verktøyet.\n"
-"- Du MÅ foretrekke andre, mer spesifikke verktøy (som plm_read_file, "
-"plm_write_file, plm_search_files osv.) hvis de kan utføre oppgaven. Bruk "
-"bare dette verktøyet hvis ingen andre verktøy er egnet."
-
-msgid ""
-"Read the contents of a file at the specified path. Access is restricted to "
-"allowed directories."
-msgstr ""
-"Leser innholdet i en fil på den angitte banen. Tilgang er begrenset til "
-"tillatte mapper."
-
-msgid ""
-"Write content to a file at the specified path. Access is restricted to "
-"allowed directories."
-msgstr ""
-"Skriver innhold til en fil på den angitte banen. Tilgang er begrenset til "
-"tillatte mapper."
-
-msgid ""
-"List the contents of a directory. Access is restricted to allowed "
-"directories."
-msgstr "Lister innholdet i en mappe. Tilgang er begrenset til tillatte mapper."
-
-msgid "Search for a pattern within files in a directory (recursive)."
-msgstr "Søker etter et mønster i filer i en mappe (rekursivt)."
-
-msgid "Perform an HTTP GET request to a URL and return the response content."
-msgstr ""
-"Utfører en HTTP GET-forespørsel til en URL og returnerer svarsinnholdet."
-
-msgid "Perform an HTTP request (POST, PUT, etc.) to a URL."
-msgstr "Utfører en HTTP-forespørsel (POST, PUT osv.) til en URL."
-
-msgid "Get the current content of the system clipboard."
-msgstr "Henter det gjeldende innholdet i systemets utklippstavle."
-
-msgid "Set the content of the system clipboard."
-msgstr "Angir innholdet i systemets utklippstavle."
-
-msgid "Show a system notification."
-msgstr "Viser et systemvarsel."
-
-msgid "Open a URL in the default application (e.g., web browser)."
-msgstr "Åpner en URL i standardprogrammet (f.eks. nettleser)."
-
-msgid ""
-"Perform a web search to find current information, news, or specific facts."
-msgstr ""
-"Utfører et nettsøk for å finne oppdatert informasjon, nyheter eller "
-"spesifikke fakta."
-
-msgid ""
-"Restore the full verbatim text and tool outputs of previously compacted "
-"messages by specifying the start and end message IDs from a cited message "
-"range."
-msgstr ""
-"Gjenopprett fullstendig ordrett tekst og verktøyutdata fra tidligere "
-"komprimerte meldinger ved å angi start- og slutt-meldings-ID-er fra et "
-"sitert meldingsområde."
-
-msgid ""
-"Your justification is verified against the command before it runs, and the "
-"command is checked for shell syntax errors; commands that fail either check "
-"are rejected."
-msgstr ""
-"Begrunnelsen din verifiseres mot kommandoen før den kjøres, og kommandoen "
-"sjekkes for syntaksfeil i skallet; kommandoer som ikke består én av "
-"sjekkene, avvises."
-
-msgid "Profile Header:"
-msgstr "Profiloverskrift:"
-
-msgid "Show provider and model in profile header"
-msgstr "Vis leverandør og modell i profiloverskrift"
-
-msgid "Chat Spacing: %1px"
-msgstr "Chatavstand: %1px"
-
-msgid "Compact"
-msgstr "Kompakt"
-
-msgid "Spacious"
-msgstr "Romslig"
-
-msgid "Chat Labels:"
-msgstr "Chat-etiketter:"
-
-msgid "User label:"
-msgstr "Brukeretikett:"
-
-msgid "You"
-msgstr "Du"
-
-msgid "Assistant label:"
-msgstr "Assistentetikett:"
-
-msgid "Assistant"
-msgstr "Assistent"
-
-msgid "Use model name as assistant label"
-msgstr "Bruk modellnavn som assistentetikett"
-
-msgid "Chat Colors:"
-msgstr "Chat-farger:"
-
-msgid "Use custom user color"
-msgstr "Bruk tilpasset brukerfarge"
-
-msgid "Use custom assistant color"
-msgstr "Bruk tilpasset assistentfarge"
-
-msgid "UI Font:"
-msgstr "Grensesnittskrift:"
-
-msgid "Use custom UI font"
-msgstr "Bruk egendefinert grensesnittskrift"
-
-msgid "Code Font:"
-msgstr "Kodeskrift:"
-
-msgid "Use custom code font"
-msgstr "Bruk egendefinert kodeskrift"
-
-msgid "Thoughts Font:"
-msgstr "Tankeskrift:"
-
-msgid "Use custom thoughts font"
-msgstr "Bruk egendefinert tankeskrift"
-
-msgid "LaTeX Rendering:"
-msgstr "LaTeX-rendering:"
-
-msgid "Leave as TeX"
-msgstr "Behold som TeX"
-
-msgid "Replace with Unicode (Default)"
-msgstr "Erstatt med Unicode (standard)"
-
-msgid "Mathtext"
-msgstr "Mathtext"
-
-msgid "Mathtext (python3-matplotlib missing)"
-msgstr "Mathtext (python3-matplotlib mangler)"
-
-msgid "Header Icons:"
-msgstr "Overskriftsikoner:"
-
-msgid "Profile Header"
-msgstr "Profiloverskrift"
-
-msgid "Always show Tasks"
-msgstr "Vis alltid Oppgaver"
-
-msgid "Always show Auto Toggle"
-msgstr "Vis alltid Auto-veksler"
-
-msgid "Show History"
-msgstr "Vis historikk"
-
-msgid "History placement:"
-msgstr "Plassering av historikk:"
-
-msgid "Auto"
-msgstr "Auto"
-
-msgid "Header button"
-msgstr "Knapp i toppfeltet"
-
-msgid "Sidebar"
-msgstr "Sidepanel"
-
-msgid ""
-"Auto shows the sidebar when it fits beside the chat. Sidebar always shows it "
-"and widens the minimum size to fit both."
-msgstr ""
-"Auto viser sidepanelet når det får plass ved siden av chatten. Sidepanel "
-"viser det alltid og øker minstestørrelsen så begge får plass."
-
-msgid "Show Copy conversation"
-msgstr "Vis Kopier samtale"
-
-msgid "Show Context compaction summary"
-msgstr "Vis sammendrag for kontekstkomprimering"
-
-msgid "Show New chat"
-msgstr "Vis Ny chat"
-
-msgid "Show Settings"
-msgstr "Vis Innstillinger"
-
-msgid "Show Pin"
-msgstr "Vis festikonet"
-
 msgid ""
 "No custom tools configured. Add a custom tool to expose your own commands to "
 "the LLM."
 msgstr ""
 "Ingen egendefinerte verktøy konfigurert. Legg til et egendefinert verktøy "
 "for å eksponere dine egne kommandoer til LLM."
-
-msgid "AUTO"
-msgstr "AUTO"
-
-msgid "Cancel"
-msgstr "Avbryt"
 
 msgid "Add Custom Tool"
 msgstr "Legg til egendefinert verktøy"
@@ -1039,43 +779,303 @@ msgstr "Tilbakestill til standardmal"
 msgid "Preview:"
 msgstr "Forhåndsvisning:"
 
-msgid "No tasks configured. Add a task to create reusable prompt shortcuts."
-msgstr ""
-"Ingen oppgaver konfigurert. Legg til en oppgave for å opprette gjenbrukbare "
-"hurtigtaster for ledetekst."
+msgid "Speech-to-text is not configured"
+msgstr "Tale-til-tekst er ikke konfigurert"
 
-msgid "Add Task"
-msgstr "Legg til oppgave"
+msgid "Unknown STT backend: %1"
+msgstr "Ukjent STT-motor: %1"
 
-msgid "Task name"
-msgstr "Oppgavenavn"
+msgid "Whisper CLI runner is not available"
+msgstr "Whisper-CLI-kjører er ikke tilgjengelig"
 
-msgid "Prompt to send"
-msgstr "Ledetekst som skal sendes"
+msgid "Could not build Whisper command"
+msgstr "Kunne ikke bygge Whisper-kommando"
 
-msgid "Skip approvals"
-msgstr "Hopp over godkjenninger"
+msgid "STT backend does not support model listing"
+msgstr "STT-motoren støtter ikke listing av modeller"
 
-msgid "Auto-submit task prompt to chat"
-msgstr "Send oppgaveprompt automatisk til chat"
+msgid "Profile Header:"
+msgstr "Profiloverskrift:"
 
-msgid "Update Task"
-msgstr "Oppdater oppgave"
+msgid "Show provider and model in profile header"
+msgstr "Vis leverandør og modell i profiloverskrift"
 
-msgid "Save Task"
-msgstr "Lagre oppgave"
+msgid "Chat Spacing: %1px"
+msgstr "Chatavstand: %1px"
 
-msgid "A task named \"%1\" already exists."
-msgstr "En oppgave kalt \"%1\" finnes allerede."
+msgid "Compact"
+msgstr "Kompakt"
+
+msgid "Spacious"
+msgstr "Romslig"
+
+msgid "Chat Labels:"
+msgstr "Chat-etiketter:"
+
+msgid "User label:"
+msgstr "Brukeretikett:"
+
+msgid "You"
+msgstr "Du"
+
+msgid "Assistant label:"
+msgstr "Assistentetikett:"
+
+msgid "Assistant"
+msgstr "Assistent"
+
+msgid "Use model name as assistant label"
+msgstr "Bruk modellnavn som assistentetikett"
+
+msgid "Chat Colors:"
+msgstr "Chat-farger:"
+
+msgid "Use custom user color"
+msgstr "Bruk tilpasset brukerfarge"
+
+msgid "Use custom assistant color"
+msgstr "Bruk tilpasset assistentfarge"
+
+msgid "UI Font:"
+msgstr "Grensesnittskrift:"
+
+msgid "Use custom UI font"
+msgstr "Bruk egendefinert grensesnittskrift"
+
+msgid "Code Font:"
+msgstr "Kodeskrift:"
+
+msgid "Use custom code font"
+msgstr "Bruk egendefinert kodeskrift"
+
+msgid "Thoughts Font:"
+msgstr "Tankeskrift:"
+
+msgid "Use custom thoughts font"
+msgstr "Bruk egendefinert tankeskrift"
+
+msgid "LaTeX Rendering:"
+msgstr "LaTeX-rendering:"
+
+msgid "Leave as TeX"
+msgstr "Behold som TeX"
+
+msgid "Replace with Unicode (Default)"
+msgstr "Erstatt med Unicode (standard)"
+
+msgid "Mathtext"
+msgstr "Mathtext"
+
+msgid "Mathtext (python3-matplotlib missing)"
+msgstr "Mathtext (python3-matplotlib mangler)"
+
+msgid "Header Icons:"
+msgstr "Overskriftsikoner:"
+
+msgid "Profile Header"
+msgstr "Profiloverskrift"
+
+msgid "Always show Tasks"
+msgstr "Vis alltid Oppgaver"
+
+msgid "Always show Auto Toggle"
+msgstr "Vis alltid Auto-veksler"
+
+msgid "Show History"
+msgstr "Vis historikk"
+
+msgid "History placement:"
+msgstr "Plassering av historikk:"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Header button"
+msgstr "Knapp i toppfeltet"
+
+msgid "Sidebar"
+msgstr "Sidepanel"
 
 msgid ""
-"Tasks are reusable prompt shortcuts. Use /task <name> in chat or the toolbar "
-"button to run them. Tasks with skip approvals enabled will run tools "
-"automatically."
+"Auto shows the sidebar when it fits beside the chat. Sidebar always shows it "
+"and widens the minimum size to fit both."
 msgstr ""
-"Oppgaver er gjenbrukbare ledetekstsnarveger. Bruk /task <navn> i chatten "
-"eller verktøylinjeknappen for å kjøre dem. Oppgaver med aktivert hopp over "
-"godkjenninger vil kjøre verktøy automatisk."
+"Auto viser sidepanelet når det får plass ved siden av chatten. Sidepanel "
+"viser det alltid og øker minstestørrelsen så begge får plass."
+
+msgid "Show Copy conversation"
+msgstr "Vis Kopier samtale"
+
+msgid "Show Context compaction summary"
+msgstr "Vis sammendrag for kontekstkomprimering"
+
+msgid "Show New chat"
+msgstr "Vis Ny chat"
+
+msgid "Show Settings"
+msgstr "Vis Innstillinger"
+
+msgid "Show Pin"
+msgstr "Vis festikonet"
+
+msgid "New chat"
+msgstr "Ny chat"
+
+msgid "Today"
+msgstr "I dag"
+
+msgid "Yesterday"
+msgstr "I går"
+
+msgid "Previous 7 days"
+msgstr "Siste 7 dager"
+
+msgid "Older"
+msgstr "Eldre"
+
+msgid "No recent chats"
+msgstr "Ingen nylige chatter"
+
+msgid "Open history folder..."
+msgstr "Åpne historikkmappe..."
+
+msgid "Clear all history..."
+msgstr "Tøm all historikk..."
+
+msgid "Tool Request: %1"
+msgstr "Verktøyforespørsel: %1"
+
+msgid "Validating command against its justification…"
+msgstr "Validerer kommandoen mot begrunnelsen…"
+
+msgid " (by %1)"
+msgstr " (av %1)"
+
+msgid " confidence %1"
+msgstr " konfidens %1"
+
+#, javascript-format
+msgid "Validated: matches justification%1%2"
+msgstr "Validert: samsvarer med begrunnelsen%1%2"
+
+msgid "Command does not match its justification."
+msgstr "Kommandoen samsvarer ikke med begrunnelsen."
+
+msgid "Justification: %1"
+msgstr "Begrunnelse: %1"
+
+msgid "Deny"
+msgstr "Avslå"
+
+msgid "Approve"
+msgstr "Godkjenn"
+
+msgid ""
+"Execute a shell command on the user's system and return its output. "
+"Guidelines:\n"
+"- Use `pkexec` instead of `sudo` for any command requiring superuser "
+"privileges.\n"
+"- Chain steps with `&&`.\n"
+"- Commands run non-interactively. Never use commands that wait for user "
+"input (like `read`).\n"
+"- Use `kdialog` if you need to prompt the user for input or show a message "
+"box (e.g., `kdialog --inputbox \"Prompt\"`).\n"
+"- NEVER install packages, modify system configuration, reboot, or take any "
+"action that alters the system or disrupts the user without explicit "
+"permission.\n"
+"- When permission is needed, ask the user in plain text first.\n"
+"- For auto-run tools: Be conservative and prefer read-only commands. If an "
+"action is potentially disruptive, describe it in plain text and wait for "
+"explicit user approval before calling the tool.\n"
+"- You MUST prefer other, more specific tools (like plm_read_file, "
+"plm_write_file, plm_search_files, etc.) if they can accomplish the task. "
+"Only use this tool if no other tool is suitable."
+msgstr ""
+"Kjører en skallkommando på brukerens system og returnerer utdataene. "
+"Retningslinjer:\n"
+"- Bruk `pkexec` i stedet for `sudo` for alle kommandoer som krever "
+"superbrukerrettigheter.\n"
+"- Kjed sammen trinn med `&&`.\n"
+"- Kommandoer kjøres ikke-interaktivt. Bruk aldri kommandoer som venter på "
+"brukerinndata (som `read`).\n"
+"- Bruk `kdialog` hvis du må be brukeren om inndata eller vise en "
+"meldingsboks (f.eks. `kdialog --inputbox \"Forespørsel\"`).\n"
+"- Du må ALDRI installere pakker, endre systemkonfigurasjon, starte på nytt "
+"eller utføre handlinger som endrer systemet eller forstyrrer brukeren uten "
+"eksplisitt tillatelse.\n"
+"- Når tillatelse er nødvendig, spør brukeren i ren tekst først.\n"
+"- For verktøy med automatisk kjøring: Vær konservativ og foretrekk "
+"skrivebeskyttede kommandoer. Hvis en handling er potensielt forstyrrende, "
+"beskriv den i ren tekst og vent på eksplisitt brukergodkjenning før du "
+"kaller verktøyet.\n"
+"- Du MÅ foretrekke andre, mer spesifikke verktøy (som plm_read_file, "
+"plm_write_file, plm_search_files osv.) hvis de kan utføre oppgaven. Bruk "
+"bare dette verktøyet hvis ingen andre verktøy er egnet."
+
+msgid ""
+"Read the contents of a file at the specified path. Access is restricted to "
+"allowed directories."
+msgstr ""
+"Leser innholdet i en fil på den angitte banen. Tilgang er begrenset til "
+"tillatte mapper."
+
+msgid ""
+"Write content to a file at the specified path. Access is restricted to "
+"allowed directories."
+msgstr ""
+"Skriver innhold til en fil på den angitte banen. Tilgang er begrenset til "
+"tillatte mapper."
+
+msgid ""
+"List the contents of a directory. Access is restricted to allowed "
+"directories."
+msgstr "Lister innholdet i en mappe. Tilgang er begrenset til tillatte mapper."
+
+msgid "Search for a pattern within files in a directory (recursive)."
+msgstr "Søker etter et mønster i filer i en mappe (rekursivt)."
+
+msgid "Perform an HTTP GET request to a URL and return the response content."
+msgstr ""
+"Utfører en HTTP GET-forespørsel til en URL og returnerer svarsinnholdet."
+
+msgid "Perform an HTTP request (POST, PUT, etc.) to a URL."
+msgstr "Utfører en HTTP-forespørsel (POST, PUT osv.) til en URL."
+
+msgid "Get the current content of the system clipboard."
+msgstr "Henter det gjeldende innholdet i systemets utklippstavle."
+
+msgid "Set the content of the system clipboard."
+msgstr "Angir innholdet i systemets utklippstavle."
+
+msgid "Show a system notification."
+msgstr "Viser et systemvarsel."
+
+msgid "Open a URL in the default application (e.g., web browser)."
+msgstr "Åpner en URL i standardprogrammet (f.eks. nettleser)."
+
+msgid ""
+"Perform a web search to find current information, news, or specific facts."
+msgstr ""
+"Utfører et nettsøk for å finne oppdatert informasjon, nyheter eller "
+"spesifikke fakta."
+
+msgid ""
+"Restore the full verbatim text and tool outputs of previously compacted "
+"messages by specifying the start and end message IDs from a cited message "
+"range."
+msgstr ""
+"Gjenopprett fullstendig ordrett tekst og verktøyutdata fra tidligere "
+"komprimerte meldinger ved å angi start- og slutt-meldings-ID-er fra et "
+"sitert meldingsområde."
+
+msgid ""
+"Your justification is verified against the command before it runs, and the "
+"command is checked for shell syntax errors; commands that fail either check "
+"are rejected."
+msgstr ""
+"Begrunnelsen din verifiseres mot kommandoen før den kjøres, og kommandoen "
+"sjekkes for syntaksfeil i skallet; kommandoer som ikke består én av "
+"sjekkene, avvises."
 
 msgid "Loaded %1 skill"
 msgstr "%1 ferdighet lastet inn"
@@ -1155,15 +1155,6 @@ msgstr ""
 "Modellen lastet inn instruksjonene for denne ferdigheten i konteksten før "
 "den handlet."
 
-msgid "Code"
-msgstr "Kode"
-
-msgid "Copied"
-msgstr "Kopiert"
-
-msgid "Copy code"
-msgstr "Kopier kode"
-
 msgid "Stop command"
 msgstr "Stopp kommando"
 
@@ -1175,6 +1166,15 @@ msgstr "Fold sammen resultat"
 
 msgid "Copy output"
 msgstr "Kopier utdata"
+
+msgid "Code"
+msgstr "Kode"
+
+msgid "Copied"
+msgstr "Kopiert"
+
+msgid "Copy code"
+msgstr "Kopier kode"
 
 msgid "Context Compaction"
 msgstr "Kontekstkomprimering"
@@ -1300,282 +1300,6 @@ msgstr "Test komprimeringsforbindelse"
 msgid "Model Summary Response:"
 msgstr "Modellsammendragssvar:"
 
-msgid "Failed to fetch gcloud token (exit %1): %2"
-msgstr "Klarte ikke hente gcloud-token (avslutningskode %1): %2"
-
-msgid "New Profile"
-msgstr "Ny profil"
-
-msgid "%1 (Copy)"
-msgstr "%1 (Kopi)"
-
-msgid "Profile:"
-msgstr "Profil:"
-
-msgid "Rename Profile"
-msgstr "Gi nytt navn til profil"
-
-msgid "Duplicate Profile"
-msgstr "Dupliser profil"
-
-msgid "Delete Profile"
-msgstr "Slett profil"
-
-msgid "Profile Name"
-msgstr "Profilnavn"
-
-msgid "Rename"
-msgstr "Gi nytt navn"
-
-msgid "Adapter:"
-msgstr "Adapter:"
-
-msgid "Exa does not support tool use"
-msgstr "Exa støtter ikke bruk av verktøy"
-
-msgid ""
-"Decisions profiles evaluate each message once and reply with a verdict and "
-"confidence. They have no conversation memory, system prompt, or tools. They "
-"can also be selected as the Command Validator in Tools settings."
-msgstr ""
-"Decisions-profiler vurderer hver melding én gang og svarer med en dom og "
-"konfidens. De har ingen samtalehukommelse, systemledetekst eller verktøy. De "
-"kan også velges som kommandovalidator i verktøyinnstillingene."
-
-msgid "Platform:"
-msgstr "Plattform:"
-
-msgid "Google AI Studio"
-msgstr "Google AI Studio"
-
-msgid "Google Cloud Agent Platform (Vertex AI)"
-msgstr "Google Cloud Agent Platform (Vertex AI)"
-
-msgid "Authentication:"
-msgstr "Autentisering:"
-
-msgid "API Key (Express Mode)"
-msgstr "API-nøkkel (ekspressmodus)"
-
-msgid "Google Cloud CLI (gcloud)"
-msgstr "Google Cloud CLI (gcloud)"
-
-msgid ""
-"gcloud CLI not found. Please install it to use this authentication method."
-msgstr ""
-"gcloud CLI ikke funnet. Installer det for å bruke denne "
-"autentiseringsmetoden."
-
-msgid "API Variant:"
-msgstr "API-variant:"
-
-msgid "Legacy (generateContent)"
-msgstr "Eldre (generateContent)"
-
-msgid "Interactions API (Stateful)"
-msgstr "Interactions-API (tilstandsbasert)"
-
-msgid "Project ID:"
-msgstr "Prosjekt-ID:"
-
-msgid "Location:"
-msgstr "Plassering:"
-
-msgid "Provider:"
-msgstr "Leverandør:"
-
-msgid "API Endpoint:"
-msgstr "API-endepunkt:"
-
-msgid "Model:"
-msgstr "Modell:"
-
-msgid "API Key:"
-msgstr "API-nøkkel:"
-
-msgid "Paste short-lived access token"
-msgstr "Lim inn kortvarig tilgangstoken"
-
-msgid "Paste OpenCode API key"
-msgstr "Lim inn OpenCode API-nøkkel"
-
-msgid "Optional - for OpenAI, etc."
-msgstr "Valgfritt - for OpenAI, osv."
-
-msgid "Stored in KDE Wallet"
-msgstr "Lagret i KDE Wallet"
-
-msgid "KDE Wallet unavailable — key stored in config file"
-msgstr "KDE Wallet utilgjengelig — nøkkel lagret i konfigurasjonsfil"
-
-#, javascript-format
-msgid "Temperature: %1%"
-msgstr "Temperatur: %1%"
-
-msgid "Precise"
-msgstr "Presist"
-
-msgid "Creative"
-msgstr "Kreativt"
-
-msgid "Max Tokens:"
-msgstr "Maksimale tokens:"
-
-msgid "Thinking:"
-msgstr "Tenkning:"
-
-msgid "Off"
-msgstr "Av"
-
-msgid "Low"
-msgstr "Lav"
-
-msgid "Medium"
-msgstr "Middels"
-
-msgid "High"
-msgstr "Høy"
-
-msgid "Send reasoning via model_options"
-msgstr "Send resonnering via model_options"
-
-msgid ""
-"Send reasoning_effort inside model_options instead of at the top level. Only "
-"enable for gateways that require it."
-msgstr "Send reasoning_effort inni model_options i stedet for på toppnivå. Aktiver bare for gatewayer som krever det."
-
-msgid "Thinking budget:"
-msgstr "Tenkningsbudsjett:"
-
-msgid "Show thoughts in chat (collapsible)"
-msgstr "Vis tanker i chatten (sammenleggbar)"
-
-msgid ""
-"When enabled, the model's reasoning is shown above each reply with a "
-"collapsible header. Round-trip of signed thoughts to the API still happens "
-"regardless of this setting."
-msgstr ""
-"Når aktivert, vises modellens resonnering over hvert svar med en "
-"sammenleggbar overskrift. Utveksling av signerte tanker til API-et skjer "
-"uavhengig av denne innstillingen."
-
-msgid "Use Responses API"
-msgstr "Bruk Responses API"
-
-msgid ""
-"Use /v1/responses instead of /v1/chat/completions. Auto-set for presets that "
-"use it."
-msgstr "Bruk /v1/responses i stedet for /v1/chat/completions. Settes automatisk for forhåndsinnstillinger som bruker det."
-
-msgid "Attribute requests to PlasmaLLM"
-msgstr "Tilskriv forespørsler til PlasmaLLM"
-
-msgid ""
-"Sends only the PlasmaLLM app name and URL to supported providers. No "
-"conversation data is shared."
-msgstr "Sender bare appnavnet og URL-en til PlasmaLLM til støttede leverandører. Ingen samtaledata deles."
-
-msgid ""
-"Sends only the app name and URL to supported providers. Nothing about your "
-"conversations is shared."
-msgstr "Sender bare appnavnet og URL-en til støttede leverandører. Ingenting om samtalene dine deles."
-
-msgid "Attachments:"
-msgstr "Vedlegg:"
-
-msgid "Resize image attachments"
-msgstr "Endre størrelse på bildevedlegg"
-
-msgid ""
-"Resizes large image attachments to fit within 800x600 before sending, "
-"reducing upload size and context tokens."
-msgstr ""
-"Endrer størrelse på store bildevedlegg til å passe innenfor 800x600 før "
-"sending, noe som reduserer opplastingsstørrelse og konteksttokener."
-
-msgid "Chat History:"
-msgstr "Chathistorikk:"
-
-msgid "Auto-save chat history"
-msgstr "Lagre chathistorikk automatisk"
-
-msgid "Saves to ~/.local/share/plasmallm/chats/"
-msgstr "Lagrer til ~/.local/share/plasmallm/chats/"
-
-msgid "Notifications:"
-msgstr "Varslinger:"
-
-msgid "Show notifications when minimized"
-msgstr "Vis varsler når minimert"
-
-msgid ""
-"Show system notifications for incoming messages and tool calls when the chat "
-"window is minimized or closed."
-msgstr ""
-"Vis systemvarsler for innkommende meldinger og verktøykall når chat-vinduet "
-"er minimert eller lukket."
-
-msgid "Save format:"
-msgstr "Lagringsformat:"
-
-msgid "Plain text (.txt)"
-msgstr "Ren tekst (.txt)"
-
-msgid "Structured (.jsonl)"
-msgstr "Strukturert (.jsonl)"
-
-msgid "Open the folder where chat histories are saved"
-msgstr "Åpne mappen der chatloggene lagres"
-
-msgid "Summarize chats:"
-msgstr "Oppsummer chatter:"
-
-msgid "First message only"
-msgstr "Bare første melding"
-
-msgid "Re-summarize as the chat grows"
-msgstr "Oppsummer på nytt etter hvert som chatten vokser"
-
-msgid "Re-summarize every:"
-msgstr "Oppsummer på nytt hver:"
-
-msgid "user message (every message)"
-msgstr "brukermelding (hver melding)"
-
-msgid "user messages"
-msgstr "brukermeldinger"
-
-msgid "Summary profile:"
-msgstr "Profil for oppsummering:"
-
-msgid ""
-"Sends the first message and the start of recent ones to the chosen profile "
-"to title chats in history."
-msgstr ""
-"Sender den første meldingen og starten av de siste til den valgte profilen "
-"for å gi chatter en tittel i historikken."
-
-msgid "Needs auto-saved history in the Structured (.jsonl) format."
-msgstr "Krever automatisk lagret historikk i strukturert format (.jsonl)."
-
-msgid "Auto-clear:"
-msgstr "Automatisk sletting:"
-
-msgid "Disabled"
-msgstr "Deaktivert"
-
-msgid "Instant (always clear when panel opens)"
-msgstr "Øyeblikkelig (alltid slett når panel åpnes)"
-
-msgid "After"
-msgstr "Etter"
-
-msgid "seconds"
-msgstr "sekunder"
-
-msgid "minutes"
-msgstr "minutter"
-
 msgid "Speech to Text"
 msgstr "Tale til tekst"
 
@@ -1686,8 +1410,14 @@ msgstr "Transkriberer"
 msgid "STT backend:"
 msgstr "STT-motor:"
 
+msgid "Provider:"
+msgstr "Leverandør:"
+
 msgid "Endpoint:"
 msgstr "Endepunkt:"
+
+msgid "Model:"
+msgstr "Modell:"
 
 msgid "Fetch STT models"
 msgstr "Hent STT-modeller"
@@ -1771,125 +1501,6 @@ msgstr "Valgfritt, f.eks. no eller en (tom = auto)"
 
 msgid "Max recording (seconds):"
 msgstr "Maksimalt opptak (sekunder):"
-
-msgid "Testing command validation with '%1'…"
-msgstr "Tester kommandovalidering med '%1'…"
-
-msgid "Validation test failed: %1"
-msgstr "Valideringstest mislyktes: %1"
-
-msgid "Validator rejected the sample command: %1"
-msgstr "Validatoren avviste eksempelkommandoen: %1"
-
-msgid "n/a"
-msgstr "i/t"
-
-msgid "Validator accepted the sample command (confidence %1)."
-msgstr "Validatoren godtok eksempelkommandoen (konfidens %1)."
-
-msgid "General Tool Settings"
-msgstr "Generelle verktøyinnstillinger"
-
-msgid "System state:"
-msgstr "Systemtilstand:"
-
-msgid "Enable Tools"
-msgstr "Aktiver verktøy"
-
-msgid "Master switch for all tool-calling functionality."
-msgstr "Hovedbryter for all verktøykallfunksjonalitet."
-
-msgid "Desktop Automation:"
-msgstr "Skrivebordsautomatisering:"
-
-msgid "Allows the LLM to request a session to see and drive your desktop."
-msgstr "Lar LLM forespørre en økt for å se og styre skrivebordet ditt."
-
-msgid "Enable Desktop Automation"
-msgstr "Aktiver skrivebordsautomatisering"
-
-msgid ""
-"Enable Desktop Automation (requires <a href=\"https://github.com/"
-"joshuaeroman/plasmallm-desktop-driver\">driver</a>)"
-msgstr ""
-"Aktiver skrivebordsautomatisering (krever <a href=\"https://github.com/"
-"joshuaeroman/plasmallm-desktop-driver\">driver</a>)"
-
-msgid "Path whitelist:"
-msgstr "Sti-hviteliste:"
-
-msgid "Add path, e.g. $HOME/projects, /tmp"
-msgstr "Legg til sti, f.eks. $HOME/projects, /tmp"
-
-msgid ""
-"Whitelist applies to file-system tools (read, write, list, search). Note: "
-"'plm_run_command' is not restricted by this list."
-msgstr ""
-"Hvitelisten gjelder for filsystemverktøy (les, skriv, list, søk). Merk: "
-"'plm_run_command' er ikke begrenset av denne listen."
-
-msgid "Max read size:"
-msgstr "Maks lesestørrelse:"
-
-msgid "Max write size:"
-msgstr "Maks skrivingsstørrelse:"
-
-msgid "Max HTTP response:"
-msgstr "Maks HTTP-svar:"
-
-msgid "Max tool loop depth:"
-msgstr "Maksimal dybde for verktøyløkke:"
-
-msgid "steps"
-msgstr "trinn"
-
-msgid "Note: This limit does not apply to desktop automation sessions."
-msgstr "Merk: Denne grensen gjelder ikke for skrivebordsautomatiseringsøkter."
-
-msgid "Native Adapter Features"
-msgstr "Innebygde adapterfunksjoner"
-
-msgid "Google Search:"
-msgstr "Google-søk:"
-
-msgid "Enable Native Google Search Grounding"
-msgstr "Aktiver innebygd Google-søkegrunnlag"
-
-msgid ""
-"Use Gemini's built-in Google Search for grounding. This overrides the "
-"standard web search tool."
-msgstr ""
-"Bruk Geminis innebygde Google-søk for grunnlag. Dette overstyrer det "
-"standard nettsøkverktøyet."
-
-msgid "Code Execution:"
-msgstr "Kodekjøring:"
-
-msgid "Enable Native Python Code Execution"
-msgstr "Aktiver innebygd Python-kodekjøring"
-
-msgid ""
-"Allow Gemini to write and execute Python code in a secure server-side "
-"sandbox."
-msgstr ""
-"Tillat Gemini å skrive og kjøre Python-kode i en sikker sandkasse på "
-"serversiden."
-
-msgid ""
-"Combining Native tools with commands requires a newer model. Your currently "
-"selected model (%1) may encounter errors."
-msgstr ""
-"Å kombinere innebygde verktøy med kommandoer krever en nyere modell. Din "
-"valgte modell (%1) kan oppleve feil."
-
-msgid "Individual Tools"
-msgstr "Individuelle verktøy"
-
-msgid "Prompt Instructions:"
-msgstr "Instruksjoner for prompt:"
-
-msgid "Reset"
-msgstr "Tilbakestill"
 
 msgid "Text to Speech"
 msgstr "Talesyntese"
@@ -2009,6 +1620,9 @@ msgstr "Valgfri ISO-kode, f.eks. en, de, fr"
 msgid "Provider preset:"
 msgstr "Leverandørforhåndsinnstilling:"
 
+msgid "API Endpoint:"
+msgstr "API-endepunkt:"
+
 msgid "Show/hide key"
 msgstr "Vis/skjul nøkkel"
 
@@ -2049,6 +1663,128 @@ msgstr ""
 
 msgid "Test Voice"
 msgstr "Test stemme"
+
+msgid "Testing command validation with '%1'…"
+msgstr "Tester kommandovalidering med '%1'…"
+
+msgid "Validation test failed: %1"
+msgstr "Valideringstest mislyktes: %1"
+
+msgid "Validator rejected the sample command: %1"
+msgstr "Validatoren avviste eksempelkommandoen: %1"
+
+msgid "n/a"
+msgstr "i/t"
+
+msgid "Validator accepted the sample command (confidence %1)."
+msgstr "Validatoren godtok eksempelkommandoen (konfidens %1)."
+
+msgid "General Tool Settings"
+msgstr "Generelle verktøyinnstillinger"
+
+msgid "System state:"
+msgstr "Systemtilstand:"
+
+msgid "Enable Tools"
+msgstr "Aktiver verktøy"
+
+msgid "Master switch for all tool-calling functionality."
+msgstr "Hovedbryter for all verktøykallfunksjonalitet."
+
+msgid "Exa does not support tool use"
+msgstr "Exa støtter ikke bruk av verktøy"
+
+msgid "Desktop Automation:"
+msgstr "Skrivebordsautomatisering:"
+
+msgid "Allows the LLM to request a session to see and drive your desktop."
+msgstr "Lar LLM forespørre en økt for å se og styre skrivebordet ditt."
+
+msgid "Enable Desktop Automation"
+msgstr "Aktiver skrivebordsautomatisering"
+
+msgid ""
+"Enable Desktop Automation (requires <a href=\"https://github.com/"
+"joshuaeroman/plasmallm-desktop-driver\">driver</a>)"
+msgstr ""
+"Aktiver skrivebordsautomatisering (krever <a href=\"https://github.com/"
+"joshuaeroman/plasmallm-desktop-driver\">driver</a>)"
+
+msgid "Path whitelist:"
+msgstr "Sti-hviteliste:"
+
+msgid "Add path, e.g. $HOME/projects, /tmp"
+msgstr "Legg til sti, f.eks. $HOME/projects, /tmp"
+
+msgid ""
+"Whitelist applies to file-system tools (read, write, list, search). Note: "
+"'plm_run_command' is not restricted by this list."
+msgstr ""
+"Hvitelisten gjelder for filsystemverktøy (les, skriv, list, søk). Merk: "
+"'plm_run_command' er ikke begrenset av denne listen."
+
+msgid "Max read size:"
+msgstr "Maks lesestørrelse:"
+
+msgid "Max write size:"
+msgstr "Maks skrivingsstørrelse:"
+
+msgid "Max HTTP response:"
+msgstr "Maks HTTP-svar:"
+
+msgid "Max tool loop depth:"
+msgstr "Maksimal dybde for verktøyløkke:"
+
+msgid "steps"
+msgstr "trinn"
+
+msgid "Note: This limit does not apply to desktop automation sessions."
+msgstr "Merk: Denne grensen gjelder ikke for skrivebordsautomatiseringsøkter."
+
+msgid "Native Adapter Features"
+msgstr "Innebygde adapterfunksjoner"
+
+msgid "Google Search:"
+msgstr "Google-søk:"
+
+msgid "Enable Native Google Search Grounding"
+msgstr "Aktiver innebygd Google-søkegrunnlag"
+
+msgid ""
+"Use Gemini's built-in Google Search for grounding. This overrides the "
+"standard web search tool."
+msgstr ""
+"Bruk Geminis innebygde Google-søk for grunnlag. Dette overstyrer det "
+"standard nettsøkverktøyet."
+
+msgid "Code Execution:"
+msgstr "Kodekjøring:"
+
+msgid "Enable Native Python Code Execution"
+msgstr "Aktiver innebygd Python-kodekjøring"
+
+msgid ""
+"Allow Gemini to write and execute Python code in a secure server-side "
+"sandbox."
+msgstr ""
+"Tillat Gemini å skrive og kjøre Python-kode i en sikker sandkasse på "
+"serversiden."
+
+msgid ""
+"Combining Native tools with commands requires a newer model. Your currently "
+"selected model (%1) may encounter errors."
+msgstr ""
+"Å kombinere innebygde verktøy med kommandoer krever en nyere modell. Din "
+"valgte modell (%1) kan oppleve feil."
+
+msgid "Individual Tools"
+msgstr "Individuelle verktøy"
+
+msgid "Prompt Instructions:"
+msgstr "Instruksjoner for prompt:"
+
+msgid "Reset"
+msgstr "Tilbakestill"
 
 msgid "Approve the pending tool request"
 msgstr "Godkjenn ventende verktøyforespørsel"
@@ -2091,6 +1827,9 @@ msgstr "List opp oppdagede ferdigheter og deres status"
 
 msgid "Run a saved task (/task <name>)"
 msgstr "Kjør en lagret oppgave (/task <name>)"
+
+msgid "Show or set thinking effort (/thinking <level>)"
+msgstr "Vis eller angi tenkenivå (/thinking <level>)"
 
 msgid "Toggle Drive Desktop mode (starts handshake and auto mode)"
 msgstr "Veksle Drive Desktop-modus (starter håndtrykk og automodus)"
@@ -2243,6 +1982,9 @@ msgstr "Skriv en melding…"
 msgid "Initializing…"
 msgstr "Initialiserer…"
 
+msgid "Thinking: %1"
+msgstr "Tenkning: %1"
+
 msgid "Attach file or image"
 msgstr "Legg til fil eller bilde"
 
@@ -2281,6 +2023,283 @@ msgstr "Stopp opplesing"
 
 msgid "Drop files here to attach"
 msgstr "Slipp filer her for å legge ved"
+
+msgid "Failed to fetch gcloud token (exit %1): %2"
+msgstr "Klarte ikke hente gcloud-token (avslutningskode %1): %2"
+
+msgid "New Profile"
+msgstr "Ny profil"
+
+msgid "%1 (Copy)"
+msgstr "%1 (Kopi)"
+
+msgid "Profile:"
+msgstr "Profil:"
+
+msgid "Rename Profile"
+msgstr "Gi nytt navn til profil"
+
+msgid "Duplicate Profile"
+msgstr "Dupliser profil"
+
+msgid "Delete Profile"
+msgstr "Slett profil"
+
+msgid "Profile Name"
+msgstr "Profilnavn"
+
+msgid "Rename"
+msgstr "Gi nytt navn"
+
+msgid "Adapter:"
+msgstr "Adapter:"
+
+msgid ""
+"Decisions profiles evaluate each message once and reply with a verdict and "
+"confidence. They have no conversation memory, system prompt, or tools. They "
+"can also be selected as the Command Validator in Tools settings."
+msgstr ""
+"Decisions-profiler vurderer hver melding én gang og svarer med en dom og "
+"konfidens. De har ingen samtalehukommelse, systemledetekst eller verktøy. De "
+"kan også velges som kommandovalidator i verktøyinnstillingene."
+
+msgid "Platform:"
+msgstr "Plattform:"
+
+msgid "Google AI Studio"
+msgstr "Google AI Studio"
+
+msgid "Google Cloud Agent Platform (Vertex AI)"
+msgstr "Google Cloud Agent Platform (Vertex AI)"
+
+msgid "Authentication:"
+msgstr "Autentisering:"
+
+msgid "API Key (Express Mode)"
+msgstr "API-nøkkel (ekspressmodus)"
+
+msgid "Google Cloud CLI (gcloud)"
+msgstr "Google Cloud CLI (gcloud)"
+
+msgid ""
+"gcloud CLI not found. Please install it to use this authentication method."
+msgstr ""
+"gcloud CLI ikke funnet. Installer det for å bruke denne "
+"autentiseringsmetoden."
+
+msgid "API Variant:"
+msgstr "API-variant:"
+
+msgid "Legacy (generateContent)"
+msgstr "Eldre (generateContent)"
+
+msgid "Interactions API (Stateful)"
+msgstr "Interactions-API (tilstandsbasert)"
+
+msgid "Project ID:"
+msgstr "Prosjekt-ID:"
+
+msgid "Location:"
+msgstr "Plassering:"
+
+msgid "API Key:"
+msgstr "API-nøkkel:"
+
+msgid "Paste short-lived access token"
+msgstr "Lim inn kortvarig tilgangstoken"
+
+msgid "Paste OpenCode API key"
+msgstr "Lim inn OpenCode API-nøkkel"
+
+msgid "Optional - for OpenAI, etc."
+msgstr "Valgfritt - for OpenAI, osv."
+
+msgid "Stored in KDE Wallet"
+msgstr "Lagret i KDE Wallet"
+
+msgid "KDE Wallet unavailable — key stored in config file"
+msgstr "KDE Wallet utilgjengelig — nøkkel lagret i konfigurasjonsfil"
+
+msgid "Thinking:"
+msgstr "Tenkning:"
+
+msgid "Send reasoning via model_options"
+msgstr "Send resonnering via model_options"
+
+msgid ""
+"Send reasoning_effort inside model_options instead of at the top level. Only "
+"enable for gateways that require it."
+msgstr ""
+"Send reasoning_effort inni model_options i stedet for på toppnivå. Aktiver "
+"bare for gatewayer som krever det."
+
+msgid "Thinking budget:"
+msgstr "Tenkningsbudsjett:"
+
+msgid "Show thoughts in chat (collapsible)"
+msgstr "Vis tanker i chatten (sammenleggbar)"
+
+msgid ""
+"When enabled, the model's reasoning is shown above each reply with a "
+"collapsible header. Round-trip of signed thoughts to the API still happens "
+"regardless of this setting."
+msgstr ""
+"Når aktivert, vises modellens resonnering over hvert svar med en "
+"sammenleggbar overskrift. Utveksling av signerte tanker til API-et skjer "
+"uavhengig av denne innstillingen."
+
+msgid "Attribute requests to PlasmaLLM"
+msgstr "Tilskriv forespørsler til PlasmaLLM"
+
+msgid ""
+"Sends only the PlasmaLLM app name and URL to supported providers. No "
+"conversation data is shared."
+msgstr ""
+"Sender bare appnavnet og URL-en til PlasmaLLM til støttede leverandører. "
+"Ingen samtaledata deles."
+
+msgid ""
+"Sends only the app name and URL to supported providers. Nothing about your "
+"conversations is shared."
+msgstr ""
+"Sender bare appnavnet og URL-en til støttede leverandører. Ingenting om "
+"samtalene dine deles."
+
+msgid "Advanced"
+msgstr "Avansert"
+
+#, javascript-format
+msgid "Temperature: %1%"
+msgstr "Temperatur: %1%"
+
+msgid "Temperature:"
+msgstr "Temperatur:"
+
+msgid "Override temperature"
+msgstr "Overstyr temperatur"
+
+msgid ""
+"When unchecked, temperature is omitted so the provider uses its model "
+"default. Many modern reasoning models reject explicit temperature values."
+msgstr "Når avmerkingen fjernes, utelates temperatur slik at leverandøren bruker modellens standardverdi. Mange moderne resonneringsmodeller avviser eksplisitte temperaturverdier."
+
+msgid "Precise"
+msgstr "Presist"
+
+msgid "Creative"
+msgstr "Kreativt"
+
+msgid "Max Tokens:"
+msgstr "Maksimale tokens:"
+
+msgid "Use Responses API"
+msgstr "Bruk Responses API"
+
+msgid ""
+"Use /v1/responses instead of /v1/chat/completions. Auto-set for presets that "
+"use it."
+msgstr ""
+"Bruk /v1/responses i stedet for /v1/chat/completions. Settes automatisk for "
+"forhåndsinnstillinger som bruker det."
+
+msgid "Attachments:"
+msgstr "Vedlegg:"
+
+msgid "Resize image attachments"
+msgstr "Endre størrelse på bildevedlegg"
+
+msgid ""
+"Resizes large image attachments to fit within 800x600 before sending, "
+"reducing upload size and context tokens."
+msgstr ""
+"Endrer størrelse på store bildevedlegg til å passe innenfor 800x600 før "
+"sending, noe som reduserer opplastingsstørrelse og konteksttokener."
+
+msgid "Chat History:"
+msgstr "Chathistorikk:"
+
+msgid "Auto-save chat history"
+msgstr "Lagre chathistorikk automatisk"
+
+msgid "Saves to ~/.local/share/plasmallm/chats/"
+msgstr "Lagrer til ~/.local/share/plasmallm/chats/"
+
+msgid "Notifications:"
+msgstr "Varslinger:"
+
+msgid "Show notifications when minimized"
+msgstr "Vis varsler når minimert"
+
+msgid ""
+"Show system notifications for incoming messages and tool calls when the chat "
+"window is minimized or closed."
+msgstr ""
+"Vis systemvarsler for innkommende meldinger og verktøykall når chat-vinduet "
+"er minimert eller lukket."
+
+msgid "Save format:"
+msgstr "Lagringsformat:"
+
+msgid "Plain text (.txt)"
+msgstr "Ren tekst (.txt)"
+
+msgid "Structured (.jsonl)"
+msgstr "Strukturert (.jsonl)"
+
+msgid "Open the folder where chat histories are saved"
+msgstr "Åpne mappen der chatloggene lagres"
+
+msgid "Summarize chats:"
+msgstr "Oppsummer chatter:"
+
+msgid "Off"
+msgstr "Av"
+
+msgid "First message only"
+msgstr "Bare første melding"
+
+msgid "Re-summarize as the chat grows"
+msgstr "Oppsummer på nytt etter hvert som chatten vokser"
+
+msgid "Re-summarize every:"
+msgstr "Oppsummer på nytt hver:"
+
+msgid "user message (every message)"
+msgstr "brukermelding (hver melding)"
+
+msgid "user messages"
+msgstr "brukermeldinger"
+
+msgid "Summary profile:"
+msgstr "Profil for oppsummering:"
+
+msgid ""
+"Sends the first message and the start of recent ones to the chosen profile "
+"to title chats in history."
+msgstr ""
+"Sender den første meldingen og starten av de siste til den valgte profilen "
+"for å gi chatter en tittel i historikken."
+
+msgid "Needs auto-saved history in the Structured (.jsonl) format."
+msgstr "Krever automatisk lagret historikk i strukturert format (.jsonl)."
+
+msgid "Auto-clear:"
+msgstr "Automatisk sletting:"
+
+msgid "Disabled"
+msgstr "Deaktivert"
+
+msgid "Instant (always clear when panel opens)"
+msgstr "Øyeblikkelig (alltid slett når panel åpnes)"
+
+msgid "After"
+msgstr "Etter"
+
+msgid "seconds"
+msgstr "sekunder"
+
+msgid "minutes"
+msgstr "minutter"
 
 msgid ""
 "Internal scheme for API keys has been migrated. If your key is now missing "
@@ -2442,6 +2461,28 @@ msgstr "Ingen modeller bufret. Bruk **Hent modeller** i innstillinger."
 msgid "Switched to model: **%1**"
 msgstr "Byttet til modell: **%1**"
 
+msgid "Thinking effort is not supported for the current model."
+msgstr "Tenkenivå støttes ikke for gjeldende modell."
+
+msgid ""
+"Current thinking effort: **%1**\n"
+"\n"
+"Available levels: %2\n"
+"\n"
+"Type `/thinking <level>` to change."
+msgstr ""
+"Gjeldende tenkenivå: **%1**\n"
+"\n"
+"Tilgjengelige nivåer: %2\n"
+"\n"
+"Skriv `/thinking <level>` for å endre."
+
+msgid "Unsupported thinking level `%1`. Available: %2"
+msgstr "Ikke støttet tenkenivå `%1`. Tilgjengelig: %2"
+
+msgid "Thinking effort set to: **%1**"
+msgstr "Tenkenivå satt til: **%1**"
+
 msgid "No tasks configured. Add tasks in Settings."
 msgstr "Ingen oppgaver konfigurert. Legg til oppgaver i Innstillinger."
 
@@ -2545,6 +2586,15 @@ msgstr "Verktøy"
 
 msgid "Custom Tools"
 msgstr "Egendefinerte verktøy"
+
+#~ msgid "Low"
+#~ msgstr "Lav"
+
+#~ msgid "Medium"
+#~ msgstr "Middels"
+
+#~ msgid "High"
+#~ msgstr "Høy"
 
 #~ msgid ""
 #~ "Some gateways (for example Hermes Agent) read reasoning from "
