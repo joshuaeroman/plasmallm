@@ -43,7 +43,9 @@ test:
 	node tests/opencode_route.mjs
 	node tests/app_attribution.mjs
 	node tests/temperature_migration.mjs
+	node tests/model_capabilities.mjs
 	node tests/cfg_props.mjs
+	node tests/qml_static.mjs
 	node tests/utils.mjs
 	node tests/tts.mjs
 	node tests/gemini_tts.mjs

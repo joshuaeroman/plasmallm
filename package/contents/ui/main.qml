@@ -184,6 +184,35 @@ PlasmoidItem {
     property bool systemPromptReady: false
     // Binding reads the profiles string so Instantiator/title update after first-run seed.
     readonly property var profilesList: Profiles.loadProfilesRaw(Plasmoid.configuration.profiles)
+    property int _modelCapsRev: 0
+    property var _persistedModelCaps: ({})
+    readonly property var activeModelCaps: {
+        var rev = _modelCapsRev; // reactive dependency for async models.dev / Ollama probes
+        return Api.resolveModelCapabilities({
+            apiType: root.effectiveApiType,
+            model: Plasmoid.configuration.modelName,
+            slot: currentModelCacheSlot(),
+            providerName: Plasmoid.configuration.providerName,
+            endpoint: Plasmoid.configuration.apiEndpoint,
+            geminiAuthMethod: Plasmoid.configuration.geminiAuthMethod,
+            persistedMap: _persistedModelCaps
+        });
+    }
+    readonly property var activeEffortChoices: {
+        var adapterCaps = Api.getCapabilities(root.effectiveApiType) || {};
+        if (adapterCaps.reasoningEffort !== true || adapterCaps.chatMode === "decisions")
+            return [];
+        return Api.availableEffortsFor(activeModelCaps);
+    }
+    // Clamped effort sent on the wire and shown consistently across composer,
+    // /thinking, and adapters so stale levels from another model never 400.
+    readonly property string effectiveReasoningEffort: {
+        var norm = Api.normalizeEffortValue(Plasmoid.configuration.reasoningEffort);
+        var choices = activeEffortChoices || [];
+        if (choices.length === 0)
+            return "default";
+        return choices.indexOf(norm) !== -1 ? norm : "default";
+    }
     property var terminalCommands: ([])
     property var saveCommands: ([])
     property string currentChatFile: ""
@@ -2875,6 +2904,42 @@ PlasmoidItem {
         } else {
             root.fetchedModels = [];
         }
+        root._persistedModelCaps = Api.parsePersistedCapabilities(Plasmoid.configuration.modelCapabilities);
+        root._modelCapsRev++;
+        refreshActiveModelCapabilities();
+    }
+
+    function refreshActiveModelCapabilities() {
+        var modelId = Plasmoid.configuration.modelName || "";
+        var ep = Plasmoid.configuration.apiEndpoint || "";
+        var pn = Plasmoid.configuration.providerName || "";
+        Api.ensureModelsDevLoaded(function(err, catalog) {
+            if (!err && catalog)
+                root._modelCapsRev++;
+        });
+        if (modelId.length > 0 && Api.isOllamaTarget(pn, ep)) {
+            Api.probeOllamaModel(ep, modelId, function(err, rec) {
+                if (!err && rec)
+                    root._modelCapsRev++;
+            });
+        }
+    }
+
+    function setReasoningEffort(effort) {
+        var normalized = Api.normalizeEffortValue(effort);
+        Plasmoid.configuration.reasoningEffort = normalized;
+        var profiles = Profiles.loadProfiles(Plasmoid.configuration);
+        var active = Profiles.getActive(profiles, Plasmoid.configuration.activeProfileId);
+        if (active) {
+            var updated = Profiles.captureFromConfig(active, Plasmoid.configuration);
+            for (var i = 0; i < profiles.length; i++) {
+                if (profiles[i].id === updated.id) {
+                    profiles[i] = updated;
+                    break;
+                }
+            }
+            Profiles.saveProfiles(Plasmoid.configuration, profiles);
+        }
     }
 
     function switchProfile(profileId) {
@@ -3254,6 +3319,39 @@ PlasmoidItem {
                 }
 
                 root.appendDisplayMessage("assistant", i18n("Switched to model: **%1**", newModel), { shared: false });
+                refreshActiveModelCapabilities();
+            }
+            return true;
+        }
+        if (lower === "/thinking" || lower === "/think") {
+            var curEff = root.effectiveReasoningEffort;
+            var choices = root.activeEffortChoices || [];
+            if (choices.length === 0) {
+                root.appendDisplayMessage("assistant", i18n("Thinking effort is not supported for the current model."), { shared: false });
+            } else {
+                var listStr = choices.map(function(c) { return "`" + c + "`"; }).join(", ");
+                root.appendDisplayMessage("assistant",
+                    i18n("Current thinking effort: **%1**\n\nAvailable levels: %2\n\nType `/thinking <level>` to change.",
+                         Api.effortLabel(curEff, i18n), listStr),
+                    { shared: false });
+            }
+            return true;
+        }
+        if (lower.startsWith("/thinking ") || lower.startsWith("/think ")) {
+            var rawArg = text.trim().replace(/^\/think(?:ing)?\s+/i, "").trim().toLowerCase();
+            var targetEff = Api.normalizeEffortValue(rawArg);
+            var allowed = root.activeEffortChoices || [];
+            if (allowed.length === 0) {
+                root.appendDisplayMessage("assistant", i18n("Thinking effort is not supported for the current model."), { shared: false });
+            } else if (allowed.indexOf(targetEff) === -1) {
+                root.appendDisplayMessage("assistant",
+                    i18n("Unsupported thinking level `%1`. Available: %2", rawArg, allowed.join(", ")),
+                    { shared: false });
+            } else {
+                root.setReasoningEffort(targetEff);
+                root.appendDisplayMessage("assistant",
+                    i18n("Thinking effort set to: **%1**", Api.effortLabel(targetEff, i18n)),
+                    { shared: false });
             }
             return true;
         }
@@ -3724,10 +3822,11 @@ PlasmoidItem {
                 messages: messages,
                 temperature: Plasmoid.configuration.sendTemperature ? Plasmoid.configuration.temperature : undefined,
                 maxTokens: Plasmoid.configuration.maxTokens,
-                reasoningEffort: Plasmoid.configuration.reasoningEffort,
+                reasoningEffort: root.effectiveReasoningEffort,
                 reasoningModelOptions: Plasmoid.configuration.reasoningModelOptions,
                 thinkingBudget: Plasmoid.configuration.thinkingBudget,
                 showThoughts: Plasmoid.configuration.showThoughts,
+                modelCapabilities: root.activeModelCaps,
                 usesResponsesAPI: Plasmoid.configuration.usesResponsesAPI,
                 geminiApiVariant: Api.clampGeminiApiVariant(
                     Plasmoid.configuration.geminiApiVariant,
@@ -4761,15 +4860,21 @@ PlasmoidItem {
         }
         function onApiTypeChanged() {
             scheduleLoadApiKey(true);
+            if (!root._switchingProfile)
+                refreshActiveModelCapabilities();
         }
         function onProviderNameChanged() {
             scheduleLoadApiKey(true);
+            if (!root._switchingProfile)
+                refreshActiveModelCapabilities();
         }
         function onGeminiAuthMethodChanged() {
             normalizeGeminiApiVariant();
             // Sibling Gemini slots may still hold the same key; keep previous
             // until the wallet read finishes so chat does not 401 mid-switch.
             scheduleLoadApiKey(true, true);
+            if (!root._switchingProfile)
+                refreshActiveModelCapabilities();
         }
         function onGeminiVertexAuthTypeChanged() {
             normalizeGeminiApiVariant();
@@ -4800,6 +4905,8 @@ PlasmoidItem {
             // Custom OpenAI endpoints are part of the chat key / model-cache slot.
             // Named presets and Gemini ignore URL in the slot.
             scheduleLoadApiKey(true);
+            if (!root._switchingProfile)
+                refreshActiveModelCapabilities();
         }
         function onChatSaveFormatChanged() {
             if (Plasmoid.configuration.chatSaveFormat === "jsonl" && historyFilesModel.count === 0) {
@@ -4829,6 +4936,14 @@ PlasmoidItem {
             } else {
                 root.fetchedModels = [];
             }
+        }
+        function onModelCapabilitiesChanged() {
+            root._persistedModelCaps = Api.parsePersistedCapabilities(Plasmoid.configuration.modelCapabilities);
+            root._modelCapsRev++;
+        }
+        function onModelNameChanged() {
+            if (!root._switchingProfile)
+                refreshActiveModelCapabilities();
         }
 
         function onSysInfoOSChanged()       { if (systemPromptReady) regatherSysInfo(); }
@@ -5157,6 +5272,16 @@ fi
                 ? (activeV8.sendTemperature === true)
                 : Profiles.shouldSeedSendTemperature(Plasmoid.configuration, presetUrls);
             Plasmoid.configuration.profilesSchemaVersion = 8;
+        }
+
+        // Migration: v8 -> v9 (split reasoningEffort "off" into "default" omit vs "none" explicit).
+        if (Plasmoid.configuration.profilesSchemaVersion === 8) {
+            var profilesV9 = Profiles.loadProfiles(Plasmoid.configuration);
+            Profiles.migrateReasoningEffort(profilesV9);
+            Profiles.saveProfiles(Plasmoid.configuration, profilesV9);
+            if (!Plasmoid.configuration.reasoningEffort || Plasmoid.configuration.reasoningEffort === "off")
+                Plasmoid.configuration.reasoningEffort = "default";
+            Plasmoid.configuration.profilesSchemaVersion = 9;
         }
 
         // Seed sysInfo from previous run if available

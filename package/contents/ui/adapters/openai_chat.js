@@ -5,6 +5,7 @@
 
 .import "../toolManager.js" as ToolManager
 .import "../utils.js" as Utils
+.import "../modelCapabilities.js" as ModelCapabilities
 
 // Chat Completions strategy for the OpenAI-compatible adapter.
 // Dispatched by openai.js when the active provider does not use the
@@ -114,12 +115,22 @@ function fetchModels(endpoint, apiKey, opts, callback) {
                 try {
                     var response = JSON.parse(xhr.responseText);
                     var models = [];
+                    var metaMap = {};
+                    var hasMeta = false;
                     if (response.data) {
                         for (var i = 0; i < response.data.length; i++) {
-                            models.push(response.data[i].id);
+                            var item = response.data[i];
+                            models.push(item.id);
+                            if (typeof ModelCapabilities !== "undefined") {
+                                var parsedMeta = ModelCapabilities.parseOpenRouterModelMeta(item);
+                                if (parsedMeta) {
+                                    metaMap[item.id] = parsedMeta;
+                                    hasMeta = true;
+                                }
+                            }
                         }
                     }
-                    callback(null, models, xhr.status);
+                    callback(null, models, xhr.status, hasMeta ? metaMap : null);
                 } catch (e) {
                     callback(i18n("Failed to parse models: %1", e.message), null, xhr.status);
                 }
@@ -530,13 +541,18 @@ function sendStreaming(opts) {
     if (typeof temperature === "number" && !isNaN(temperature)) {
         body.temperature = temperature / 100.0;
     }
-    if (opts.reasoningEffort && opts.reasoningEffort !== "off") {
+    var effort = String(opts.reasoningEffort || "").trim().toLowerCase();
+    if (!effort || effort === "off") effort = "default";
+    if (effort !== "default") {
         if (opts.reasoningModelOptions) {
             // Some gateways (Hermes Agent) decode per-request options from
             // model_options and ignore the top-level reasoning_effort.
-            body.model_options = { reasoning_effort: opts.reasoningEffort };
+            body.model_options = { reasoning_effort: effort };
+        } else if (Utils.isOpenRouterProvider(opts.providerName, endpoint)) {
+            // OpenRouter unified reasoning object (never send both effort and max_tokens).
+            body.reasoning = { effort: effort };
         } else {
-            body.reasoning_effort = opts.reasoningEffort;
+            body.reasoning_effort = effort;
         }
     }
     if (tools && tools.length > 0) {

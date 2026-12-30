@@ -47,8 +47,8 @@
       <max>32768</max>
     </entry>
     <entry name="reasoningEffort" type="String">
-      <label>Reasoning effort: off, low, medium, high</label>
-      <default>off</default>
+      <label>Reasoning effort: default, none, minimal, low, medium, high, xhigh, max, auto, adaptive</label>
+      <default>default</default>
     </entry>
     <entry name="reasoningModelOptions" type="Bool">
       <label>Send reasoning via model_options (for gateways such as Hermes Agent that ignore top-level reasoning_effort)</label>
@@ -339,6 +339,10 @@ General-purpose assistant. Keep responses short (~1 paragraph) unless more detai
     </entry>
     <entry name="availableModels" type="String">
       <label>Cached model lists per slot (JSON object: { "apiType:providerName": ["model-a", ...] }, written at runtime)</label>
+      <default></default>
+    </entry>
+    <entry name="modelCapabilities" type="String">
+      <label>Cached normalized per-model capability records per slot (JSON object, written at runtime)</label>
       <default></default>
     </entry>
     <entry name="enableWebSearch" type="Bool">

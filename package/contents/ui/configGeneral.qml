@@ -75,6 +75,8 @@ BaseConfigPage {
     }
 
     property var modelCache: ({})
+    property var modelCapsCache: ({})
+    property int _capsRev: 0
     property var availableModels: []
     property bool fetchInProgress: false
     property string walletApiKey: ""
@@ -321,6 +323,62 @@ BaseConfigPage {
         refreshAvailableModels();
     }
 
+    function loadModelCapsCache() {
+        modelCapsCache = Api.parsePersistedCapabilities(cfg_modelCapabilities);
+        _capsRev++;
+    }
+
+    function persistSlotCapabilities(slot, slotMap) {
+        if (!slot || !slotMap || Object.keys(slotMap).length === 0) return;
+        var next = {};
+        for (var k in modelCapsCache) {
+            if (modelCapsCache.hasOwnProperty(k)) next[k] = modelCapsCache[k];
+        }
+        next[slot] = slotMap;
+        modelCapsCache = next;
+        try {
+            cfg_modelCapabilities = JSON.stringify(next);
+        } catch (e) {}
+        _capsRev++;
+    }
+
+    function refreshSelectedModelCapabilities() {
+        var myGen = _configGen;
+        var modelId = cfg_modelName || "";
+        var ep = apiEndpointField ? apiEndpointField.text : (cfg_apiEndpoint || "");
+        var slot = currentModelCacheSlot();
+
+        // Load models.dev into in-memory cache only (do not write cfg_modelCapabilities
+        // on Settings open, so the KCM Apply button stays clean and TTL refreshes work).
+        Api.ensureModelsDevLoaded(function(err, catalog) {
+            if (!err && catalog)
+                _capsRev++;
+        });
+
+        if (modelId.length > 0 && Api.isOllamaTarget(cfg_providerName, ep)) {
+            Api.probeOllamaModel(ep, modelId, function(err, rec) {
+                if (myGen !== _configGen || slot !== currentModelCacheSlot())
+                    return;
+                if (!err && rec) {
+                    var compact = Api.compactCapabilityRecord(rec);
+                    if (compact) {
+                        var prev = modelCapsCache[slot] || {};
+                        if (JSON.stringify(prev[modelId] || null) !== JSON.stringify(compact)) {
+                            var bucket = {};
+                            for (var pk in prev) {
+                                if (prev.hasOwnProperty(pk)) bucket[pk] = prev[pk];
+                            }
+                            bucket[modelId] = compact;
+                            persistSlotCapabilities(slot, bucket);
+                            return;
+                        }
+                    }
+                    _capsRev++;
+                }
+            });
+        }
+    }
+
     function ensureModelsLoaded(force, gen) {
         var myGen = (gen !== undefined && gen !== null) ? gen : _configGen;
         var slot = currentModelCacheSlot();
@@ -374,12 +432,13 @@ BaseConfigPage {
             geminiProjectId: cfg_geminiProjectId,
             geminiLocation: cfg_geminiLocation,
             providerName: cfg_providerName,
+            modelCacheSlot: slot,
             attribution: rootItem.effectiveActiveAttribution()
         };
         var endpointForFetch = endpointText;
 
         var fetchAction = function(effectiveKey) {
-            Api.fetchModels(effectiveApiType, endpointForFetch, effectiveKey, cfg_usesResponsesAPI, opts, function(error, models, status) {
+            Api.fetchModels(effectiveApiType, endpointForFetch, effectiveKey, cfg_usesResponsesAPI, opts, function(error, models, status, nativeMeta) {
                 fetchInProgress = false;
                 // Stale gen: a newer reconcile wanted models while we were in
                 // flight and bailed on fetchInProgress — re-arm for latest.
@@ -403,6 +462,20 @@ BaseConfigPage {
                     next[slot] = models;
                     modelCache = next;
                     cfg_availableModels = JSON.stringify(next);
+                    // Persist only native per-model metadata (Anthropic /v1/models,
+                    // OpenRouter /api/v1/models) so models.dev TTL refreshes stay fresh.
+                    if (nativeMeta && Object.keys(nativeMeta).length > 0) {
+                        var nativeSlotCaps = {};
+                        for (var ni = 0; ni < models.length; ni++) {
+                            var nid = models[ni];
+                            if (nativeMeta[nid]) {
+                                var nc = Api.compactCapabilityRecord(nativeMeta[nid]);
+                                if (nc) nativeSlotCaps[nid] = nc;
+                            }
+                        }
+                        if (Object.keys(nativeSlotCaps).length > 0)
+                            persistSlotCapabilities(slot, nativeSlotCaps);
+                    }
                     refreshAvailableModels();
                     // Auto-select first model only after intentional clear
                     // (provider/adapter switch), never when merely opening settings.
@@ -415,6 +488,7 @@ BaseConfigPage {
                         rootItem.triggerCapture();
                     }
                     syncModelComboIndex();
+                    refreshSelectedModelCapabilities();
                 }
             });
         };
@@ -428,19 +502,38 @@ BaseConfigPage {
     }
 
     onCfg_availableModelsChanged: loadModelCache()
+    onCfg_modelCapabilitiesChanged: loadModelCapsCache()
 
     Component.onCompleted: {
         profilesList = Profiles.ensureDefault(configPage, i18n("Default"));
         advancedExpanded = (cfg_providerName === "Custom");
         loadModelCache();
+        loadModelCapsCache();
         // Initial reconcile: load key then models then capture.
         _configGen++;
         reconcileConfig({}, _configGen);
+        refreshSelectedModelCapabilities();
     }
 
     property bool advancedExpanded: false
     property string _committedApiEndpoint: ""
     readonly property bool hasAdvancedSettings: caps.chatMode !== "decisions" || cfg_apiType === "openai"
+    readonly property var resolvedModelCaps: {
+        var rev = _capsRev; // reactive dependency
+        return Api.resolveModelCapabilities({
+            apiType: effectiveApiType,
+            model: cfg_modelName,
+            slot: currentModelCacheSlot(),
+            providerName: cfg_providerName,
+            endpoint: cfg_apiEndpoint,
+            geminiAuthMethod: cfg_geminiAuthMethod,
+            persistedMap: modelCapsCache
+        });
+    }
+    readonly property var resolvedEffortChoices: Api.availableEffortsFor(resolvedModelCaps)
+    readonly property bool activeModelUsesBudgetOnly: resolvedModelCaps.reasoning.usesBudget === true
+        && !(resolvedModelCaps.reasoning.efforts && resolvedModelCaps.reasoning.efforts.length > 0)
+    onResolvedEffortChoicesChanged: Qt.callLater(syncReasoningEffortIndex)
 
     // OpenAI-compatible presets only (Anthropic/Gemini each have a single fixed
     // endpoint, so they don't need a preset dropdown). The "Custom" sentinel at
@@ -490,6 +583,11 @@ BaseConfigPage {
     onCfg_temperatureChanged: {
         if (temperatureSlider && Math.round(temperatureSlider.value) !== cfg_temperature)
             temperatureSlider.value = cfg_temperature;
+    }
+    onCfg_reasoningEffortChanged: syncReasoningEffortIndex()
+    onCfg_modelNameChanged: {
+        if (_initialized && !inConfigTxn && !_switchingProfile)
+            refreshSelectedModelCapabilities();
     }
     onCfg_appAttributionChanged: {
         if (appAttributionCheckBox && appAttributionCheckBox.checked !== cfg_appAttribution)
@@ -562,6 +660,13 @@ BaseConfigPage {
         endpointPreset.currentIndex = 0;
     }
 
+    function syncReasoningEffortIndex() {
+        if (!reasoningEffortCombo) return;
+        var efforts = resolvedEffortChoices || ["default"];
+        var norm = Api.normalizeEffortValue(cfg_reasoningEffort);
+        reasoningEffortCombo.currentIndex = Math.max(0, efforts.indexOf(norm));
+    }
+
     // Push cfg_* model-parameter values back into controls whose QML bindings
     // may have been broken by prior user interaction. A throw here must never
     // abort reconcileConfig (key load happens after this) or leak an open
@@ -580,10 +685,7 @@ BaseConfigPage {
             if (temperatureSlider) temperatureSlider.value = cfg_temperature;
             if (maxTokensSpinBox) maxTokensSpinBox.value = cfg_maxTokens;
             if (thinkingBudgetSpinBox) thinkingBudgetSpinBox.value = cfg_thinkingBudget;
-            if (reasoningEffortCombo) {
-                var efforts = reasoningEffortCombo.efforts || ["off", "low", "medium", "high"];
-                reasoningEffortCombo.currentIndex = Math.max(0, efforts.indexOf(cfg_reasoningEffort));
-            }
+            syncReasoningEffortIndex();
             if (usesResponsesAPICheckBox) usesResponsesAPICheckBox.checked = cfg_usesResponsesAPI;
             if (appAttributionCheckBox) appAttributionCheckBox.checked = rootItem.effectiveActiveAttribution();
             if (reasoningModelOptionsCheckBox) reasoningModelOptionsCheckBox.checked = cfg_reasoningModelOptions;
@@ -1246,6 +1348,7 @@ BaseConfigPage {
             onModelSelected: function(selected) {
                 cfg_modelName = selected;
                 rootItem.triggerCapture();
+                refreshSelectedModelCapabilities();
             }
             onFetchRequested: ensureModelsLoaded(true)
         }
@@ -1315,12 +1418,12 @@ BaseConfigPage {
             id: reasoningEffortCombo
             Kirigami.FormData.label: i18n("Thinking:")
             Layout.fillWidth: true
-            visible: caps.reasoningEffort === true
-            readonly property var efforts: ["off", "low", "medium", "high"]
-            model: [i18n("Off"), i18n("Low"), i18n("Medium"), i18n("High")]
-            currentIndex: Math.max(0, efforts.indexOf(cfg_reasoningEffort))
+            visible: caps.reasoningEffort === true && resolvedEffortChoices.length > 0
+            readonly property var efforts: resolvedEffortChoices
+            model: efforts.map(function(e) { return Api.effortLabel(e, i18n); })
+            currentIndex: Math.max(0, efforts.indexOf(Api.normalizeEffortValue(cfg_reasoningEffort)))
             onActivated: function(index) {
-                if (!_initialized) return;
+                if (!_initialized || index < 0 || index >= efforts.length) return;
                 cfg_reasoningEffort = efforts[index];
                 rootItem.triggerCapture();
             }
@@ -1331,8 +1434,8 @@ BaseConfigPage {
             text: i18n("Send reasoning via model_options")
             // Only the chat-completions strategy reads this option; the
             // Responses adapter uses its own reasoning object.
-            visible: effectiveApiType === "openai" && !cfg_usesResponsesAPI
-            enabled: cfg_reasoningEffort !== "off"
+            visible: effectiveApiType === "openai" && !cfg_usesResponsesAPI && resolvedEffortChoices.length > 0
+            enabled: Api.isActiveEffort(cfg_reasoningEffort)
             checked: cfg_reasoningModelOptions
             onCheckedChanged: {
                 if (!_initialized) return;
@@ -1348,7 +1451,7 @@ BaseConfigPage {
         QQC2.SpinBox {
             id: thinkingBudgetSpinBox
             Kirigami.FormData.label: i18n("Thinking budget:")
-            visible: caps.thinkingBudget === true
+            visible: caps.thinkingBudget === true && activeModelUsesBudgetOnly
             from: 0
             to: 32768
             stepSize: 256
@@ -1359,9 +1462,9 @@ BaseConfigPage {
                 cfg_thinkingBudget = value;
                 rootItem.triggerCapture();
             }
-            // Anthropic gates thinking on reasoningEffort != "off"; Gemini uses
-            // the budget directly so the spinbox is always enabled there.
-            enabled: !caps.reasoningEffort || cfg_reasoningEffort !== "off"
+            // When effort selector is also shown (e.g. legacy Anthropic), gate
+            // budget on active effort; budget-only models (Gemini 2.5) stay enabled.
+            enabled: !reasoningEffortCombo.visible || Api.isActiveEffort(cfg_reasoningEffort)
         }
 
         QQC2.Label {
@@ -1380,7 +1483,7 @@ BaseConfigPage {
         QQC2.CheckBox {
             id: showThoughtsCheckBox
             text: i18n("Show thoughts in chat (collapsible)")
-            visible: caps.reasoningEffort === true || caps.thinkingBudget === true
+            visible: reasoningEffortCombo.visible || thinkingBudgetSpinBox.visible
             checked: cfg_showThoughts
             onCheckedChanged: {
                 if (!_initialized) return;

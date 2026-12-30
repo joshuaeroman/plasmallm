@@ -6,6 +6,7 @@
 .import "../toolManager.js" as ToolManager
 .import "agentPlatform.js" as AgentPlatform
 .import "geminiThinking.js" as GeminiThinking
+.import "../modelCapabilities.js" as ModelCapabilities
 
 // Native Google Gemini adapter (POST /v1beta/models/{model}:streamGenerateContent
 // ?alt=sse, GET /v1beta/models). Translates the host's OpenAI-shaped neutral
@@ -27,16 +28,15 @@ var presets = [
     { name: "Google Gemini", url: "https://generativelanguage.googleapis.com" }
 ];
 
-// Gemini uses thinkingBudget directly and ignores the effort dropdown, so the
-// effort field is hidden. Provider preset dropdown is hidden — only one
-// endpoint exists — but the endpoint field is kept editable for proxies.
+// Gemini 3+/4+ use thinkingLevel via the effort dropdown; Gemini 2.5 uses
+// thinkingBudget directly. The Settings UI filters controls per model metadata.
 var capabilities = {
     providerPresets: false,
     customEndpoint: true,
-    reasoningEffort: false,
+    reasoningEffort: true,
     thinkingBudget: true,
     fetchModels: true,
-    reasoningHelp: "Gemini uses the thinking token budget directly. Set to 0 to disable thinking on supported models."
+    reasoningHelp: "Gemini 3+ models use thinking levels; Gemini 2.5 models use the token budget (set to 0 to disable)."
 };
 
 var STATIC_VERTEX_GEMINI_MODELS = [
@@ -48,34 +48,7 @@ var STATIC_VERTEX_GEMINI_MODELS = [
 ];
 
 function fetchModelsDev(providerId, filterFn, fallbackList, callback) {
-    var xhr = new XMLHttpRequest();
-    xhr.open("GET", "https://models.dev/api.json");
-    xhr.timeout = 10000;
-    xhr.ontimeout = function() {
-        callback(null, fallbackList, 200);
-    };
-    xhr.onreadystatechange = function() {
-        if (xhr.readyState === XMLHttpRequest.DONE) {
-            if (xhr.status === 200) {
-                try {
-                    var data = JSON.parse(xhr.responseText);
-                    var entry = data[providerId];
-                    if (entry && entry.models) {
-                        var ids = Object.keys(entry.models);
-                        if (filterFn) ids = ids.filter(filterFn);
-                        if (ids.length > 0) {
-                            callback(null, ids, 200);
-                            return;
-                        }
-                    }
-                } catch (e) {
-                    // ignore parse error
-                }
-            }
-            callback(null, fallbackList, 200);
-        }
-    };
-    xhr.send();
+    ModelCapabilities.fetchModelsDevIds(providerId, filterFn, fallbackList, callback, 10000);
 }
 
 function setHeaders(xhr, apiKey, opts) {
@@ -720,14 +693,18 @@ function sendStreaming(opts) {
     if (typeof temperature === "number" && !isNaN(temperature)) {
         body.generationConfig.temperature = temperature / 100.0;
     }
-    // AI Studio lite rejects thinkingBudget:0; Vertex 2.5 rejects thinkingLevel.
-    // Helper picks a platform-safe config (never both fields).
-    body.generationConfig.thinkingConfig = GeminiThinking.buildThinkingConfig(
+    // Helper picks a platform- and model-safe thinkingConfig (never both fields).
+    var thinkingCfg = GeminiThinking.buildThinkingConfig(
         model,
         opts.thinkingBudget || 0,
         !!opts.showThoughts,
-        opts.geminiAuthMethod || "aistudio"
+        opts.geminiAuthMethod || "aistudio",
+        opts.reasoningEffort,
+        opts.modelCapabilities
     );
+    if (thinkingCfg && Object.keys(thinkingCfg).length > 0) {
+        body.generationConfig.thinkingConfig = thinkingCfg;
+    }
     if (translated.systemText && translated.systemText.length > 0) {
         body.systemInstruction = { parts: [{ text: translated.systemText }] };
     }

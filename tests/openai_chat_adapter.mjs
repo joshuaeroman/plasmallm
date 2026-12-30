@@ -113,8 +113,32 @@ ok(!("reasoning_effort" in rbody), "no top-level reasoning_effort with model_opt
 
 result = send({ reasoningEffort: "off", reasoningModelOptions: true });
 rbody = JSON.parse(requests.shift().body);
-ok(!("reasoning_effort" in rbody) && !("model_options" in rbody),
+ok(!("reasoning_effort" in rbody) && !("model_options" in rbody) && !("reasoning" in rbody),
     "off sends no reasoning fields");
+
+result = send({ reasoningEffort: "default", reasoningModelOptions: true });
+rbody = JSON.parse(requests.shift().body);
+ok(!("reasoning_effort" in rbody) && !("model_options" in rbody) && !("reasoning" in rbody),
+    "default sends no reasoning fields");
+
+result = send({ reasoningEffort: "none" });
+rbody = JSON.parse(requests.shift().body);
+eq(rbody.reasoning_effort, "none", "explicit none forwards reasoning_effort=none");
+
+result = send({ reasoningEffort: "xhigh" });
+rbody = JSON.parse(requests.shift().body);
+eq(rbody.reasoning_effort, "xhigh", "expanded xhigh forwards reasoning_effort=xhigh");
+
+// OpenRouter uses unified reasoning: { effort } object (never both effort and max_tokens).
+result = send({ endpoint: "https://openrouter.ai/api/v1", reasoningEffort: "none" });
+rbody = JSON.parse(requests.shift().body);
+eq(rbody.reasoning, { effort: "none" }, "openrouter chat sends reasoning.effort=none");
+ok(!("reasoning_effort" in rbody), "openrouter chat omits top-level reasoning_effort");
+
+result = send({ endpoint: "https://openrouter.ai/api/v1", reasoningEffort: "max" });
+rbody = JSON.parse(requests.shift().body);
+eq(rbody.reasoning, { effort: "max" }, "openrouter chat sends reasoning.effort=max");
+ok(!("max_tokens" in rbody.reasoning), "openrouter reasoning object never sends both effort and max_tokens");
 
 // A call the model addressed to an advertised tool is reported to the host.
 result = send();
