@@ -72,6 +72,7 @@ var presets = [
     { name: "TrustedRouter",                 url: "https://api.trustedrouter.com/v1" },
     { name: "MartLLM",                       url: "https://api.martllm.com/v1" },
     { name: "RouterPlus",                    url: "https://api.routerplus.com/v1" },
+    { name: "AI API (aiapi.network)",        url: "https://api.aiapi.network/v1" },
     // Russian providers
     { name: "RouterAI (RU)",                 url: "https://routerai.ru/api/v1" },
     { name: "AITunnel (RU)",                 url: "https://api.aitunnel.ru/v1" },
